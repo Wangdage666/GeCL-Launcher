@@ -5,12 +5,30 @@ import { onMounted, ref } from 'vue'
 import { downloadProgressLabel, INSTALLING_LABEL, useAppUpdate } from './use-app-update'
 
 const modal = ref<InstanceType<typeof NewModal>>()
-const { info, phase, progress, error, cancelling, autoCheck, check, install, cancel } =
-	useAppUpdate()
+const {
+	info,
+	phase,
+	progress,
+	error,
+	cancelling,
+	autoCheck,
+	skippedVersion,
+	check,
+	install,
+	cancel,
+	skipVersion,
+} = useAppUpdate()
 
 onMounted(async () => {
-	if (autoCheck.value && (await check())) modal.value?.show()
+	if (!autoCheck.value) return
+	const update = await check()
+	if (update && update.version !== skippedVersion.value) modal.value?.show()
 })
+
+function skip() {
+	skipVersion()
+	modal.value?.hide()
+}
 
 async function dismiss() {
 	if (phase.value === 'downloading') await cancel()
@@ -48,6 +66,9 @@ async function dismiss() {
 		</div>
 		<template #actions>
 			<div class="flex items-center justify-end gap-2">
+				<Button v-if="phase === 'idle'" type="quiet" class="mr-auto" @click="skip"
+					>跳过此版本</Button
+				>
 				<Button type="outlined" :disabled="phase === 'installing' || cancelling" @click="dismiss">{{
 					phase === 'downloading' ? (cancelling ? '正在取消…' : '取消') : '以后'
 				}}</Button>

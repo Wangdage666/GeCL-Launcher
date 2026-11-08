@@ -22,6 +22,7 @@ const {
 	cancelling,
 	lastChecked,
 	autoCheck,
+	skippedVersion,
 	check,
 	install,
 	cancel,
@@ -46,7 +47,10 @@ const lastCheckedLabel = computed(() =>
 )
 const status = computed(() => {
 	if (checking.value) return '正在检查…'
-	if (info.value) return `发现新版本 ${info.value.version}`
+	if (info.value)
+		return info.value.version === skippedVersion.value
+			? `发现新版本 ${info.value.version}（已跳过启动提醒）`
+			: `发现新版本 ${info.value.version}`
 	if (checkedThisSession.value) return '已是最新版本'
 	return ''
 })

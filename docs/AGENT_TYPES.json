@@ -6,6 +6,18 @@
       "declaration": "struct Agent {\n    root: PathBuf,\n    started: AtomicBool,\n    session: String,\n}"
     }
   ],
+  "FileTime": [
+    {
+      "source": "apps/app/src/agent.rs",
+      "sourceLine": 32,
+      "declaration": "struct FileTime {\n        low: u32,\n        high: u32,\n    }"
+    },
+    {
+      "source": "apps/app/src/agent_cli.rs",
+      "sourceLine": 30,
+      "declaration": "struct FileTime {\n        low: u32,\n        high: u32,\n    }"
+    }
+  ],
   "ExtractDryRunResult": [
     {
       "source": "apps/app/src/api/files.rs",

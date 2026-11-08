@@ -12,6 +12,7 @@ export interface AppUpdateInfo {
 
 const AUTO_CHECK_KEY = 'gecl-update-auto-check'
 const LAST_CHECK_KEY = 'gecl-update-last-check'
+const SKIPPED_KEY = 'gecl-update-skipped-version'
 
 function readStored(key: string): string | null {
 	try {
@@ -42,6 +43,7 @@ const checkError = ref('')
 const cancelling = ref(false)
 const lastChecked = ref<number | null>(storedLastCheck > 0 ? storedLastCheck : null)
 const autoCheck = ref(readStored(AUTO_CHECK_KEY) !== 'false')
+const skippedVersion = ref(readStored(SKIPPED_KEY))
 
 let pendingCheck: Promise<AppUpdateInfo | null> | null = null
 
@@ -102,6 +104,13 @@ async function cancel() {
 	})
 }
 
+/** The startup prompt stays quiet for this version; a newer release or the settings page still offers it. */
+function skipVersion() {
+	if (!info.value) return
+	skippedVersion.value = info.value.version
+	writeStored(SKIPPED_KEY, info.value.version)
+}
+
 function setAutoCheck(value: boolean) {
 	autoCheck.value = value
 	writeStored(AUTO_CHECK_KEY, String(value))
@@ -119,10 +128,12 @@ export function useAppUpdate() {
 		cancelling,
 		lastChecked,
 		autoCheck,
+		skippedVersion,
 		check,
 		install,
 		cancel,
 		setAutoCheck,
+		skipVersion,
 	}
 }
 

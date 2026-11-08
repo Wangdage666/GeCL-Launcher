@@ -22,6 +22,49 @@ fn quote(value: &str) -> String {
     out.push('"');
     out
 }
+/// Whether `pid` is still running and is the same process that wrote the ready file.
+#[cfg(windows)]
+fn process_alive(pid: u32, creation: u64) -> bool {
+    #[repr(C)]
+    #[derive(Default)]
+    struct FileTime {
+        low: u32,
+        high: u32,
+    }
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn OpenProcess(access: u32, inherit: i32, pid: u32) -> *mut std::ffi::c_void;
+        fn GetExitCodeProcess(process: *mut std::ffi::c_void, code: *mut u32) -> i32;
+        fn GetProcessTimes(
+            process: *mut std::ffi::c_void,
+            creation: *mut FileTime,
+            exit: *mut FileTime,
+            kernel: *mut FileTime,
+            user: *mut FileTime,
+        ) -> i32;
+        fn CloseHandle(handle: *mut std::ffi::c_void) -> i32;
+    }
+    const PROCESS_QUERY_LIMITED_INFORMATION: u32 = 0x1000;
+    const STILL_ACTIVE: u32 = 259;
+    unsafe {
+        let process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+        if process.is_null() {
+            return false;
+        }
+        let mut code = 0;
+        let (mut started, mut exit, mut kernel, mut user) = Default::default();
+        let alive = GetExitCodeProcess(process, &mut code) != 0
+            && code == STILL_ACTIVE
+            && GetProcessTimes(process, &mut started, &mut exit, &mut kernel, &mut user) != 0
+            && ((u64::from(started.high) << 32) | u64::from(started.low)) == creation;
+        CloseHandle(process);
+        alive
+    }
+}
+#[cfg(not(windows))]
+fn process_alive(_pid: u32, _creation: u64) -> bool {
+    true
+}
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = env::args().skip(1).collect();
     if args.is_empty() || args[0] == "--help" {
@@ -40,11 +83,11 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let ready = fs::read_to_string(root.join("ready"))
         .map_err(|_| "请先启动 GeCL")?;
     let mut lines = ready.lines();
-    let _pid = lines.next().ok_or("调试状态无效")?;
-    let session = lines.next().ok_or("调试状态无效")?;
-    let timestamp: u64 = lines.next().ok_or("调试状态无效")?.parse()?;
-    let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
-    if now.abs_diff(timestamp) > 5 {
+    let invalid = "调试状态无效，请重新启动 GeCL";
+    let pid: u32 = lines.next().ok_or(invalid)?.parse().map_err(|_| invalid)?;
+    let session = lines.next().ok_or(invalid)?;
+    let creation: u64 = lines.next().ok_or(invalid)?.parse().map_err(|_| invalid)?;
+    if !process_alive(pid, creation) {
         return Err("GeCL 未就绪或已关闭".into());
     }
     let mut payload = "{}".to_string();

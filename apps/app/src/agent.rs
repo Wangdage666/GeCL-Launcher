@@ -24,34 +24,71 @@ fn atomic_write(path: &Path, bytes: &[u8]) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// Creation time of this process as a Windows FILETIME; with the PID it identifies this exact process.
+#[cfg(windows)]
+fn process_creation_time() -> u64 {
+    #[repr(C)]
+    #[derive(Default)]
+    struct FileTime {
+        low: u32,
+        high: u32,
+    }
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetCurrentProcess() -> *mut std::ffi::c_void;
+        fn GetProcessTimes(
+            process: *mut std::ffi::c_void,
+            creation: *mut FileTime,
+            exit: *mut FileTime,
+            kernel: *mut FileTime,
+            user: *mut FileTime,
+        ) -> i32;
+    }
+    let (mut creation, mut exit, mut kernel, mut user) = Default::default();
+    let ok = unsafe {
+        GetProcessTimes(
+            GetCurrentProcess(),
+            &mut creation,
+            &mut exit,
+            &mut kernel,
+            &mut user,
+        )
+    };
+    if ok == 0 {
+        return 0;
+    }
+    (u64::from(creation.high) << 32) | u64::from(creation.low)
+}
+
+#[cfg(not(windows))]
+fn process_creation_time() -> u64 {
+    0
+}
+
 #[tauri::command]
 async fn ready(app: tauri::AppHandle) -> crate::api::Result<()> {
     let agent = app.state::<Arc<Agent>>().inner().clone();
     if agent.started.swap(true, Ordering::SeqCst) {
         return Ok(());
     }
+    // Written once; the CLI checks that this PID with this creation time is still running.
+    let ready = agent.root.join("ready");
+    atomic_write(
+        &ready,
+        format!(
+            "{}\n{}\n{}",
+            std::process::id(),
+            agent.session,
+            process_creation_time()
+        )
+        .as_bytes(),
+    )?;
     let handle = app.clone();
     std::thread::spawn(move || {
-        let mut heartbeat_at =
-            std::time::Instant::now() - std::time::Duration::from_secs(2);
         loop {
             if handle.get_webview_window("main").is_none() {
+                let _ = std::fs::remove_file(&ready);
                 break;
-            }
-            if heartbeat_at.elapsed() >= std::time::Duration::from_secs(1) {
-                let heartbeat = format!(
-                    "{}\n{}\n{}",
-                    std::process::id(),
-                    agent.session,
-                    chrono::Utc::now().timestamp()
-                );
-                if let Err(error) = atomic_write(
-                    &agent.root.join("ready"),
-                    heartbeat.as_bytes(),
-                ) {
-                    tracing::debug!(%error, "Agent heartbeat unavailable");
-                }
-                heartbeat_at = std::time::Instant::now();
             }
             if let Ok(entries) = std::fs::read_dir(&agent.root) {
                 for entry in entries.flatten() {
@@ -177,6 +214,13 @@ pub fn init() -> tauri::plugin::TauriPlugin<tauri::Wry> {
                 session: uuid::Uuid::new_v4().to_string(),
             }));
             Ok(())
+        })
+        .on_event(|app, event| {
+            if matches!(event, tauri::RunEvent::Exit)
+                && let Some(agent) = app.try_state::<Arc<Agent>>()
+            {
+                let _ = std::fs::remove_file(agent.root.join("ready"));
+            }
         })
         .invoke_handler(tauri::generate_handler![ready, complete, commands])
         .build()
