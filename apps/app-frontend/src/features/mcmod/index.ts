@@ -1,4 +1,5 @@
 import { fetch } from '@tauri-apps/plugin-http'
+import { bundledMcmodClass, bundledMcmodEntry, loadBundledMcmod } from './bundled'
 import {
 	displayModName,
 	linkedEntry,
@@ -12,6 +13,8 @@ import {
 	type McmodProject,
 } from './parser'
 export { displayModName, mcmodUrl }
+export { loadBundledMcmod }
+void loadBundledMcmod()
 export type { McmodEntry, McmodProject }
 type Cached = { slug?: string | null; entry: McmodEntry | null; expires: number }
 const cache = new Map<string, Cached>()
@@ -98,7 +101,7 @@ export function learnMcmod(entry: LinkedMcmodEntry) {
 }
 export function learnedMcmodClass(classId: number): LinkedMcmodEntry | null {
 	const value = learned.get(classId)
-	return value && value.expires > Date.now() ? value.entry : null
+	return value && value.expires > Date.now() ? value.entry : bundledMcmodClass(classId)
 }
 function learnedFor(project: McmodProject): McmodEntry | null {
 	const keys =
@@ -107,11 +110,12 @@ function learnedFor(project: McmodProject): McmodEntry | null {
 			: [project.id, project.project_id, project.slug].map((id) => id && `mr:${id}`)
 	for (const key of keys) {
 		const classId = key ? linkIndex.get(key) : undefined
-		const linked = classId ? learnedMcmodClass(classId) : null
+		const value = classId ? learned.get(classId) : undefined
+		const linked = value && value.expires > Date.now() ? value.entry : null
 		const entry = linked ? verifiedEntry(linked, project) : null
 		if (entry) return entry
 	}
-	return null
+	return bundledMcmodEntry(project)
 }
 const keyFor = (project: McmodProject) => {
 	const id = project.project_id ?? project.id ?? project.slug
@@ -239,6 +243,7 @@ export async function resolveMcmod(
 ): Promise<McmodEntry | null> {
 	const key = keyFor(project)
 	if (!key || typeof project.title !== 'string' || !project.title.trim()) return null
+	await loadBundledMcmod()
 	const known = learnedFor(project)
 	if (known) return known
 	const cached = cache.get(key)

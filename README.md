@@ -11,7 +11,7 @@ GeCL 是一款 Windows 上的 Minecraft Java 版启动器，基于 [Modrinth App
 - **账户**：微软正版登录（设备代码）和离线账户分开管理；凭据经 Windows DPAPI 保护，只在后端使用。
 - **游戏版本**：创建 Vanilla / Fabric / Forge / NeoForge / Quilt 版本，导入 `.mrpack` 整合包或已有的 `.minecraft` / 版本文件夹，复用本地文件前按 SHA-1 与大小校验。
 - **内容**：Modrinth 与 CurseForge 双源模组搜索、版本选择与必需前置安装；本地文件拖入安装；显示本地模组声明的作者和图标。
-- **中文名称**：通过 MC 百科显示模组中文名，支持中文搜索并直达已核验的百科条目。
+- **中文名称**：内置约 2.7 万条 MC 百科中文名对照表，模组列表和中文搜索直接显示中文名，表中没有的再在线查询；可直达已核验的百科条目。
 - **下载**：可选 BMCLAPI 国内镜像（仅覆盖公开文件，失败或校验不符时回退）。
 - **整合包与存档**：导出 `.mrpack`（可识别来源的文件写入下载清单，其余嵌入）；世界 ZIP 备份与恢复。
 - **外观**：主题色、自定义颜色与本地图片背景。
@@ -51,6 +51,8 @@ node scripts/gecl-check-translations.mjs
 
 源自 [modrinth/code](https://github.com/modrinth/code)，保留上游 LICENSE、COPYING 与作者归属。桌面应用、应用库和共享 UI 遵循各自的 GPL-3.0-only 许可证，详见 [COPYING.md](COPYING.md) 及各组件的 LICENSE。
 
+内置的中文模组名称对照表（`apps/app-frontend/public/mcmod-map.json`）整理自 [MC百科](https://www.mcmod.cn/) 条目页的名称与平台链接，按 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/deed.zh-hans) 使用并以同一协议提供，不适用 GPL；只用于非商业用途。
+
 ## English
 
 GeCL is a Minecraft: Java Edition launcher for Windows, an independent derivative of the [Modrinth App](https://github.com/modrinth/code) built with Vue 3, Tauri and Rust. The interface is in Simplified Chinese with a compact white-and-blue layout. GeCL is not affiliated with or endorsed by Modrinth.
@@ -60,7 +62,7 @@ GeCL is a Minecraft: Java Edition launcher for Windows, an independent derivativ
 - **Accounts**: Microsoft sign-in (device code) and offline accounts are kept separate; credentials are protected with Windows DPAPI and used only by the backend.
 - **Game versions**: create Vanilla / Fabric / Forge / NeoForge / Quilt versions, import `.mrpack` modpacks or existing `.minecraft` / version folders; local files are reused only after SHA-1 and size checks.
 - **Content**: combined Modrinth and CurseForge mod search, version selection and required-dependency installation; drag-and-drop local files; shows authors and icons declared inside local mods.
-- **Chinese names**: shows Chinese mod names from MC百科 (mcmod.cn), supports Chinese search and opens verified encyclopedia entries directly.
+- **Chinese names**: ships a table of about 27,000 MC百科 (mcmod.cn) Chinese mod names, so mod lists and Chinese search show Chinese names immediately; mods missing from the table are looked up online. Verified encyclopedia entries open directly.
 - **Downloads**: optional BMCLAPI mirror for public files, with fallback on errors or hash mismatches.
 - **Modpacks and worlds**: `.mrpack` export (files with a verified source go into the download manifest, others are embedded); ZIP world backup and restore.
 - **Appearance**: theme colors, custom colors and a local image background.
@@ -99,3 +101,5 @@ See [GECL_FORK.md](GECL_FORK.md) (in Chinese) for the derivation and the list of
 ### License
 
 Derived from [modrinth/code](https://github.com/modrinth/code); upstream LICENSE, COPYING and attribution are kept. The desktop app, app library and shared UI are licensed under GPL-3.0-only as stated in [COPYING.md](COPYING.md) and each component's LICENSE.
+
+The bundled Chinese mod name table (`apps/app-frontend/public/mcmod-map.json`) is compiled from names and platform links on [MC百科](https://www.mcmod.cn/) entry pages. It is used and redistributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), not GPL, and for non-commercial use only.

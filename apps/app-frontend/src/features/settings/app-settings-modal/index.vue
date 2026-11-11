@@ -315,6 +315,23 @@ const messages = defineMessages({
 						</p>
 					</div>
 				</div>
+				<p class="m-0 mt-2 text-xs">
+					中文名数据：<a
+						href="https://www.mcmod.cn/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="whitespace-nowrap text-secondary underline"
+						>MC百科</a
+					>
+					·
+					<a
+						href="https://creativecommons.org/licenses/by-nc-sa/3.0/deed.zh-hans"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="whitespace-nowrap text-secondary underline"
+						>CC BY-NC-SA 3.0</a
+					>
+				</p>
 			</div>
 		</template>
 	</TabbedModal>

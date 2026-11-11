@@ -1,4 +1,5 @@
-import { learnedMcmodClass, learnMcmod, publicHtml } from './index'
+import { searchBundledMcmod } from './bundled'
+import { learnedMcmodClass, learnMcmod, loadBundledMcmod, publicHtml } from './index'
 import { linkedEntry, searchCandidates, type LinkedMcmodEntry } from './parser'
 
 const storageKey = 'gecl-chinese-mod-search-v2'
@@ -34,6 +35,11 @@ export async function findChineseMods(
 	const key = normalize(query)
 	const existing = cache.get(key)
 	if (existing && existing.expires > Date.now()) return existing.entries
+	await loadBundledMcmod()
+	signal.throwIfAborted()
+	// The shipped table answers most Chinese names without touching MC百科's rate-limited search.
+	const local = searchBundledMcmod(query)
+	if (local.length) return local
 	const url = new URL('https://search.mcmod.cn/s')
 	url.searchParams.set('key', query)
 	url.searchParams.set('mold', '1')
