@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import { invoke } from '@tauri-apps/api/core'
 import { getCurrentWindow } from '@tauri-apps/api/window'
+import { defineMessages, useVIntl } from '@modrinth/ui'
 import { nextTick, onMounted, ref } from 'vue'
 import AccountsCard from '@/features/minecraft-accounts/accounts-card.vue'
 import { users } from '@/helpers/auth'
 import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
 
 const props = defineProps<{ required: boolean }>()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	heading: { id: 'gecl.first-run.heading', defaultMessage: '添加游玩账户' },
+	loading: { id: 'gecl.first-run.loading', defaultMessage: '正在读取账户…' },
+	exit: { id: 'gecl.first-run.exit', defaultMessage: '退出' },
+	finish: { id: 'gecl.first-run.finish', defaultMessage: '完成设置' },
+})
 const visible = ref(props.required)
 const dialog = ref<HTMLDialogElement>()
 const hasAccount = ref(false)
@@ -55,15 +63,20 @@ onMounted(async () => {
 		@cancel.prevent
 	>
 		<section class="setup-panel">
-			<h1 id="setup-account-title">添加游玩账户</h1>
+			<h1 id="setup-account-title">{{ formatMessage(messages.heading) }}</h1>
 			<Suspense>
 				<AccountsCard @change="refresh" />
-				<template #fallback><p>正在读取账户…</p></template>
+				<template #fallback
+					><p>{{ formatMessage(messages.loading) }}</p></template
+				>
 			</Suspense>
 			<p v-if="error" role="alert" class="text-red">{{ error }}</p>
 			<footer>
-				<button class="exit" @click="getCurrentWindow().close()">退出</button
-				><button :disabled="!hasAccount || busy" @click="next">完成设置</button>
+				<button class="exit" @click="getCurrentWindow().close()">
+					{{ formatMessage(messages.exit) }}</button
+				><button :disabled="!hasAccount || busy" @click="next">
+					{{ formatMessage(messages.finish) }}
+				</button>
 			</footer>
 		</section>
 	</dialog>

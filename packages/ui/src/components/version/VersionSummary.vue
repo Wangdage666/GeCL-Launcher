@@ -22,7 +22,7 @@
 			<DownloadIcon aria-hidden="true" /> Download
 		</ButtonLink>
 		<IconButton
-			label="查看版本"
+			:label="formatMessage(geclUiMessages.viewVersion)"
 			class="min-w-0"
 			@click="
 				emit('onNavigate', `/project/${props.version.project_id}/version/${props.version.id}`)
@@ -41,6 +41,10 @@ import { computed } from 'vue'
 import { ButtonLink, IconButton } from '#ui/components/base/buttons'
 
 import { VersionChannelIndicator } from '../index'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
+
+const { formatMessage } = useVIntl()
 
 const props = defineProps<{
 	version: Version

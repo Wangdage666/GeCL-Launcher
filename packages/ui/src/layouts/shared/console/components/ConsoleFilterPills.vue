@@ -1,6 +1,6 @@
 <template>
 	<FilterPills v-model="selectedFilters" :options="visibleOptions">
-		<template #all> 全部 </template>
+		<template #all> {{ formatMessage(geclUiMessages.all) }} </template>
 	</FilterPills>
 </template>
 
@@ -8,11 +8,15 @@
 import { computed } from 'vue'
 
 import FilterPills from '#ui/components/base/FilterPills.vue'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 import type { ConditionalLevel } from '../composables/console-filtering'
 import type { LogLevel } from '../types'
 
 type FilterValue = LogLevel | 'all'
+
+const { formatMessage } = useVIntl()
 
 const ALWAYS_VISIBLE: Array<{ id: LogLevel; label: string }> = [
 	{ id: 'error', label: 'Error' },

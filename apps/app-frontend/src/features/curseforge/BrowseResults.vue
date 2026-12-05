@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import {
 	Button,
+	defineMessages,
 	ProjectCard,
 	ProjectCardList,
 	Pagination,
 	LoadingIndicator,
+	useVIntl,
 	type BrowseInstallPreferences,
 } from '@modrinth/ui'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -24,6 +26,36 @@ const props = defineProps<{
 }>()
 const route = useRoute()
 const router = useRouter()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	oneFilter: {
+		id: 'gecl.curseforge.browse.one-filter',
+		defaultMessage: 'CurseForge 请一次选择一个游戏版本和一种加载器。',
+	},
+	mapUnavailable: {
+		id: 'gecl.curseforge.browse.map-unavailable',
+		defaultMessage: '中文名称对照暂不可用，已使用原词搜索。',
+	},
+	partialFailure: {
+		id: 'gecl.curseforge.browse.partial-failure',
+		defaultMessage: '部分中文名称查询失败，已显示成功取得的结果。',
+	},
+	noMapping: {
+		id: 'gecl.curseforge.browse.no-mapping',
+		defaultMessage: '暂未找到这个中文名的 CurseForge 对照，可尝试英文名。',
+	},
+	results: { id: 'gecl.curseforge.browse.results', defaultMessage: 'CurseForge 搜索结果' },
+	resultCount: { id: 'gecl.curseforge.browse.result-count', defaultMessage: '{count} 个结果' },
+	searching: { id: 'gecl.curseforge.browse.searching', defaultMessage: '正在搜索 CurseForge' },
+	failed: { id: 'gecl.curseforge.browse.failed', defaultMessage: 'CurseForge 查询失败：{error}' },
+	retry: { id: 'gecl.curseforge.browse.retry', defaultMessage: '重试' },
+	empty: {
+		id: 'gecl.curseforge.browse.empty',
+		defaultMessage: 'CurseForge 没有符合当前条件的模组。',
+	},
+	viewVersions: { id: 'gecl.curseforge.browse.view-versions', defaultMessage: '查看版本' },
+	listSeparator: { id: 'gecl.curseforge.project.list-separator', defaultMessage: '、' },
+})
 const result = ref<Page<Project> | null>(null)
 const page = ref(1)
 const loading = ref(false)
@@ -63,7 +95,7 @@ async function load() {
 		const versions = props.preferences.gameVersions ?? []
 		const loaders = props.preferences.loaders ?? []
 		if (versions.length > 1 || loaders.length > 1)
-			throw new Error('CurseForge 请一次选择一个游戏版本和一种加载器。')
+			throw new Error(formatMessage(messages.oneFilter))
 		const request = {
 			query: props.query,
 			gameVersion: versions[0],
@@ -76,7 +108,7 @@ async function load() {
 		if (/\p{Script=Han}/u.test(props.query)) {
 			const entries = await findChineseMods(props.query, signal).catch((error) => {
 				if (signal.aborted) throw error
-				note.value = '中文名称对照暂不可用，已使用原词搜索。'
+				note.value = formatMessage(messages.mapUnavailable)
 				return []
 			})
 			const slugs = [...new Set(entries.flatMap((entry) => entry.curseforgeSlugs ?? []))]
@@ -105,10 +137,10 @@ async function load() {
 					},
 				}
 				if (successful.length < responses.length)
-					note.value = '部分中文名称查询失败，已显示成功取得的结果。'
+					note.value = formatMessage(messages.partialFailure)
 			} else {
 				response = await search(request)
-				note.value = '暂未找到这个中文名的 CurseForge 对照，可尝试英文名。'
+				note.value = formatMessage(messages.noMapping)
 			}
 		} else response = await search(request)
 		if (current === revision) result.value = response
@@ -150,26 +182,32 @@ function link(project: Project) {
 }
 </script>
 <template>
-	<section v-if="active" class="mt-4 flex flex-col gap-3" aria-label="CurseForge 搜索结果">
+	<section
+		v-if="active"
+		class="mt-4 flex flex-col gap-3"
+		:aria-label="formatMessage(messages.results)"
+	>
 		<h2 class="m-0 text-base font-semibold text-contrast">
 			CurseForge
-			<span v-if="result" class="font-normal text-secondary"
-				>{{ result.pagination.totalCount.toLocaleString() }} 个结果</span
-			>
+			<span v-if="result" class="font-normal text-secondary">{{
+				formatMessage(messages.resultCount, {
+					count: result.pagination.totalCount.toLocaleString(),
+				})
+			}}</span>
 		</h2>
-		<div v-if="loading" role="status" aria-label="正在搜索 CurseForge" class="py-6">
+		<div v-if="loading" role="status" :aria-label="formatMessage(messages.searching)" class="py-6">
 			<LoadingIndicator />
 		</div>
 		<div v-else-if="error" role="alert" class="flex items-center gap-3">
-			<span class="text-red">CurseForge 查询失败：{{ error }}</span
-			><Button @click="load">重试</Button>
+			<span class="text-red">{{ formatMessage(messages.failed, { error }) }}</span
+			><Button @click="load">{{ formatMessage(messages.retry) }}</Button>
 		</div>
 		<template v-else>
 			<p v-if="note && !result?.data.length" role="status" class="m-0 text-sm text-secondary">
 				{{ note }}
 			</p>
 			<p v-if="!result?.data.length" class="py-6 text-center">
-				CurseForge 没有符合当前条件的模组。
+				{{ formatMessage(messages.empty) }}
 			</p>
 			<ProjectCardList v-else :layout="layout">
 				<ProjectCard
@@ -185,7 +223,7 @@ function link(project: Project) {
 					source="CurseForge"
 					:icon-url="project.logo?.thumbnailUrl ?? project.logo?.url"
 					:author="{
-						name: project.authors.map((a) => a.name).join('、'),
+						name: project.authors.map((a) => a.name).join(formatMessage(messages.listSeparator)),
 						link: project.authors[0]?.url,
 					}"
 					:summary="project.summary"
@@ -195,7 +233,9 @@ function link(project: Project) {
 					:banner="project.screenshots[0]?.thumbnailUrl ?? project.screenshots[0]?.url"
 				>
 					<template #actions
-						><Button @click="router.push(link(project))">查看版本</Button></template
+						><Button @click="router.push(link(project))">{{
+							formatMessage(messages.viewVersions)
+						}}</Button></template
 					>
 				</ProjectCard>
 			</ProjectCardList>

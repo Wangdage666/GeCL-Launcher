@@ -62,6 +62,7 @@ const props = defineProps<{
 }>()
 
 const messages = defineMessages({
+	repairRuntime: { id: 'gecl.instance-item.repair-runtime', defaultMessage: '补全运行环境' },
 	newInstance: {
 		id: 'app.home.jump-back-in.new-instance',
 		defaultMessage: 'New instance',
@@ -80,7 +81,7 @@ const messages = defineMessages({
 	},
 	moreOptions: {
 		id: 'app.home.jump-back-in.more-options',
-		defaultMessage: "更多选项",
+		defaultMessage: '更多选项',
 	},
 	viewInstance: {
 		id: 'app.home.jump-back-in.view-instance',
@@ -107,14 +108,22 @@ const loader = computed(() => {
 const loading = ref(false)
 const playing = ref(false)
 const installing = computed(() => props.instance.install_stage.includes('installing'))
-const requiresInstall = computed(() => ['not_installed', 'pack_installed'].includes(props.instance.install_stage))
+const requiresInstall = computed(() =>
+	['not_installed', 'pack_installed'].includes(props.instance.install_stage),
+)
 
 const play = async (event: MouseEvent) => {
 	event?.stopPropagation()
 	if (playDisabled.value) return
 	if (requiresInstall.value) {
 		loading.value = true
-		try { await install_existing_instance(props.instance.id, false) } catch (err) { handleError(err) } finally { loading.value = false }
+		try {
+			await install_existing_instance(props.instance.id, false)
+		} catch (err) {
+			handleError(err)
+		} finally {
+			loading.value = false
+		}
 		return
 	}
 	loading.value = true
@@ -210,8 +219,12 @@ const contextMenuOptions = computed((): ButtonMenuOption[] => [
 			}
 		: {
 				id: 'play',
-				label: requiresInstall.value && !installing.value ? '补全运行环境' : formatMessage(
-					installing.value ? commonMessages.installingLabel : commonMessages.playButton,
+				label: formatMessage(
+					requiresInstall.value && !installing.value
+						? messages.repairRuntime
+						: installing.value
+							? commonMessages.installingLabel
+							: commonMessages.playButton,
 				),
 				icon: installing.value ? SpinnerIcon : requiresInstall.value ? DownloadIcon : PlayIcon,
 				tone: 'brand',
@@ -311,7 +324,13 @@ function openContextMenu(event: MouseEvent) {
 						<DownloadIcon v-else-if="requiresInstall" aria-hidden="true" />
 						<PlayIcon v-else aria-hidden="true" />
 						{{
-							requiresInstall && !installing ? '补全运行环境' : formatMessage(installing ? commonMessages.installingLabel : commonMessages.playButton)
+							formatMessage(
+								requiresInstall && !installing
+									? messages.repairRuntime
+									: installing
+										? commonMessages.installingLabel
+										: commonMessages.playButton,
+							)
 						}}
 					</Button>
 					<TeleportOverflowMenu

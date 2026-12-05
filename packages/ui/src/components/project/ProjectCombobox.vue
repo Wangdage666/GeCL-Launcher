@@ -26,6 +26,8 @@ import { defineAsyncComponent, h, markRaw, ref, watch } from 'vue'
 import { injectModrinthClient, injectNotificationManager } from '../../providers'
 import type { ComboboxOption, ComboboxSearchInputVariant } from '../base/Combobox.vue'
 import Combobox from '../base/Combobox.vue'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 export type ProjectType =
 	| 'mod'
@@ -45,6 +47,7 @@ export interface SearchHit {
 	author?: string
 }
 
+const { formatMessage } = useVIntl()
 const props = withDefaults(
 	defineProps<{
 		/** Filter by project types */
@@ -77,10 +80,10 @@ const props = withDefaults(
 		userId?: string
 	}>(),
 	{
-		placeholder: "选择项目",
+		placeholder: () => useVIntl().formatMessage(geclUiMessages.selectProject),
 		searchPlaceholder: 'Search by name or paste ID...',
 		loadingMessage: 'Loading...',
-		noResultsMessage: "未找到结果",
+		noResultsMessage: () => useVIntl().formatMessage(geclUiMessages.noResults),
 		disabled: false,
 		searchInputVariant: 'surface',
 		syncWithSelection: true,
@@ -257,7 +260,7 @@ const search = async (query: string) => {
 	} catch (error: unknown) {
 		const err = error as { data?: { description?: string } }
 		addNotification({
-			title: "发生错误",
+			title: formatMessage(geclUiMessages.errorOccurred),
 			text: err.data ? err.data.description : String(error),
 			type: 'error',
 		})

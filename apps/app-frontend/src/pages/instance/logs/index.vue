@@ -7,9 +7,11 @@
 <script setup>
 import {
 	ConsolePageLayout,
+	defineMessages,
 	injectModrinthClient,
 	injectNotificationManager,
 	provideConsoleManager,
+	useVIntl,
 } from '@modrinth/ui'
 import { useQuery } from '@tanstack/vue-query'
 import { computed, ref, shallowRef, triggerRef, watch, watchEffect } from 'vue'
@@ -17,6 +19,15 @@ import { computed, ref, shallowRef, triggerRef, watch, watchEffect } from 'vue'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useInstanceConsole } from '@/composables/useInstanceConsole'
 import { delete_logs_by_filename, get_output_by_filename } from '@/helpers/logs.js'
+
+const { formatMessage } = useVIntl()
+const logMessages = defineMessages({
+	liveLog: { id: 'gecl.logs.live', defaultMessage: '实时日志' },
+	deleteDisabled: {
+		id: 'gecl.logs.delete-disabled',
+		defaultMessage: '游戏版本运行时无法删除 latest.log',
+	},
+})
 
 import { injectInstancePage } from '../instance-context'
 import { instanceKeys } from '../query-options'
@@ -49,7 +60,7 @@ await consoleHydrationQuery.suspense()
 
 function buildLogList(rawLogs) {
 	return [
-		{ name: "实时日志", live: true },
+		{ name: formatMessage(logMessages.liveLog), live: true },
 		...rawLogs
 			.filter(
 				(log) =>
@@ -155,7 +166,7 @@ provideConsoleManager({
 	},
 	onDelete: deleteSelectedLog,
 	deleteDisabled,
-	deleteDisabledTooltip: "游戏版本运行时无法删除 latest.log",
+	deleteDisabledTooltip: formatMessage(logMessages.deleteDisabled),
 	shareDisabled: instancePage.offline,
 	emptyStateType: 'instance',
 	crashAnalysis,

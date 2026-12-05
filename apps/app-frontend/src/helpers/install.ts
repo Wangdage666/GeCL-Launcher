@@ -1,3 +1,4 @@
+import { defineMessage } from '@modrinth/ui'
 import { invoke } from '@tauri-apps/api/core'
 
 import type { InstallErrorView } from '@/generated/app-events/InstallErrorView'
@@ -8,6 +9,7 @@ import type { InstallPhaseId } from '@/generated/app-events/InstallPhaseId'
 import type { InstallProgress } from '@/generated/app-events/InstallProgress'
 import type { InstallProgressSecondary } from '@/generated/app-events/InstallProgressSecondary'
 import type { AppEvents } from '@/providers/app-events'
+import { translate } from '@/helpers/translate'
 
 import type { InstanceIconConfig, InstanceLink, InstanceLoader } from './types'
 
@@ -148,11 +150,16 @@ export function getSharedInstanceUnavailableReason(
 	return SHARED_INSTANCE_UNAVAILABLE_ERROR_CODES[error.code] ?? null
 }
 
+const unknownErrorMessage = defineMessage({
+	id: 'gecl.install.unknown-error',
+	defaultMessage: '未知错误',
+})
+
 export function getErrorMessage(error: unknown): string {
 	if (typeof error === 'string') return error
-	if (error instanceof Error) return error.message || "未知错误"
+	if (error instanceof Error) return error.message || translate(unknownErrorMessage)
 	if (isRecord(error) && typeof error.message === 'string') return error.message
-	return "未知错误"
+	return translate(unknownErrorMessage)
 }
 
 export async function install_get_modpack_preview(location: CreatePackLocation) {

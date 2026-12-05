@@ -1,7 +1,24 @@
+import { defineMessages } from '@modrinth/ui'
 import { Channel, invoke } from '@tauri-apps/api/core'
 import { ref } from 'vue'
 
 import { get_all as runningProcesses } from '@/helpers/process'
+import { translate } from '@/helpers/translate'
+
+/** Text shared by the startup prompt and the settings page. */
+export const updateMessages = defineMessages({
+	found: { id: 'gecl.update.found', defaultMessage: '发现新版本' },
+	available: { id: 'gecl.update.available', defaultMessage: 'gecl {version} 可用，当前 {current}' },
+	downloading: { id: 'gecl.update.downloading', defaultMessage: '正在下载 {done} / {total} MB' },
+	installing: { id: 'gecl.update.installing', defaultMessage: '正在安装，完成后自动重启' },
+	gameRunning: { id: 'gecl.update.game-running', defaultMessage: '请先关闭正在运行的游戏' },
+	skip: { id: 'gecl.update.skip', defaultMessage: '跳过此版本' },
+	later: { id: 'gecl.update.later', defaultMessage: '以后' },
+	cancel: { id: 'gecl.update.cancel', defaultMessage: '取消' },
+	cancelling: { id: 'gecl.update.cancelling', defaultMessage: '正在取消…' },
+	update: { id: 'gecl.update.update', defaultMessage: '更新' },
+	retry: { id: 'gecl.update.retry', defaultMessage: '重试' },
+})
 
 export interface AppUpdateInfo {
 	version: string
@@ -76,7 +93,7 @@ async function install() {
 	error.value = ''
 	try {
 		if (((await runningProcesses()) as unknown[]).length) {
-			error.value = '请先关闭正在运行的游戏'
+			error.value = translate(updateMessages.gameRunning)
 			return
 		}
 		phase.value = 'downloading'
@@ -138,5 +155,8 @@ export function useAppUpdate() {
 }
 
 export const downloadProgressLabel = (done: number, total: number) =>
-	`正在下载 ${(done / 1048576).toFixed(1)} / ${(total / 1048576).toFixed(1)} MB`
-export const INSTALLING_LABEL = '正在安装，完成后自动重启'
+	translate(updateMessages.downloading, {
+		done: (done / 1048576).toFixed(1),
+		total: (total / 1048576).toFixed(1),
+	})
+export const installingLabel = () => translate(updateMessages.installing)

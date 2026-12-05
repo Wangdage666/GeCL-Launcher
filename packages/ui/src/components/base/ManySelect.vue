@@ -3,7 +3,7 @@
 		v-if="options.length > 1 || showAlways"
 		v-bind="$attrs"
 		:disabled="disabled"
-		:label="tooltip || '选择选项'"
+		:label="tooltip || formatMessage(geclUiMessages.selectOption)"
 		:tooltip="tooltip"
 		placement="bottom-start"
 		@open="searchQuery = ''"
@@ -20,7 +20,7 @@
 					ref="searchInput"
 					v-model="searchQuery"
 					:icon="SearchIcon"
-					placeholder="搜索…"
+					:placeholder="formatMessage(geclUiMessages.search)"
 					type="text"
 					wrapper-class="mb-2 w-full"
 					@keydown.enter="
@@ -71,9 +71,12 @@ import { computed, ref } from 'vue'
 import { Button, TeleportPopoutMenu } from './buttons'
 import Input from './inputs/Input.vue'
 import ScrollablePanel from './ScrollablePanel.vue'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 type Option = string | number | object
 
+const { formatMessage } = useVIntl()
 const props = withDefaults(
 	defineProps<{
 		modelValue: Option[]

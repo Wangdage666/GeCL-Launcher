@@ -8,7 +8,7 @@
 		>
 			<IconButton
 				type="quiet"
-				label="最小化窗口"
+				:label="formatMessage(messages.minimize)"
 				class="relative before:absolute before:-inset-y-[9px] before:-inset-x-[6px] before:content-['']"
 				@click="getCurrentWindow().minimize()"
 			>
@@ -16,7 +16,7 @@
 			</IconButton>
 			<IconButton
 				type="quiet"
-				label="最大化或还原窗口"
+				:label="formatMessage(messages.maximize)"
 				class="relative before:absolute before:-inset-y-[9px] before:-inset-x-[6px] before:content-['']"
 				@click="getCurrentWindow().toggleMaximize()"
 			>
@@ -25,7 +25,7 @@
 			</IconButton>
 			<IconButton
 				type="quiet"
-				label="关闭窗口"
+				:label="formatMessage(messages.close)"
 				class="close-button relative before:absolute before:-inset-y-[9px] before:-left-[6px] before:-right-[9px] before:content-[''] hover:!bg-red focus-visible:!bg-red"
 				@click="handleClose"
 			>
@@ -37,12 +37,19 @@
 
 <script setup>
 import { MaximizeIcon, MinimizeIcon, RestoreIcon, XIcon } from '@modrinth/assets'
-import { IconButton } from '@modrinth/ui'
+import { defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { saveWindowState, StateFlags } from '@tauri-apps/plugin-window-state'
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { useAppSettings } from '@/composables/use-app-settings.ts'
+
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	minimize: { id: 'gecl.window.minimize', defaultMessage: '最小化窗口' },
+	maximize: { id: 'gecl.window.maximize', defaultMessage: '最大化或还原窗口' },
+	close: { id: 'gecl.window.close', defaultMessage: '关闭窗口' },
+})
 import { get as getSettings } from '@/helpers/settings.ts'
 import { getOS } from '@/helpers/utils.js'
 

@@ -1,8 +1,15 @@
 <script setup lang="ts">
-import { Button, Input, NewModal } from '@modrinth/ui'
+import { Button, defineMessages, Input, NewModal, useVIntl } from '@modrinth/ui'
 import { invoke } from '@tauri-apps/api/core'
 import { onBeforeUnmount, ref } from 'vue'
 import ArtworkPicker from './artwork-picker.vue'
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	header: { id: 'gecl.pack-import.header', defaultMessage: '导入整合包' },
+	name: { id: 'gecl.pack-import.name', defaultMessage: '名称' },
+	cancel: { id: 'gecl.pack-import.cancel', defaultMessage: '取消' },
+	import: { id: 'gecl.pack-import.import', defaultMessage: '导入' },
+})
 const modal = ref<InstanceType<typeof NewModal>>()
 const name = ref('')
 const icon = ref<string | null>(null)
@@ -32,16 +39,20 @@ onBeforeUnmount(cancel)
 defineExpose({ show })
 </script>
 <template>
-	<NewModal ref="modal" header="导入整合包" width="30rem" :on-hide="cancel">
+	<NewModal ref="modal" :header="formatMessage(messages.header)" width="30rem" :on-hide="cancel">
 		<div class="flex flex-col gap-4">
 			<ArtworkPicker v-model="icon" />
-			<label for="import-pack-name" class="font-semibold text-contrast">名称</label>
+			<label for="import-pack-name" class="font-semibold text-contrast">{{
+				formatMessage(messages.name)
+			}}</label>
 			<Input id="import-pack-name" v-model="name" />
 		</div>
 		<template #actions>
 			<div class="flex items-center justify-end gap-2">
-				<Button type="outlined" @click="modal?.hide()">取消</Button>
-				<Button type="colored" color="brand" :disabled="!name.trim()" @click="proceed">导入</Button>
+				<Button type="outlined" @click="modal?.hide()">{{ formatMessage(messages.cancel) }}</Button>
+				<Button type="colored" color="brand" :disabled="!name.trim()" @click="proceed">{{
+					formatMessage(messages.import)
+				}}</Button>
 			</div>
 		</template>
 	</NewModal>

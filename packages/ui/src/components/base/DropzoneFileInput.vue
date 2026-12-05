@@ -52,11 +52,14 @@ import { ref } from 'vue'
 
 import { useFormatBytes } from '../../composables'
 import { injectNotificationManager } from '../../providers'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 const { addNotification } = injectNotificationManager()
 
 const fileInput = ref<HTMLInputElement | null>(null)
 
+const { formatMessage } = useVIntl()
 const emit = defineEmits<{
 	(e: 'change', files: File[]): void
 }>()
@@ -73,8 +76,8 @@ const props = withDefaults(
 		size?: 'small' | 'medium' | 'large'
 	}>(),
 	{
-		primaryPrompt: "将文件拖到此处，或点击上传",
-		secondaryPrompt: "仅接受支持的文件类型",
+		primaryPrompt: () => useVIntl().formatMessage(geclUiMessages.dropzonePrimary),
+		secondaryPrompt: () => useVIntl().formatMessage(geclUiMessages.dropzoneSecondary),
 		size: 'large',
 	},
 )
@@ -119,8 +122,8 @@ function addFiles(incoming: FileList, shouldNotReset = false) {
 	if (invalidFiles.length > 0) {
 		for (const file of invalidFiles) {
 			addNotification({
-				title: "文件无效",
-				text: `The file "${file.name}" is not a valid file type for this project.`,
+				title: formatMessage(geclUiMessages.invalidFile),
+				text: formatMessage(geclUiMessages.invalidFileBody, { name: file.name }),
 				type: 'error',
 			})
 		}

@@ -3,8 +3,10 @@ import type {
 	CreationFlowContextValue,
 	CreationFlowModal,
 } from '@modrinth/ui'
+import { defineMessage } from '@modrinth/ui'
 import { open } from '@tauri-apps/plugin-dialog'
 import { provide, ref, useTemplateRef } from 'vue'
+import { translate } from '@/helpers/translate'
 import type { ComponentExposed } from 'vue-component-type-helpers'
 import { useRouter } from 'vue-router'
 
@@ -25,6 +27,11 @@ import {
 import { list } from '@/helpers/instance'
 import { get_loader_versions as getLoaderManifest } from '@/helpers/metadata.js'
 import type { InstanceIconConfig, InstanceLoader } from '@/helpers/types'
+
+const modpackFilterMessage = defineMessage({
+	id: 'gecl.creation.modpack-filter',
+	defaultMessage: '整合包',
+})
 
 export function setupCreationModal(
 	notificationManager: AbstractWebNotificationManager,
@@ -65,7 +72,7 @@ export function setupCreationModal(
 		try {
 			const path = await open({
 				multiple: false,
-				filters: [{ name: '整合包', extensions: ['mrpack'] }],
+				filters: [{ name: translate(modpackFilterMessage), extensions: ['mrpack'] }],
 			})
 			if (typeof path !== 'string') return
 			await installationModal.value?.show()

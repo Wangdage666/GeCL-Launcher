@@ -30,5 +30,29 @@ for (const scope of ['apps/app-frontend', 'packages/ui']) {
 		}
 	}
 	console.log(`${scope}: ${Object.keys(contract).length} messages checked`)
+
+	// Other locales must parse and keep the same placeholders and tags as Simplified Chinese.
+	const signatures = new Map()
+	for (const locale of ['zh-CN', 'zh-TW', 'en-US', 'ja-JP', 'ko-KR']) {
+		const messages = JSON.parse(
+			fs.readFileSync(`${scope}/src/locales/${locale}/index.json`, 'utf8'),
+		)
+		for (const [key, entry] of Object.entries(messages)) {
+			const text = entry?.message ?? entry?.defaultMessage
+			try {
+				const signature = parameters(parse(text))
+				if (!signatures.has(key)) signatures.set(key, { locale, signature })
+				else if (signatures.get(key).signature !== signature) {
+					console.error(scope, locale, key, JSON.stringify({ expected: signatures.get(key), text }))
+					errors++
+				}
+			} catch (error) {
+				console.error(scope, locale, key, error.message, JSON.stringify(text))
+				errors++
+			}
+		}
+		if (locale !== 'zh-CN')
+			console.log(`${scope}: ${locale} ${Object.keys(messages).length} messages checked`)
+	}
 }
 if (errors) process.exitCode = 1

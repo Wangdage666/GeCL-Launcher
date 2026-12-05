@@ -557,6 +557,21 @@ onBeforeUnmount(() => {
 })
 
 const messages = defineMessages({
+	chineseUnavailable: {
+		id: 'gecl.browse.chinese-unavailable',
+		defaultMessage: '中文名称查询暂时不可用，可稍后重试或使用英文名。',
+	},
+	chineseNoMatch: {
+		id: 'gecl.browse.chinese-no-match',
+		defaultMessage: '暂未找到这个中文名对应的 Modrinth 项目，可尝试英文名。',
+	},
+	oneFilter: {
+		id: 'gecl.browse.one-filter',
+		defaultMessage: '请一次选择一个游戏版本和一种加载器。',
+	},
+	openInCurseForge: { id: 'gecl.browse.open-in-curseforge', defaultMessage: '在 CurseForge 打开' },
+	searchSource: { id: 'gecl.browse.search-source', defaultMessage: '搜索来源' },
+	allSources: { id: 'gecl.browse.all-sources', defaultMessage: '全部来源' },
 	addServersToInstance: {
 		id: 'app.browse.add-servers-to-instance',
 		defaultMessage: 'Adding server to instance',
@@ -1160,7 +1175,7 @@ async function search(requestParams: string) {
 	const entries = /\p{Script=Han}/u.test(query)
 		? await findChineseMods(query, controller.signal).catch(() => {
 				if (!controller.signal.aborted)
-					chineseSearchNote.value = '中文名称查询暂时不可用，可稍后重试或使用英文名。'
+					chineseSearchNote.value = formatMessage(messages.chineseUnavailable)
 				return []
 			})
 		: []
@@ -1181,7 +1196,7 @@ async function search(requestParams: string) {
 			name: 'CurseForge',
 			load: async (start: number, size: number) => {
 				if ((preferences.gameVersions?.length ?? 0) > 1 || (preferences.loaders?.length ?? 0) > 1)
-					throw new Error('请一次选择一个游戏版本和一种加载器。')
+					throw new Error(formatMessage(messages.oneFilter))
 				const result = await searchCurseForge(
 					{
 						query,
@@ -1219,7 +1234,9 @@ async function search(requestParams: string) {
 	const rank = (hit: Labrinth.Search.v3.ResultSearchProject) => {
 		const cfProject = curseforgeProjects.get(hit.project_id)
 		const original = cfProject?.name ?? originalModTitles.get(hit.project_id) ?? hit.name
-		const entry = cachedMcmodEntry(cfProject ? mcmodProject(cfProject) : { ...hit, title: original })
+		const entry = cachedMcmodEntry(
+			cfProject ? mcmodProject(cfProject) : { ...hit, title: original },
+		)
 		return (
 			nameMatchTier(query, [original, entry?.name, entry?.originalName, hit.slug]) * 1000 +
 			entryOrder(hit)
@@ -1256,11 +1273,11 @@ async function searchModrinth(
 		try {
 			chineseEntries = knownEntries ?? (await findChineseMods(query, controller.signal))
 			if (!chineseEntries.length && !chineseSearchNote.value)
-				chineseSearchNote.value = '暂未找到这个中文名对应的 Modrinth 项目，可尝试英文名。'
+				chineseSearchNote.value = formatMessage(messages.chineseNoMatch)
 			requestParams = withChineseMatches(requestParams, chineseEntries)
 		} catch (error) {
 			if (!controller.signal.aborted)
-				chineseSearchNote.value = '中文名称查询暂时不可用，可稍后重试或使用英文名。'
+				chineseSearchNote.value = formatMessage(messages.chineseUnavailable)
 		}
 	}
 	if (controller.signal.aborted)
@@ -1608,7 +1625,7 @@ provideBrowseManager({
 		contextMenuRef.value?.open(event, [
 			{
 				id: 'open_link',
-				label: '在 CurseForge 打开',
+				label: formatMessage(messages.openInCurseForge),
 				icon: GlobeIcon,
 				action: () => void import('@tauri-apps/plugin-opener').then(({ openUrl }) => openUrl(url)),
 			},
@@ -1631,11 +1648,11 @@ provideBrowseManager({
 				<div
 					v-if="projectType === 'mod'"
 					class="flex flex-wrap items-center gap-2 py-2"
-					aria-label="搜索来源"
+					:aria-label="formatMessage(messages.searchSource)"
 				>
 					<Button
 						v-for="source in [
-							['all', '全部来源'],
+							['all', formatMessage(messages.allSources)],
 							['modrinth', 'Modrinth'],
 							['curseforge', 'CurseForge'],
 						] as const"
@@ -1656,7 +1673,7 @@ provideBrowseManager({
 					class="flex items-center gap-2"
 				>
 					<span class="text-red">{{ error }}</span
-					><Button @click="retrySources">重试</Button>
+					><Button @click="retrySources">{{ formatMessage(commonMessages.retryButton) }}</Button>
 				</div>
 				<p v-if="chineseSearchNote" role="status" class="text-sm text-secondary">
 					{{ chineseSearchNote }}

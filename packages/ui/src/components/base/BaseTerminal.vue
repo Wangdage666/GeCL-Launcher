@@ -12,7 +12,12 @@
 				/>
 			</Transition>
 			<div v-if="!isAtBottom" class="absolute bottom-4 right-4 z-10">
-				<IconButton size="xl" label="滚动到底部" class="!shadow-2xl" @click="scrollToBottom">
+				<IconButton
+					size="xl"
+					:label="formatMessage(geclUiMessages.scrollToBottom)"
+					class="!shadow-2xl"
+					@click="scrollToBottom"
+				>
 					<ChevronDownIcon />
 				</IconButton>
 			</div>
@@ -44,7 +49,10 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { IconButton } from '#ui/components/base/buttons'
 import Input from '#ui/components/base/inputs/Input.vue'
 import { useTerminal } from '#ui/composables/terminal'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
+const { formatMessage } = useVIntl()
 const props = withDefaults(
 	defineProps<{
 		scrollback?: number

@@ -107,9 +107,7 @@
 							:style="{ maxHeight: maxContentHeight }"
 							@scroll="checkScrollState"
 						>
-							<slot
-								>无法显示此窗口的内容。请反馈错误，并说明出错前的操作。</slot
-							>
+							<slot>{{ formatMessage(geclUiMessages.modalError) }}</slot>
 						</div>
 
 						<Transition
@@ -170,6 +168,7 @@ import {
 import { useScrollIndicator } from '../../composables/scroll-indicator'
 import { injectModalBehavior } from '../../providers'
 import { commonMessages } from '../../utils/common-messages'
+import { geclUiMessages } from '../../utils/gecl-messages'
 
 const { formatMessage } = useVIntl()
 

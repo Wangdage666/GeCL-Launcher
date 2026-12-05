@@ -1,12 +1,24 @@
 <script setup lang="ts">
 import { DropdownIcon, FolderOpenIcon, PlusIcon } from '@modrinth/assets'
-import { Button, injectNotificationManager, TeleportOverflowMenu } from '@modrinth/ui'
+import {
+	Button,
+	defineMessages,
+	injectNotificationManager,
+	TeleportOverflowMenu,
+	useVIntl,
+} from '@modrinth/ui'
 import { open } from '@tauri-apps/plugin-dialog'
 import { useRouter } from 'vue-router'
 
 import { add_project_from_path } from '@/helpers/instance'
 
 const { handleError } = injectNotificationManager()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	installContent: { id: 'gecl.add-content.install', defaultMessage: '安装内容' },
+	moreOptions: { id: 'gecl.add-content.more-options', defaultMessage: '更多选项' },
+	fromFile: { id: 'gecl.add-content.from-file', defaultMessage: '从文件添加' },
+})
 
 const props = defineProps({
 	instance: {
@@ -37,13 +49,14 @@ const handleSearchContent = async () => {
 <template>
 	<div class="joined-buttons">
 		<Button @click="handleSearchContent">
-			<PlusIcon /> 安装内容 </Button>
+			<PlusIcon /> {{ formatMessage(messages.installContent) }}
+		</Button>
 		<TeleportOverflowMenu
-			label="更多选项"
+			:label="formatMessage(messages.moreOptions)"
 			:options="[
 				{
 					id: 'from_file',
-					label: 'Add from file',
+					label: formatMessage(messages.fromFile),
 					action: handleAddContentFromFile,
 				},
 			]"
@@ -52,7 +65,7 @@ const handleSearchContent = async () => {
 			<DropdownIcon />
 			<template #from_file>
 				<FolderOpenIcon />
-				<span class="no-wrap"> 从文件添加 </span>
+				<span class="no-wrap"> {{ formatMessage(messages.fromFile) }} </span>
 			</template>
 		</TeleportOverflowMenu>
 	</div>

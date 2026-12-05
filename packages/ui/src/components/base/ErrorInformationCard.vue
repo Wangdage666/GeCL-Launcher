@@ -66,7 +66,8 @@
 
 			<Button v-if="errorDetails" size="xl" class="flex-1" @click="copyErrorInformation">
 				<CopyIcon v-if="!infoCopied" class="size-4" />
-				<CheckIcon v-else class="size-4" /> 复制信息 </Button>
+				<CheckIcon v-else class="size-4" /> {{ formatMessage(geclUiMessages.copyInfo) }}
+			</Button>
 		</div>
 	</div>
 </template>
@@ -77,7 +78,10 @@ import type { Component } from 'vue'
 import { ref } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
+const { formatMessage } = useVIntl()
 const infoCopied = ref(false)
 
 const props = defineProps<{

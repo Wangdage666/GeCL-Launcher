@@ -40,7 +40,7 @@
 					:href="`https://modrinth.com/${project.project_type}/${project.slug}/version/${version.id}`"
 					target="_blank"
 				>
-					官网 <ExternalIcon aria-hidden="true" />
+					{{ formatMessage(messages.website) }} <ExternalIcon aria-hidden="true" />
 				</ButtonLink>
 			</template>
 			<template #supplementaryResourceActions="{ file }">
@@ -55,12 +55,7 @@
 
 <script setup lang="ts">
 import type { Labrinth } from '@modrinth/api-client'
-import {
-	CheckIcon,
-	DownloadIcon,
-	ExternalIcon,
-	VersionIcon,
-} from '@modrinth/assets'
+import { CheckIcon, DownloadIcon, ExternalIcon, VersionIcon } from '@modrinth/assets'
 import { BackToParentLink, Button, ButtonLink } from '@modrinth/ui'
 import {
 	commonMessages,
@@ -81,13 +76,14 @@ const { formatMessage } = useVIntl()
 const formatBytes = useFormatBytes()
 
 const messages = defineMessages({
+	website: { id: 'gecl.curseforge.project.website', defaultMessage: '官网' },
 	allVersions: {
 		id: 'app.project.version.all-versions',
 		defaultMessage: 'All versions',
 	},
 	installing: {
 		id: 'app.project.version.installing',
-		defaultMessage: "正在安装",
+		defaultMessage: '正在安装',
 	},
 	downloadInBrowser: {
 		id: 'app.project.version.download-in-browser',

@@ -25,6 +25,7 @@ import ProgressSpinner from '#ui/components/base/ProgressSpinner.vue'
 import Toggle from '#ui/components/base/Toggle.vue'
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
 import { commonMessages } from '#ui/utils/common-messages'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 import { truncatedTooltip } from '#ui/utils/truncate'
 
 import type {
@@ -308,8 +309,8 @@ const installTooltip = computed(() => {
 						<span
 							v-else-if="localAuthors?.length"
 							class="truncate text-sm leading-5 text-secondary"
-							:title="localAuthors.join('、')"
-							>{{ localAuthors.join('、') }}</span
+							:title="localAuthors.join(formatMessage(geclUiMessages.listSeparator))"
+							>{{ localAuthors.join(formatMessage(geclUiMessages.listSeparator)) }}</span
 						>
 						<span v-else-if="external" class="flex items-center gap-1 text-secondary">
 							<UploadIcon class="size-4 shrink-0" />
@@ -504,7 +505,7 @@ const installTooltip = computed(() => {
 			<TeleportOverflowMenu
 				v-if="overflowOptions?.length"
 				type="quiet"
-				label="更多选项"
+				:label="formatMessage(commonMessages.moreOptionsButton)"
 				:options="overflowOptions"
 				:disabled="isDisabled"
 			>

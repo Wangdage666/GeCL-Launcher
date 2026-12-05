@@ -221,6 +221,8 @@ import type {
 	ButtonType,
 } from './buttons/types'
 import Input from './inputs/Input.vue'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 export interface ComboboxOption<T> {
 	value: T
@@ -322,7 +324,7 @@ const props = withDefaults(
 		searchInputVariant?: ComboboxSearchInputVariant
 	}>(),
 	{
-		placeholder: "选择选项",
+		placeholder: () => useVIntl().formatMessage(geclUiMessages.selectOption),
 		disabled: false,
 		searchable: false,
 		clearable: false,
@@ -331,7 +333,7 @@ const props = withDefaults(
 		showChevron: true,
 		showIconInSelected: false,
 		maxHeight: DEFAULT_MAX_HEIGHT,
-		noOptionsMessage: "未找到结果",
+		noOptionsMessage: () => useVIntl().formatMessage(geclUiMessages.noResults),
 		minSearchLengthToOpen: 0,
 		syncWithSelection: true,
 		selectSearchTextOnFocus: false,

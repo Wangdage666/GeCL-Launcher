@@ -5,7 +5,8 @@
 			class="transition-transform active:scale-[0.95]"
 			:action="clearFilters"
 		>
-			<XCircleIcon /> 清除所有筛选条件 </TagItem>
+			<XCircleIcon /> {{ formatMessage(geclUiMessages.clearFilters) }}
+		</TagItem>
 		<TagItem v-if="selectedIncludedProjectItems.length > 0" :action="removeIncludedProjectFilters">
 			<XIcon />
 			{{
@@ -65,6 +66,7 @@ import {
 	parseDependencyProjectFilterOption,
 } from '../../utils/search'
 import TagItem from '../base/TagItem.vue'
+import { geclUiMessages } from '../../utils/gecl-messages'
 
 const { formatMessage } = useVIntl()
 const { labrinth } = injectModrinthClient()

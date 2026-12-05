@@ -1,5 +1,13 @@
+import { defineMessages } from '@modrinth/ui'
 import { ref } from 'vue'
+import { translate } from '@/helpers/translate'
 import { cancelInstall, install, message, type InstallProgress } from './api'
+const messages = defineMessages({
+	alreadyRunning: {
+		id: 'gecl.curseforge.task.already-running',
+		defaultMessage: '这个游戏版本已有正在安装的 CurseForge 任务，请等待完成。',
+	},
+})
 export interface DownloadTask {
 	id: string
 	instanceId: string
@@ -23,7 +31,7 @@ export function startDownload(
 	const active = downloadTasks.value.find(
 		(job) => job.instanceId === input.instanceId && ['running', 'canceling'].includes(job.status),
 	)
-	if (active) throw new Error('这个游戏版本已有正在安装的 CurseForge 任务，请等待完成。')
+	if (active) throw new Error(translate(messages.alreadyRunning))
 	const id = crypto.randomUUID()
 	downloadTasks.value.push({
 		instanceId: input.instanceId,

@@ -1,8 +1,14 @@
+import { defineMessage } from '@modrinth/ui'
+import { translate } from '@/helpers/translate'
 import { searchBundledMcmod } from './bundled'
 import { learnedMcmodClass, learnMcmod, loadBundledMcmod, publicHtml } from './index'
 import { linkedEntry, searchCandidates, type LinkedMcmodEntry } from './parser'
 
 const storageKey = 'gecl-chinese-mod-search-v2'
+const unavailableMessage = defineMessage({
+	id: 'gecl.mcmod.chinese-search-unavailable',
+	defaultMessage: '暂时无法查询中文名称，请稍后重试或使用英文名。',
+})
 type Cached = { entries: LinkedMcmodEntry[]; expires: number }
 const cache = new Map<string, Cached>()
 const normalize = (query: string) => query.normalize('NFKC').trim().toLowerCase()
@@ -43,7 +49,11 @@ export async function findChineseMods(
 	const url = new URL('https://search.mcmod.cn/s')
 	url.searchParams.set('key', query)
 	url.searchParams.set('mold', '1')
-	const candidates = searchCandidates(await publicHtml(url.toString(), signal, 'foreground'), query, 6)
+	const candidates = searchCandidates(
+		await publicHtml(url.toString(), signal, 'foreground'),
+		query,
+		6,
+	)
 	const entries: (LinkedMcmodEntry | null)[] = Array(candidates.length).fill(null)
 	let next = 0
 	let failures = 0
@@ -87,7 +97,7 @@ export async function findChineseMods(
 			/* Optional cache. */
 		}
 	}
-	if (failures && !matches.length) throw new Error('暂时无法查询中文名称，请稍后重试或使用英文名。')
+	if (failures && !matches.length) throw new Error(translate(unavailableMessage))
 	return matches
 }
 

@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { BoxIcon, XIcon } from '@modrinth/assets'
-import { Button, IconButton, ProgressBar } from '@modrinth/ui'
+import {
+	Button,
+	defineMessages,
+	IconButton,
+	type MessageDescriptor,
+	ProgressBar,
+	useVIntl,
+} from '@modrinth/ui'
 import { invoke } from '@tauri-apps/api/core'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -23,14 +30,35 @@ type Launch = {
 	finished_at: number | null
 	failed: boolean
 }
-const stages: Record<Stage, string> = {
-	preparing: '准备启动',
-	checking_java: '检查 Java',
-	checking_files: '检查游戏文件',
-	starting_java: '启动 Java',
-	loading_mods: '加载模组',
-	loading_resources: '加载游戏资源',
-	window_ready: '游戏窗口已出现',
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	preparing: { id: 'gecl.launch.stage.preparing', defaultMessage: '准备启动' },
+	checkingJava: { id: 'gecl.launch.stage.checking-java', defaultMessage: '检查 Java' },
+	checkingFiles: { id: 'gecl.launch.stage.checking-files', defaultMessage: '检查游戏文件' },
+	startingJava: { id: 'gecl.launch.stage.starting-java', defaultMessage: '启动 Java' },
+	loadingMods: { id: 'gecl.launch.stage.loading-mods', defaultMessage: '加载模组' },
+	loadingResources: { id: 'gecl.launch.stage.loading-resources', defaultMessage: '加载游戏资源' },
+	windowReady: { id: 'gecl.launch.stage.window-ready', defaultMessage: '游戏窗口已出现' },
+	seconds: { id: 'gecl.launch.seconds', defaultMessage: '{seconds} 秒' },
+	minutes: { id: 'gecl.launch.minutes', defaultMessage: '{minutes} 分 {seconds} 秒' },
+	region: { id: 'gecl.launch.region', defaultMessage: '游戏启动进度' },
+	dismiss: { id: 'gecl.launch.dismiss', defaultMessage: '关闭启动提示' },
+	failed: { id: 'gecl.launch.failed', defaultMessage: '启动未完成，请查看日志' },
+	stageProgress: { id: 'gecl.launch.stage-progress', defaultMessage: '启动阶段：{percent}%' },
+	took: { id: 'gecl.launch.took', defaultMessage: '用时 {time}' },
+	waited: { id: 'gecl.launch.waited', defaultMessage: '已等待 {time}' },
+	viewLogs: { id: 'gecl.launch.view-logs', defaultMessage: '查看日志' },
+	readFailed: { id: 'gecl.launch.read-failed', defaultMessage: '无法读取启动进度' },
+	dismissNotice: { id: 'gecl.launch.dismiss-notice', defaultMessage: '关闭提示' },
+})
+const stages: Record<Stage, MessageDescriptor> = {
+	preparing: messages.preparing,
+	checking_java: messages.checkingJava,
+	checking_files: messages.checkingFiles,
+	starting_java: messages.startingJava,
+	loading_mods: messages.loadingMods,
+	loading_resources: messages.loadingResources,
+	window_ready: messages.windowReady,
 }
 const launches = ref<Launch[]>([])
 const now = ref(Date.now())
@@ -60,7 +88,9 @@ function elapsed(launch: Launch) {
 		0,
 		Math.floor(((launch.finished_at ?? now.value) - launch.started_at) / 1000),
 	)
-	return seconds < 60 ? `${seconds} 秒` : `${Math.floor(seconds / 60)} 分 ${seconds % 60} 秒`
+	return seconds < 60
+		? formatMessage(messages.seconds, { seconds })
+		: formatMessage(messages.minutes, { minutes: Math.floor(seconds / 60), seconds: seconds % 60 })
 }
 async function dismiss(launch: Launch) {
 	try {
@@ -82,7 +112,7 @@ onUnmounted(() => {
 	<Transition name="launch-panel" appear>
 		<aside
 			v-if="visible"
-			aria-label="游戏启动进度"
+			:aria-label="formatMessage(messages.region)"
 			class="launch-progress fixed bottom-4 right-4 z-40 flex w-[420px] max-w-[calc(100vw-2rem)] flex-col rounded-xl bg-bg-raised p-4 shadow-lg"
 		>
 			<div
@@ -98,7 +128,7 @@ onUnmounted(() => {
 					}}</strong>
 					<IconButton
 						v-if="launch.finished_at"
-						label="关闭启动提示"
+						:label="formatMessage(messages.dismiss)"
 						size="sm"
 						type="quiet"
 						@click="dismiss(launch)"
@@ -111,7 +141,7 @@ onUnmounted(() => {
 					aria-live="polite"
 				>
 					<span :class="launch.failed ? 'text-red' : 'text-primary'">{{
-						launch.failed ? '启动未完成，请查看日志' : stages[launch.stage]
+						formatMessage(launch.failed ? messages.failed : stages[launch.stage])
 					}}</span>
 					<span class="shrink-0 text-xs text-secondary tabular-nums">{{ launch.percent }}%</span>
 				</div>
@@ -119,18 +149,20 @@ onUnmounted(() => {
 					:progress="launch.percent"
 					:max="100"
 					:color="launch.failed ? 'red' : 'blue'"
-					:label="`启动阶段：${launch.percent}%`"
+					:label="formatMessage(messages.stageProgress, { percent: launch.percent })"
 					label-class="sr-only"
 					full-width
 				/>
 				<div class="flex items-center justify-between gap-2">
-					<span class="text-xs text-secondary tabular-nums"
-						>{{ launch.finished_at ? '用时' : '已等待' }} {{ elapsed(launch) }}</span
-					>
+					<span class="text-xs text-secondary tabular-nums">{{
+						formatMessage(launch.finished_at ? messages.took : messages.waited, {
+							time: elapsed(launch),
+						})
+					}}</span>
 					<RouterLink
 						:to="`/instance/${encodeURIComponent(launch.instance_id)}/logs`"
 						class="text-xs text-link no-underline hover:underline"
-						>查看日志</RouterLink
+						>{{ formatMessage(messages.viewLogs) }}</RouterLink
 					>
 				</div>
 			</div>
@@ -139,8 +171,10 @@ onUnmounted(() => {
 				class="flex items-center justify-between gap-2"
 				role="status"
 			>
-				<span class="text-sm text-red">无法读取启动进度</span>
-				<Button size="sm" @click="errorHidden = true">关闭提示</Button>
+				<span class="text-sm text-red">{{ formatMessage(messages.readFailed) }}</span>
+				<Button size="sm" @click="errorHidden = true">{{
+					formatMessage(messages.dismissNotice)
+				}}</Button>
 			</div>
 		</aside>
 	</Transition>

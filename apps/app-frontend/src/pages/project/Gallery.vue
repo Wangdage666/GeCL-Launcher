@@ -24,7 +24,7 @@
 			<Button
 				type="quiet"
 				class="!w-9 !rounded-full !p-0"
-				aria-label="在新标签页打开图片"
+				:aria-label="formatMessage(messages.openInNewTab)"
 				@click="openUrl(item.src)"
 			>
 				<ExternalIcon aria-hidden="true" />
@@ -35,13 +35,26 @@
 
 <script setup>
 import { CalendarIcon, ExternalIcon } from '@modrinth/assets'
-import { Button, Card, ImageViewerEditor, useFormatDateTime } from '@modrinth/ui'
+import {
+	Button,
+	Card,
+	defineMessages,
+	ImageViewerEditor,
+	useFormatDateTime,
+	useVIntl,
+} from '@modrinth/ui'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { computed, ref } from 'vue'
 
 import { trackEvent } from '@/helpers/analytics'
 
 const MC_SERVER_BANNER_NAME = '__mc_server_banner__'
+
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	openInNewTab: { id: 'gecl.gallery.open-in-new-tab', defaultMessage: '在新标签页打开图片' },
+	galleryImage: { id: 'gecl.gallery.image', defaultMessage: '图库图片' },
+})
 
 const formatDate = useFormatDateTime({
 	year: 'numeric',
@@ -65,7 +78,7 @@ const galleryViewerItems = computed(() =>
 	filteredGallery.value.map((image) => ({
 		id: image.url,
 		src: image.raw_url ?? 'https://cdn.modrinth.com/placeholder-banner.svg',
-		alt: image.title || "图库图片",
+		alt: image.title || formatMessage(messages.galleryImage),
 		title: image.title,
 		description: image.description,
 	})),

@@ -1,13 +1,18 @@
 <template>
 	<div class="w-full flex items-center justify-center flex-col gap-2">
-		<div class="title">正在加载</div>
+		<div class="title">{{ formatMessage(geclUiMessages.loading) }}</div>
 		<div class="placeholder"></div>
 		<div class="placeholder"></div>
 		<div class="placeholder"></div>
 	</div>
 </template>
 
-<script setup></script>
+<script setup>
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
+
+const { formatMessage } = useVIntl()
+</script>
 <style scoped>
 .title {
 	position: absolute;

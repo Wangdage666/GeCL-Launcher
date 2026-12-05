@@ -82,7 +82,10 @@
 				</Button>
 			</div>
 			<div v-else class="flex items-center gap-2">
-				<IconButton label="浏览启动器路径" @click="browseForLauncherPath">
+				<IconButton
+					:label="formatMessage(geclUiMessages.browseLauncherPath)"
+					@click="browseForLauncherPath"
+				>
 					<FolderSearchIcon />
 				</IconButton>
 				<Input
@@ -104,6 +107,7 @@ import { defineMessages, useVIntl } from '@modrinth/ui'
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { Button, IconButton } from '#ui/components/base/buttons'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 import { injectInstanceImport, injectNotificationManager } from '../../../../providers'
 import type { ImportableLauncher } from '../../../../providers/instance-import'
@@ -130,7 +134,7 @@ const messages = defineMessages({
 	},
 	clearAll: {
 		id: 'creation-flow.modal.import-instance.selection.clear-all',
-		defaultMessage: "全部清除",
+		defaultMessage: '全部清除',
 	},
 	detectingLauncherInstances: {
 		id: 'creation-flow.modal.import-instance.detecting-launcher-instances',

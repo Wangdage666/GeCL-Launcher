@@ -13,6 +13,7 @@ const showFolderImport = inject<() => void>('showFolderImport')
 const showCreationModal = inject<() => void>('showCreationModal')
 const { formatMessage } = useVIntl()
 const messages = defineMessages({
+	importFolder: { id: 'gecl.welcome.import-folder', defaultMessage: '导入已有游戏' },
 	search: { id: 'app.library.search.placeholder', defaultMessage: 'Search' },
 	newGroup: { id: 'app.library.group.new', defaultMessage: 'New group' },
 	newInstance: { id: 'app.library.instance.new', defaultMessage: 'New instance' },
@@ -38,7 +39,7 @@ function openNewGroup() {
 				clearable
 				wrapper-class="min-w-[16rem] flex-1"
 			/>
-			<Button @click="showFolderImport?.()">导入已有游戏</Button>
+			<Button @click="showFolderImport?.()">{{ formatMessage(messages.importFolder) }}</Button>
 			<Button @click="openNewGroup">
 				<SquarePlusIcon />
 				{{ formatMessage(messages.newGroup) }}

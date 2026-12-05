@@ -88,7 +88,7 @@
 						v-if="clearable && modelValue.length > 0"
 						type="button"
 						class="flex cursor-pointer items-center justify-center rounded border-none bg-transparent p-0.5 text-secondary transition-all hover:text-contrast"
-						aria-label="全部清除"
+						:aria-label="formatMessage(geclUiMessages.clearAll)"
 						@click.stop="clearAll"
 					>
 						<XIcon class="size-5" />
@@ -426,6 +426,8 @@ import type {
 	ButtonType,
 } from './buttons/types'
 import Input from './inputs/Input.vue'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 export interface MultiSelectOption<T> {
 	value: T
@@ -495,6 +497,7 @@ function isOption<T>(item: MultiSelectItem<T>): item is MultiSelectOption<T> {
 	return !isSectionHeader(item)
 }
 
+const { formatMessage } = useVIntl()
 const props = withDefaults(
 	defineProps<{
 		modelValue: T[]
@@ -533,7 +536,7 @@ const props = withDefaults(
 		checkboxPosition?: 'left' | 'right'
 	}>(),
 	{
-		placeholder: "选择选项",
+		placeholder: () => useVIntl().formatMessage(geclUiMessages.selectOption),
 		disabled: false,
 		searchable: false,
 		searchPlaceholder: 'Search...',
@@ -543,8 +546,8 @@ const props = withDefaults(
 		triggerSize: 'md',
 		triggerInteraction: 'surface',
 		fitContent: false,
-		noOptionsMessage: "暂无可用选项",
-		noResultsMessage: "未找到结果",
+		noOptionsMessage: () => useVIntl().formatMessage(geclUiMessages.noOptions),
+		noResultsMessage: () => useVIntl().formatMessage(geclUiMessages.noResults),
 		includeSelectAllOption: false,
 		fuzzySearch: false,
 		selectAllLabel: 'Select all',

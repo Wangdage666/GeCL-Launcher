@@ -40,6 +40,20 @@
 	font-family: 'bundled-minecraft-font-mrapp', monospace;
 }
 
+// Pick each language's Windows UI font for CJK text instead of the browser's default fallback.
+html:lang(zh-CN) body {
+	--font-standard: Inter, 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+}
+html:lang(zh-TW) body {
+	--font-standard: Inter, 'Microsoft JhengHei UI', 'Microsoft JhengHei', sans-serif;
+}
+html:lang(ja-JP) body {
+	--font-standard: Inter, 'Yu Gothic UI', 'Meiryo UI', 'Meiryo', sans-serif;
+}
+html:lang(ko-KR) body {
+	--font-standard: Inter, 'Malgun Gothic', sans-serif;
+}
+
 :root {
 	font-family: var(--font-standard, sans-serif), sans-serif;
 	color-scheme: dark;

@@ -59,7 +59,7 @@ import { appMessages } from '@/utils/app-messages'
 useRootBreadcrumb({
 	slot: 'root',
 	id: 'skins',
-	label: "皮肤选择器",
+	label: () => formatMessage(messages.skinSelector),
 	to: '/skins',
 	visual: { type: 'icon', component: ShirtIcon },
 })
@@ -187,6 +187,8 @@ const messages = defineMessages({
 		id: 'app.skins.preview.edit-button',
 		defaultMessage: 'Edit skin',
 	},
+	skinSelector: { id: 'gecl.skins.selector', defaultMessage: '皮肤选择器' },
+	earsMod: { id: 'gecl.skins.ears-mod', defaultMessage: '耳朵' },
 	earsFeatureNotice: {
 		id: 'app.skins.ears-feature-notice',
 		defaultMessage: 'This skin uses features from the {ears} mod',
@@ -229,7 +231,9 @@ const capes = ref<Cape[]>([])
 const offline = ref(!navigator.onLine)
 
 const minecraftAccounts = injectMinecraftAccounts()
-const currentUser = ref<import('@/helpers/minecraft-credential').MinecraftCredential | undefined>(undefined)
+const currentUser = ref<import('@/helpers/minecraft-credential').MinecraftCredential | undefined>(
+	undefined,
+)
 const currentUserId = ref<string | undefined>(undefined)
 
 const username = computed(() => currentUser.value?.profile?.name ?? undefined)
@@ -349,7 +353,9 @@ const skinNametag = computed(() => (appSettings.hideNametagSkinsPage ? undefined
 const isSkinManagementReadOnly = computed(
 	() =>
 		!!currentUser.value &&
-		(currentUser.value?.account_type === 'offline' || offline.value || (authServerQuery.isError.value && !authServerQuery.isLoading.value)),
+		(currentUser.value?.account_type === 'offline' ||
+			offline.value ||
+			(authServerQuery.isError.value && !authServerQuery.isLoading.value)),
 )
 const hasPendingSkinChange = computed(
 	() => !skinsMatch(selectedSkin.value, originalSelectedSkin.value),
@@ -1215,13 +1221,13 @@ await loadSkins()
 											v-if="earsFeatureNoticeParts.hasEarsLink"
 											to="/project/mfzaZK3Z"
 											class="text-inherit underline"
-											>耳朵</router-link
+											>{{ formatMessage(messages.earsMod) }}</router-link
 										>{{ earsFeatureNoticeParts.after }}
 									</p>
 									<router-link
 										to="/project/mfzaZK3Z"
 										class="ears-feature-compact-label hidden min-w-0 flex-1 text-sm font-medium leading-5 text-primary underline"
-										>耳朵</router-link
+										>{{ formatMessage(messages.earsMod) }}</router-link
 									>
 								</div>
 								<Button

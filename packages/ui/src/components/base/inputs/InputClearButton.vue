@@ -13,6 +13,9 @@
 <script setup lang="ts">
 import { XIcon } from '@modrinth/assets'
 
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
+
 withDefaults(
 	defineProps<{
 		disabled?: boolean
@@ -20,7 +23,7 @@ withDefaults(
 	}>(),
 	{
 		disabled: false,
-		label: "清空输入",
+		label: () => useVIntl().formatMessage(geclUiMessages.clearInput),
 	},
 )
 

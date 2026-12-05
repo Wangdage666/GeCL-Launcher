@@ -14,6 +14,7 @@ import ProjectCard from '#ui/components/project/card/ProjectCard.vue'
 import ProjectCardList from '#ui/components/project/ProjectCardList.vue'
 import SearchFilterControl from '#ui/components/search/SearchFilterControl.vue'
 import { defineMessages, useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 import { useStickyObserver } from '#ui/composables/sticky-observer'
 import { commonMessages, formatProjectTypeSentence } from '#ui/utils/common-messages'
 import type { SortType } from '#ui/utils/search'
@@ -32,10 +33,20 @@ const { isStuck: isInstallHeaderStuck } = useStickyObserver(
 	'BrowseInstallHeader',
 )
 
+const sortLabels: Record<string, (typeof geclUiMessages)[keyof typeof geclUiMessages]> = {
+	relevance: geclUiMessages.sortRelevance,
+	downloads: geclUiMessages.sortDownloads,
+	follows: geclUiMessages.sortFollows,
+	newest: geclUiMessages.sortNewest,
+	updated: geclUiMessages.sortUpdated,
+	date_created: geclUiMessages.sortNewest,
+	date_modified: geclUiMessages.sortUpdated,
+}
+
 const sortOptions = computed<ComboboxOption<SortType>[]>(() =>
 	ctx.effectiveSortTypes.value.map((st) => ({
 		value: st,
-		label: st.display,
+		label: sortLabels[st.name] ? formatMessage(sortLabels[st.name]) : st.display,
 	})),
 )
 
@@ -217,7 +228,11 @@ function getProjectCardTags(result: Labrinth.Search.v3.ResultSearchProject, disp
 			</Button>
 		</div>
 
-		<IconButton v-if="ctx.cycleDisplayMode" label="切换显示方式" @click="ctx.cycleDisplayMode!()">
+		<IconButton
+			v-if="ctx.cycleDisplayMode"
+			:label="formatMessage(geclUiMessages.toggleDisplay)"
+			@click="ctx.cycleDisplayMode!()"
+		>
 			<slot name="display-mode-icon" />
 		</IconButton>
 

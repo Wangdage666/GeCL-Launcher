@@ -1,0 +1,5318 @@
+{
+  "app.action-bar.downloading-java": {
+    "message": "Java {version} をダウンロード中"
+  },
+  "app.action-bar.downloading-update": {
+    "message": "アップデートをダウンロード中"
+  },
+  "app.action-bar.downloads": {
+    "message": "ダウンロード"
+  },
+  "app.action-bar.hide-downloads": {
+    "message": "現在のダウンロード一覧を隠す"
+  },
+  "app.action-bar.hide-more-running-instances": {
+    "message": "実行中の他のインスタンスを隠す"
+  },
+  "app.action-bar.install.copied-details": {
+    "message": "コピーしました"
+  },
+  "app.action-bar.install.copy-details": {
+    "message": "詳細をコピー"
+  },
+  "app.action-bar.install.dismiss": {
+    "message": "閉じる"
+  },
+  "app.action-bar.install.open-instance": {
+    "message": "インスタンスを開く"
+  },
+  "app.action-bar.install.retry": {
+    "message": "再試行"
+  },
+  "app.action-bar.install.summary.app-closing": {
+    "message": "アプリが終了したためキャンセルされました"
+  },
+  "app.action-bar.install.summary.bad-modpack-file": {
+    "message": "モッドパックを読み込めません"
+  },
+  "app.action-bar.install.summary.canceled": {
+    "message": "キャンセルしました"
+  },
+  "app.action-bar.install.summary.cleanup-incomplete": {
+    "message": "クリーンアップを完了できません"
+  },
+  "app.action-bar.install.summary.content-download-failed": {
+    "message": "ファイルをダウンロードできません"
+  },
+  "app.action-bar.install.summary.corrupt-download": {
+    "message": "ダウンロードしたファイルが破損しています"
+  },
+  "app.action-bar.install.summary.could-not-save-files": {
+    "message": "ファイルを保存できません"
+  },
+  "app.action-bar.install.summary.download-failed": {
+    "message": "ダウンロードを完了できません"
+  },
+  "app.action-bar.install.summary.instance-error": {
+    "message": "インスタンスを準備できません"
+  },
+  "app.action-bar.install.summary.invalid-file-path": {
+    "message": "ファイルパスが無効です"
+  },
+  "app.action-bar.install.summary.invalid-modpack": {
+    "message": "モッドパックのデータが無効です"
+  },
+  "app.action-bar.install.summary.invalid-modpack-files": {
+    "message": "モッドパックのファイルに無効なメタデータが含まれています"
+  },
+  "app.action-bar.install.summary.java-setup-failed": {
+    "message": "Java のセットアップを完了できません"
+  },
+  "app.action-bar.install.summary.loader-setup-failed": {
+    "message": "ローダーのセットアップに失敗しました"
+  },
+  "app.action-bar.install.summary.local-data-error": {
+    "message": "ローカルデータを更新できません"
+  },
+  "app.action-bar.install.summary.minecraft-setup-failed": {
+    "message": "Minecraft のセットアップに失敗しました"
+  },
+  "app.action-bar.install.summary.modrinth-unreachable": {
+    "message": "Modrinth に接続できません"
+  },
+  "app.action-bar.install.summary.no-write-permission": {
+    "message": "書き込み権限がありません"
+  },
+  "app.action-bar.install.summary.pack-download-failed": {
+    "message": "モッドパックをダウンロードできません"
+  },
+  "app.action-bar.install.summary.unexpected-error": {
+    "message": "問題が発生しました"
+  },
+  "app.action-bar.install.unknown-instance": {
+    "message": "不明なインスタンス"
+  },
+  "app.action-bar.install.updating-shared-content": {
+    "message": "共有コンテンツを更新中"
+  },
+  "app.action-bar.make-primary-instance": {
+    "message": "メインのインスタンスにする"
+  },
+  "app.action-bar.no-instances-running": {
+    "message": "実行中のインスタンスはありません"
+  },
+  "app.action-bar.offline": {
+    "message": "オフライン"
+  },
+  "app.action-bar.primary-instance": {
+    "message": "メインのインスタンス"
+  },
+  "app.action-bar.reload-to-update": {
+    "message": "再起動してアップデートを完了"
+  },
+  "app.action-bar.show-downloads": {
+    "message": "現在のダウンロード一覧を表示"
+  },
+  "app.action-bar.show-more-running-instances": {
+    "message": "実行中の他のインスタンスを表示"
+  },
+  "app.action-bar.stop-instance": {
+    "message": "インスタンスを停止"
+  },
+  "app.action-bar.update": {
+    "message": "アップデート"
+  },
+  "app.action-bar.view-active-downloads": {
+    "message": "ダウンロード中の項目を表示"
+  },
+  "app.action-bar.view-instance": {
+    "message": "インスタンスを表示"
+  },
+  "app.action-bar.view-logs": {
+    "message": "ログを表示"
+  },
+  "app.appearance-settings.compact-mode.description": {
+    "message": "ライブラリのインスタンスをコンパクトな行レイアウトで表示します。"
+  },
+  "app.appearance-settings.compact-mode.title": {
+    "message": "コンパクトモード"
+  },
+  "app.appearance-settings.default-landing-page.home": {
+    "message": "ホーム"
+  },
+  "app.appearance-settings.default-landing-page.library": {
+    "message": "ライブラリ"
+  },
+  "app.appearance-settings.hide-nametag.description": {
+    "message": "スキン選択ページのプレイヤープレビューでユーザー名を隠します。"
+  },
+  "app.appearance-settings.hide-nametag.title": {
+    "message": "ネームタグを隠す"
+  },
+  "app.appearance-settings.minimize-launcher.description": {
+    "message": "Minecraft のプロセスが起動したら gecl を最小化します。"
+  },
+  "app.appearance-settings.minimize-launcher.title": {
+    "message": "ゲーム起動後に最小化"
+  },
+  "app.appearance-settings.show-play-time.description": {
+    "message": "各インスタンスのプレイ時間を表示します。"
+  },
+  "app.appearance-settings.show-play-time.title": {
+    "message": "プレイ時間を表示"
+  },
+  "app.appearance-settings.skip-non-essential-warnings.description": {
+    "message": "モッドパックの再インストール、通常のコンテンツ削除、一括更新、モッドパックのリンク解除、修復の確認など、リスクの低い確認を自動的にスキップします。危険な警告は引き続き表示されます。"
+  },
+  "app.appearance-settings.skip-non-essential-warnings.title": {
+    "message": "重要でない警告をスキップ"
+  },
+  "app.appearance-settings.toggle-sidebar.description": {
+    "message": "右サイドバーを既定で隠し、表示・非表示を切り替えるボタンを追加します。"
+  },
+  "app.appearance-settings.toggle-sidebar.title": {
+    "message": "右サイドバーを隠す"
+  },
+  "app.appearance-settings.unknown-pack-warning.description": {
+    "message": "提供元を確認できないモッドパック（.mrpack）をインストールする前に安全警告を表示します。"
+  },
+  "app.appearance-settings.unknown-pack-warning.title": {
+    "message": "不明なモッドパックのインストール前に警告する"
+  },
+  "app.auth-servers.unreachable.body": {
+    "message": "Minecraft の認証サーバーが現在利用できない可能性があります。ネットワーク接続を確認して、しばらくしてから再試行してください。"
+  },
+  "app.auth-servers.unreachable.header": {
+    "message": "認証サーバーに接続できません"
+  },
+  "app.behavior-settings.confirmations.title": {
+    "message": "安全確認"
+  },
+  "app.behavior-settings.content.title": {
+    "message": "ホームとコンテンツ"
+  },
+  "app.behavior-settings.refocus-on-game-close.description": {
+    "message": "ゲーム終了後に gecl を前面に表示します。"
+  },
+  "app.behavior-settings.refocus-on-game-close.title": {
+    "message": "ゲーム終了後にランチャーを表示"
+  },
+  "app.behavior-settings.startup-and-navigation.title": {
+    "message": "起動とナビゲーション"
+  },
+  "app.behavior-settings.sync-across-devices.description": {
+    "message": "サインインしているすべてのデバイスでこれらの動作設定を使用します。オフにするとデバイスごとに設定できます。"
+  },
+  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
+    "message": "このバージョンではデバイス間の同期は利用できません。"
+  },
+  "app.behavior-settings.sync-across-devices.title": {
+    "message": "デバイス間で動作を同期"
+  },
+  "app.browse.add-servers-to-instance": {
+    "message": "サーバーをインスタンスに追加"
+  },
+  "app.browse.add-to-an-instance": {
+    "message": "インスタンスに追加"
+  },
+  "app.browse.add-to-instance": {
+    "message": "インスタンスに追加"
+  },
+  "app.browse.add-to-instance-name": {
+    "message": "{instanceName} に追加"
+  },
+  "app.browse.added": {
+    "message": "追加済み"
+  },
+  "app.browse.already-added": {
+    "message": "追加済みです"
+  },
+  "app.browse.back-to-instance": {
+    "message": "インスタンスに戻る"
+  },
+  "app.browse.discover-project-type": {
+    "message": "{projectType}を探す"
+  },
+  "app.browse.discover-servers": {
+    "message": "サーバーを探す"
+  },
+  "app.browse.hide-added-servers": {
+    "message": "追加済みのサーバーを隠す"
+  },
+  "app.browse.hide-installed-modpacks": {
+    "message": "インストール済みのコンテンツを隠す"
+  },
+  "app.browse.project-actions.label": {
+    "message": "プロジェクトの操作"
+  },
+  "app.browse.project-type.data-packs": {
+    "message": "データパック"
+  },
+  "app.browse.project-type.modpacks": {
+    "message": "モッドパック"
+  },
+  "app.browse.project-type.mods": {
+    "message": "Mod"
+  },
+  "app.browse.project-type.resource-packs": {
+    "message": "リソースパック"
+  },
+  "app.browse.project-type.servers": {
+    "message": "サーバー"
+  },
+  "app.browse.project-type.shaders": {
+    "message": "シェーダー"
+  },
+  "app.browse.server-instance-content-warning": {
+    "message": "コンテンツを追加すると、このサーバーに参加できなくなる場合があります。サーバーが管理するコンテンツが更新されると、追加したものはすべて削除されます。"
+  },
+  "app.browse.server.installing": {
+    "message": "インストール中"
+  },
+  "app.content-install.no-compatible-versions": {
+    "message": "{compatibilityLabel} に一致するバージョンがありません。それでもインストールする場合はバージョンを選択してください。依存関係は自動でインストールされません。"
+  },
+  "app.content.desync-pack": {
+    "message": "同期を解除"
+  },
+  "app.content.sync-data-packs-disabled": {
+    "message": "まずアプリ設定でデータパックの同期をオンにしてください。"
+  },
+  "app.content.sync-pack": {
+    "message": "同期"
+  },
+  "app.content.sync-packs-override": {
+    "message": "まずこのインスタンスの設定でパック同期の上書きをオフにしてください。"
+  },
+  "app.content.sync-resource-packs-disabled": {
+    "message": "まずアプリ設定でリソースパックの同期をオンにしてください。"
+  },
+  "app.debug-export.canceling": {
+    "message": "エクスポートをキャンセル中…"
+  },
+  "app.debug-export.exporting": {
+    "message": "エクスポート中…"
+  },
+  "app.debug-export.finishing": {
+    "message": "仕上げ中…"
+  },
+  "app.debug-export.preparing": {
+    "message": "ファイルを準備中…"
+  },
+  "app.download-manager.active": {
+    "message": "進行中"
+  },
+  "app.download-manager.attention": {
+    "message": "要確認"
+  },
+  "app.download-manager.bulk-update-content": {
+    "message": "{count, plural, other {# 件のプロジェクト}}を更新中"
+  },
+  "app.download-manager.cancel": {
+    "message": "インストールをキャンセル"
+  },
+  "app.download-manager.canceling": {
+    "message": "インストールをキャンセル中…"
+  },
+  "app.download-manager.clear-all": {
+    "message": "すべてクリア"
+  },
+  "app.download-manager.clear-completed": {
+    "message": "完了したタスクをすべてクリア"
+  },
+  "app.download-manager.complete": {
+    "message": "完了"
+  },
+  "app.download-manager.duplicated-instance": {
+    "message": "インスタンスを複製"
+  },
+  "app.download-manager.empty": {
+    "message": "インストールタスクはありません"
+  },
+  "app.download-manager.estimated-rate": {
+    "message": "推定ダウンロード速度"
+  },
+  "app.download-manager.eta": {
+    "message": "このダウンロードの推定残り時間"
+  },
+  "app.download-manager.hide": {
+    "message": "インストールタスクを隠す"
+  },
+  "app.download-manager.imported-instance": {
+    "message": "インスタンスをインポート"
+  },
+  "app.download-manager.instance-installation": {
+    "message": "インスタンスのインストール"
+  },
+  "app.download-manager.modpack": {
+    "message": "モッドパック"
+  },
+  "app.download-manager.modpack-installation": {
+    "message": "モッドパックのインストール"
+  },
+  "app.download-manager.new-instance": {
+    "message": "インスタンスを作成"
+  },
+  "app.download-manager.pause": {
+    "message": "インストールを一時停止"
+  },
+  "app.download-manager.paused": {
+    "message": "一時停止中"
+  },
+  "app.download-manager.remove": {
+    "message": "履歴から削除"
+  },
+  "app.download-manager.resume": {
+    "message": "インストールを再開"
+  },
+  "app.download-manager.shared-instance": {
+    "message": "共有インスタンス"
+  },
+  "app.download-manager.shared-instance-update": {
+    "message": "共有インスタンスの更新"
+  },
+  "app.download-manager.show": {
+    "message": "インストールタスクを表示"
+  },
+  "app.download-manager.tasks": {
+    "message": "タスク"
+  },
+  "app.download-manager.title": {
+    "message": "ダウンロード管理"
+  },
+  "app.download-manager.verifying": {
+    "message": "検証中"
+  },
+  "app.error.state-init.open-backups-folder": {
+    "message": "バックアップフォルダーを開く"
+  },
+  "app.export-modal.description-placeholder": {
+    "message": "モッドパックの説明を入力…"
+  },
+  "app.export-modal.export-button": {
+    "message": "エクスポート"
+  },
+  "app.export-modal.export-complete": {
+    "message": "エクスポートが完了しました"
+  },
+  "app.export-modal.export-complete-description": {
+    "message": "{name} をエクスポートしました。"
+  },
+  "app.export-modal.header": {
+    "message": "モッドパックをエクスポート"
+  },
+  "app.export-modal.modpack-name-label": {
+    "message": "モッドパック名"
+  },
+  "app.export-modal.modpack-name-placeholder": {
+    "message": "モッドパック名"
+  },
+  "app.export-modal.version-number-label": {
+    "message": "バージョン番号"
+  },
+  "app.export-modal.version-number-placeholder": {
+    "message": "1.0.0"
+  },
+  "app.file-download.canceling": {
+    "message": "ダウンロードをキャンセル中…"
+  },
+  "app.file-download.preparing": {
+    "message": "ダウンロードを準備中…"
+  },
+  "app.file-download.waiting": {
+    "message": "サーバーの応答を待っています…"
+  },
+  "app.home.jump-back-in.actions.label": {
+    "message": "インスタンスの操作"
+  },
+  "app.home.jump-back-in.instance-locked": {
+    "message": "このインスタンスはロックされています"
+  },
+  "app.home.jump-back-in.instance-open": {
+    "message": "インスタンスは実行中です"
+  },
+  "app.home.jump-back-in.more-options": {
+    "message": "その他のオプション"
+  },
+  "app.home.jump-back-in.never-played": {
+    "message": "未プレイ"
+  },
+  "app.home.jump-back-in.new-instance": {
+    "message": "新しいインスタンス"
+  },
+  "app.home.jump-back-in.resize": {
+    "message": "ドラッグしてサイズを変更"
+  },
+  "app.home.jump-back-in.title": {
+    "message": "すぐにプレイ"
+  },
+  "app.home.jump-back-in.view-instance": {
+    "message": "インスタンスを表示"
+  },
+  "app.install.phase.downloading_content": {
+    "message": "コンテンツをダウンロード中"
+  },
+  "app.install.phase.downloading_minecraft": {
+    "message": "Minecraft をダウンロード中"
+  },
+  "app.install.phase.downloading_pack_file": {
+    "message": "パックファイルをダウンロード中"
+  },
+  "app.install.phase.extracting_overrides": {
+    "message": "上書きファイルを展開中"
+  },
+  "app.install.phase.finalizing": {
+    "message": "まもなく完了"
+  },
+  "app.install.phase.preparing_instance": {
+    "message": "インストール待ち"
+  },
+  "app.install.phase.preparing_java": {
+    "message": "Java を準備中"
+  },
+  "app.install.phase.preparing_java.downloading": {
+    "message": "Java {version} をダウンロード中"
+  },
+  "app.install.phase.preparing_java.extracting": {
+    "message": "Java {version} を展開中"
+  },
+  "app.install.phase.preparing_java.fetching-metadata": {
+    "message": "Java {version} を取得中"
+  },
+  "app.install.phase.preparing_java.resolving": {
+    "message": "Java {version} を準備中"
+  },
+  "app.install.phase.preparing_java.validating": {
+    "message": "Java {version} を検証中"
+  },
+  "app.install.phase.reading_pack_manifest": {
+    "message": "モッドパックのマニフェストを読み込み中"
+  },
+  "app.install.phase.resolving_loader": {
+    "message": "ローダーを解決中"
+  },
+  "app.install.phase.resolving_minecraft": {
+    "message": "Minecraft を解決中"
+  },
+  "app.install.phase.resolving_pack": {
+    "message": "コンテンツを解決中"
+  },
+  "app.install.phase.rolling_back": {
+    "message": "ロールバック中"
+  },
+  "app.install.phase.running_loader_processors": {
+    "message": "ローダーのプロセッサを実行中"
+  },
+  "app.instance.action.add-content": {
+    "message": "コンテンツを追加"
+  },
+  "app.instance.action.copy-path": {
+    "message": "パスをコピー"
+  },
+  "app.instance.action.edit": {
+    "message": "編集"
+  },
+  "app.instance.action.open-folder": {
+    "message": "フォルダーを開く"
+  },
+  "app.instance.action.play": {
+    "message": "プレイ"
+  },
+  "app.instance.action.stop": {
+    "message": "停止"
+  },
+  "app.instance.actions.label": {
+    "message": "インスタンスの操作"
+  },
+  "app.instance.add-server.add": {
+    "message": "追加"
+  },
+  "app.instance.add-server.added": {
+    "message": "追加済み"
+  },
+  "app.instance.add-server.adding": {
+    "message": "追加中…"
+  },
+  "app.instance.add-server.cancel": {
+    "message": "キャンセル"
+  },
+  "app.instance.add-server.compatibility-warning": {
+    "message": "このサーバーはすべてのインスタンスと互換性があるとは限りません。"
+  },
+  "app.instance.add-server.search-placeholder": {
+    "message": "インスタンスを検索"
+  },
+  "app.instance.add-server.title": {
+    "message": "サーバーをインスタンスに追加"
+  },
+  "app.instance.admonitions.shared-instance.added-label": {
+    "message": "追加されたコンテンツ"
+  },
+  "app.instance.admonitions.shared-instance.changes-body": {
+    "message": "ローカルのインスタンスに、まだ他のユーザーと同期されていない変更があります。"
+  },
+  "app.instance.admonitions.shared-instance.changes-header": {
+    "message": "ローカルの変更はまだ公開されていません"
+  },
+  "app.instance.admonitions.shared-instance.publish-button": {
+    "message": "アップデートを公開"
+  },
+  "app.instance.admonitions.shared-instance.publishing-button": {
+    "message": "公開中…"
+  },
+  "app.instance.admonitions.shared-instance.removed-label": {
+    "message": "削除されたコンテンツ"
+  },
+  "app.instance.admonitions.shared-instance.review-admonition-header": {
+    "message": "アップデートを公開"
+  },
+  "app.instance.admonitions.shared-instance.review-description": {
+    "message": "このインスタンスを使用するすべてのユーザーに同期される変更をプレビューします。"
+  },
+  "app.instance.admonitions.shared-instance.review-header": {
+    "message": "変更を確認"
+  },
+  "app.instance.admonitions.shared-instance.reviewing-button": {
+    "message": "確認中…"
+  },
+  "app.instance.confirm-delete.admonition-body": {
+    "message": "インスタンスのすべてのデータ（ワールド、設定、インストール済みのコンテンツを含む）が完全に削除されます。"
+  },
+  "app.instance.confirm-delete.admonition-header": {
+    "message": "この操作は元に戻せません"
+  },
+  "app.instance.confirm-delete.bulk-admonition-body": {
+    "message": "これら {count} 個のインスタンスのワールド、設定、その他のインストール済みコンテンツが完全に削除されます。"
+  },
+  "app.instance.confirm-delete.bulk-delete-button": {
+    "message": "{count} 個のインスタンスを削除"
+  },
+  "app.instance.confirm-delete.bulk-header": {
+    "message": "{count} 個のインスタンスを削除"
+  },
+  "app.instance.confirm-delete.delete-button": {
+    "message": "インスタンスを削除"
+  },
+  "app.instance.confirm-delete.header": {
+    "message": "インスタンスを削除"
+  },
+  "app.instance.confirm-delete.instances-label": {
+    "message": "{count, plural, other {インスタンス ({count})}}"
+  },
+  "app.instance.content.managed-content.modpack-header": {
+    "message": "モッドパックのコンテンツ"
+  },
+  "app.instance.content.managed-content.shared-header": {
+    "message": "共有コンテンツ"
+  },
+  "app.instance.modpack-already-installed.body": {
+    "message": "このモッドパックはすでにインスタンス <bold>{instanceName}</bold> にインストールされています。もう一度インストールしますか？"
+  },
+  "app.instance.modpack-already-installed.create": {
+    "message": "作成"
+  },
+  "app.instance.modpack-already-installed.header": {
+    "message": "このモッドパックはインストール済みです"
+  },
+  "app.instance.modpack-already-installed.instance": {
+    "message": "インスタンス"
+  },
+  "app.instance.mods.content-type-project": {
+    "message": "プロジェクト"
+  },
+  "app.instance.mods.freeze-content": {
+    "message": "バージョンを固定"
+  },
+  "app.instance.mods.locked-content": {
+    "message": "ロックされたインスタンスのコンテンツは変更できません。"
+  },
+  "app.instance.mods.project-was-added": {
+    "message": "「{name}」を追加しました"
+  },
+  "app.instance.mods.projects-were-added": {
+    "message": "{count} 件のプロジェクトを追加しました"
+  },
+  "app.instance.mods.share-text": {
+    "message": "私のモッドパックで使っているプロジェクトを見てみて！"
+  },
+  "app.instance.mods.share-title": {
+    "message": "モッドパックの内容を共有"
+  },
+  "app.instance.mods.successfully-uploaded": {
+    "message": "アップロードしました"
+  },
+  "app.instance.mods.unfreeze-content": {
+    "message": "バージョンの固定を解除"
+  },
+  "app.instance.navigation.back-to-instance": {
+    "message": "インスタンスに戻る"
+  },
+  "app.instance.shared-instance-wrong-account.fallback-username": {
+    "message": "リンクされたアカウント"
+  },
+  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
+    "message": "すると、この共有インスタンスを管理できます。サインインしないと他のユーザーにアップデートを公開できません。"
+  },
+  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
+    "message": "サインインするアカウント"
+  },
+  "app.instance.shared-instance-wrong-account.signed-out-header": {
+    "message": "Modrinth へのサインインが必要です"
+  },
+  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
+    "message": "すると、この共有インスタンスのアップデートを受け取れます。"
+  },
+  "app.instance.shared-instance-wrong-account.warning-header": {
+    "message": "現在使用中の Modrinth アカウントが正しくありません"
+  },
+  "app.instance.shortcut.created": {
+    "message": "ショートカットを作成しました"
+  },
+  "app.instance.shortcut.creation-error": {
+    "message": "ショートカットを作成できません"
+  },
+  "app.instance.tab.content": {
+    "message": "コンテンツ"
+  },
+  "app.instance.tab.files": {
+    "message": "ファイル"
+  },
+  "app.instance.tab.logs": {
+    "message": "ログ"
+  },
+  "app.instance.tab.screenshots": {
+    "message": "スクリーンショット"
+  },
+  "app.instance.tab.share": {
+    "message": "共有"
+  },
+  "app.instance.tab.worlds": {
+    "message": "ワールド"
+  },
+  "app.instance.worlds.add-server": {
+    "message": "サーバーを追加"
+  },
+  "app.instance.worlds.browse-servers": {
+    "message": "サーバーを探す"
+  },
+  "app.instance.worlds.delete-world-modal.delete-button": {
+    "message": "ワールドを削除"
+  },
+  "app.instance.worlds.delete-world-modal.title": {
+    "message": "ワールドを削除"
+  },
+  "app.instance.worlds.delete-world-modal.warning-body": {
+    "message": "このワールドは完全に削除されます。この操作は元に戻せません。"
+  },
+  "app.instance.worlds.delete-world-modal.warning-header": {
+    "message": "{name} を削除します"
+  },
+  "app.instance.worlds.filter-modded": {
+    "message": "Mod あり"
+  },
+  "app.instance.worlds.filter-offline": {
+    "message": "オフライン"
+  },
+  "app.instance.worlds.filter-online": {
+    "message": "オンライン"
+  },
+  "app.instance.worlds.filter-vanilla": {
+    "message": "バニラ"
+  },
+  "app.instance.worlds.no-worlds-description": {
+    "message": "サーバーを追加するか、探して始めましょう"
+  },
+  "app.instance.worlds.no-worlds-heading": {
+    "message": "サーバーやワールドはまだありません"
+  },
+  "app.instance.worlds.refreshing": {
+    "message": "更新中…"
+  },
+  "app.instance.worlds.remove-server-modal.remove-button": {
+    "message": "サーバーを削除"
+  },
+  "app.instance.worlds.remove-server-modal.remove-everywhere": {
+    "message": "すべての場所から削除"
+  },
+  "app.instance.worlds.remove-server-modal.remove-here": {
+    "message": "ここだけ削除"
+  },
+  "app.instance.worlds.remove-server-modal.synced-description": {
+    "message": "このインスタンスだけ、または同期しているすべてのインスタンスから削除できます。ここだけで削除すると上書きが有効になり、このインスタンスは同期されたサーバーの変更を受け取らなくなります。"
+  },
+  "app.instance.worlds.remove-server-modal.synced-header": {
+    "message": "このサーバーは同期されています"
+  },
+  "app.instance.worlds.remove-server-modal.title": {
+    "message": "サーバーを削除"
+  },
+  "app.instance.worlds.remove-server-modal.warning-body": {
+    "message": "このサーバーはゲーム内のサーバーリストを含め、サーバーリストから削除されます。アドレスを覚えていれば後で追加し直せます。"
+  },
+  "app.instance.worlds.remove-server-modal.warning-header": {
+    "message": "{name} を削除します"
+  },
+  "app.instance.worlds.search-worlds-placeholder": {
+    "message": "{count} 個のワールドを検索…"
+  },
+  "app.java-detection.cancel": {
+    "message": "キャンセル"
+  },
+  "app.java-detection.columns.actions": {
+    "message": "操作"
+  },
+  "app.java-detection.columns.path": {
+    "message": "パス"
+  },
+  "app.java-detection.columns.version": {
+    "message": "バージョン"
+  },
+  "app.java-detection.no-installations-found": {
+    "message": "Java のインストールが見つかりません。"
+  },
+  "app.java-detection.select": {
+    "message": "選択"
+  },
+  "app.java-detection.selected": {
+    "message": "選択済み"
+  },
+  "app.java-detection.title": {
+    "message": "Java を選択"
+  },
+  "app.java-selector.already-installed": {
+    "message": "インストール済み"
+  },
+  "app.java-selector.browse": {
+    "message": "参照"
+  },
+  "app.java-selector.detect": {
+    "message": "検出"
+  },
+  "app.java-selector.install-recommended": {
+    "message": "推奨バージョンをインストール"
+  },
+  "app.java-selector.installing": {
+    "message": "インストール中…"
+  },
+  "app.java-selector.path.placeholder": {
+    "message": "/path/to/java"
+  },
+  "app.java-selector.test-installation": {
+    "message": "テスト"
+  },
+  "app.library.actions.label": {
+    "message": "ライブラリの操作"
+  },
+  "app.library.context-menu.create-instance": {
+    "message": "インスタンスを作成"
+  },
+  "app.library.filter.add": {
+    "message": "フィルターを追加"
+  },
+  "app.library.filter.clear": {
+    "message": "フィルターをクリア"
+  },
+  "app.library.filter.game-version": {
+    "message": "ゲームバージョン"
+  },
+  "app.library.filter.instance-type": {
+    "message": "インスタンスの種類"
+  },
+  "app.library.filter.instance-type.custom": {
+    "message": "カスタム"
+  },
+  "app.library.filter.instance-type.modpack": {
+    "message": "モッドパック"
+  },
+  "app.library.filter.instance-type.server": {
+    "message": "サーバー"
+  },
+  "app.library.filter.label": {
+    "message": "フィルター"
+  },
+  "app.library.filter.loader": {
+    "message": "Mod ローダー"
+  },
+  "app.library.group-by.custom-group": {
+    "message": "カスタムグループ"
+  },
+  "app.library.group-by.game-version": {
+    "message": "ゲームバージョン"
+  },
+  "app.library.group-by.instance-type": {
+    "message": "インスタンスの種類"
+  },
+  "app.library.group-by.label": {
+    "message": "グループ化"
+  },
+  "app.library.group-by.loader": {
+    "message": "ローダー"
+  },
+  "app.library.group-by.none": {
+    "message": "なし"
+  },
+  "app.library.group.actions.label": {
+    "message": "グループの操作"
+  },
+  "app.library.group.collapse": {
+    "message": "グループを折りたたむ"
+  },
+  "app.library.group.context-menu.add-to-group": {
+    "message": "インスタンスをグループに追加"
+  },
+  "app.library.group.create": {
+    "message": "グループを作成"
+  },
+  "app.library.group.create.cancel": {
+    "message": "キャンセル"
+  },
+  "app.library.group.delete": {
+    "message": "グループを削除"
+  },
+  "app.library.group.delete-description": {
+    "message": "このグループ内のインスタンスはグループから外れます。"
+  },
+  "app.library.group.edit-name": {
+    "message": "グループ名を編集"
+  },
+  "app.library.group.empty": {
+    "message": "ドラッグしてインスタンスを追加します。"
+  },
+  "app.library.group.expand": {
+    "message": "グループを展開"
+  },
+  "app.library.group.favorites": {
+    "message": "お気に入り"
+  },
+  "app.library.group.instance.add": {
+    "message": "追加"
+  },
+  "app.library.group.instance.added": {
+    "message": "追加済み"
+  },
+  "app.library.group.instances-modal.add": {
+    "message": "追加"
+  },
+  "app.library.group.instances-modal.added": {
+    "message": "追加済み"
+  },
+  "app.library.group.instances-modal.no-instances-found": {
+    "message": "検索に一致するインスタンスはありません"
+  },
+  "app.library.group.instances-modal.search-placeholder": {
+    "message": "インスタンスを検索"
+  },
+  "app.library.group.instances-modal.title": {
+    "message": "インスタンスを「{groupName}」に追加"
+  },
+  "app.library.group.move-down": {
+    "message": "グループを下へ移動"
+  },
+  "app.library.group.move-up": {
+    "message": "グループを上へ移動"
+  },
+  "app.library.group.name": {
+    "message": "グループ名"
+  },
+  "app.library.group.name-empty": {
+    "message": "グループ名を入力してください。"
+  },
+  "app.library.group.name-placeholder": {
+    "message": "グループ名を入力"
+  },
+  "app.library.group.name-reserved": {
+    "message": "「None」は予約済みのため、グループ名に使用できません。"
+  },
+  "app.library.group.name-too-long": {
+    "message": "グループ名は {maxLength} 文字以内にしてください。"
+  },
+  "app.library.group.new": {
+    "message": "新しいグループ"
+  },
+  "app.library.group.no-instances-found": {
+    "message": "インスタンスが見つかりません"
+  },
+  "app.library.group.rename-failed": {
+    "message": "グループ名を変更できません"
+  },
+  "app.library.group.search-instance": {
+    "message": "インスタンスを検索"
+  },
+  "app.library.group.ungrouped": {
+    "message": "未分類"
+  },
+  "app.library.group.unknown": {
+    "message": "不明なグループ"
+  },
+  "app.library.instance.action.add-content": {
+    "message": "コンテンツを追加"
+  },
+  "app.library.instance.action.add-to-favorites": {
+    "message": "お気に入りに追加"
+  },
+  "app.library.instance.action.copy-path": {
+    "message": "パスをコピー"
+  },
+  "app.library.instance.action.delete": {
+    "message": "削除"
+  },
+  "app.library.instance.action.duplicate": {
+    "message": "インスタンスを複製"
+  },
+  "app.library.instance.action.open-folder": {
+    "message": "フォルダーを開く"
+  },
+  "app.library.instance.action.play": {
+    "message": "プレイ"
+  },
+  "app.library.instance.action.remove-from-favorites": {
+    "message": "お気に入りから削除"
+  },
+  "app.library.instance.action.remove-from-group": {
+    "message": "グループから外す"
+  },
+  "app.library.instance.action.stop": {
+    "message": "ゲームを停止"
+  },
+  "app.library.instance.action.view-instance": {
+    "message": "インスタンスを表示"
+  },
+  "app.library.instance.actions.label": {
+    "message": "インスタンスの操作"
+  },
+  "app.library.instance.deselect": {
+    "message": "インスタンスの選択を解除"
+  },
+  "app.library.instance.deselect-with-name": {
+    "message": "{name} の選択を解除"
+  },
+  "app.library.instance.installing": {
+    "message": "インストール中…"
+  },
+  "app.library.instance.loading": {
+    "message": "インスタンスを読み込み中…"
+  },
+  "app.library.instance.new": {
+    "message": "インスタンスを作成"
+  },
+  "app.library.instance.open-with-name": {
+    "message": "{name} を開く"
+  },
+  "app.library.instance.play": {
+    "message": "プレイ"
+  },
+  "app.library.instance.repair": {
+    "message": "修復"
+  },
+  "app.library.instance.select": {
+    "message": "インスタンスを選択"
+  },
+  "app.library.instance.select-with-name": {
+    "message": "{name} を選択"
+  },
+  "app.library.instance.stop": {
+    "message": "停止"
+  },
+  "app.library.search.no-results.title": {
+    "message": "検索に一致するインスタンスはありません。"
+  },
+  "app.library.search.placeholder": {
+    "message": "検索"
+  },
+  "app.library.selection.aria-label": {
+    "message": "選択中のインスタンス"
+  },
+  "app.library.selection.deleting": {
+    "message": "選択したインスタンスを削除"
+  },
+  "app.library.selection.new-group": {
+    "message": "新しいグループ"
+  },
+  "app.library.selection.remove-from-group": {
+    "message": "グループから外す"
+  },
+  "app.library.selection.selected-count": {
+    "message": "{count} 件選択中"
+  },
+  "app.library.sort.date-created": {
+    "message": "作成日"
+  },
+  "app.library.sort.date-modified": {
+    "message": "更新日"
+  },
+  "app.library.sort.game-version": {
+    "message": "ゲームバージョン"
+  },
+  "app.library.sort.hours-played": {
+    "message": "プレイ時間"
+  },
+  "app.library.sort.label": {
+    "message": "並べ替え"
+  },
+  "app.library.sort.last-played": {
+    "message": "最終プレイ"
+  },
+  "app.library.sort.loader": {
+    "message": "ローダー"
+  },
+  "app.library.sort.name": {
+    "message": "名前"
+  },
+  "app.library.title": {
+    "message": "ライブラリ"
+  },
+  "app.modal.install-to-play.additional-context": {
+    "message": "補足情報"
+  },
+  "app.modal.install-to-play.additional-context-placeholder": {
+    "message": "必要に応じて関連リンクや画像を添えてください"
+  },
+  "app.modal.install-to-play.block-user": {
+    "message": "このユーザーをブロック"
+  },
+  "app.modal.install-to-play.content-you-are-reporting": {
+    "message": "報告するインスタンス"
+  },
+  "app.modal.install-to-play.delete-instance": {
+    "message": "インスタンスを削除"
+  },
+  "app.modal.install-to-play.external-files-dont-install": {
+    "message": "インストールしない"
+  },
+  "app.modal.install-to-play.header": {
+    "message": "インストールしてプレイ"
+  },
+  "app.modal.install-to-play.install-anyway": {
+    "message": "リスクを承知でインストール"
+  },
+  "app.modal.install-to-play.install-button": {
+    "message": "インストール"
+  },
+  "app.modal.install-to-play.invite-warning": {
+    "message": "この招待は Modrinth 公式ではなく、別の Modrinth ユーザーが作成したものです。信頼できる相手からの招待だけを受け入れてください。"
+  },
+  "app.modal.install-to-play.invite-warning-with-creator": {
+    "message": "この招待は Modrinth ではなく <creator>{username}</creator> が作成したものです。信頼できる相手からの招待だけを受け入れてください。"
+  },
+  "app.modal.install-to-play.managed-content.modpack-header": {
+    "message": "モッドパックのコンテンツ"
+  },
+  "app.modal.install-to-play.mod-count": {
+    "message": "{count, plural, other {# 個の Mod}}"
+  },
+  "app.modal.install-to-play.report-description": {
+    "message": "このフォームを使って、<rules-link>ルール</rules-link>や<terms-link>利用規約</terms-link>に違反するインスタンスを報告してください。"
+  },
+  "app.modal.install-to-play.report-image-invalid-type": {
+    "message": "サポートされていない画像形式です"
+  },
+  "app.modal.install-to-play.report-image-too-large": {
+    "message": "ファイルサイズが上限の 1 MiB を超えています"
+  },
+  "app.modal.install-to-play.report-legal-claims": {
+    "message": "DMCA 通知やその他の法的申し立てについては、<copyright-link>著作権ポリシー</copyright-link>をご覧ください。"
+  },
+  "app.modal.install-to-play.report-reason": {
+    "message": "このインスタンスはどのルールに違反していますか？"
+  },
+  "app.modal.install-to-play.report-shared-instance-header": {
+    "message": "共有インスタンスを報告"
+  },
+  "app.modal.install-to-play.report-submitted": {
+    "message": "報告を送信しました"
+  },
+  "app.modal.install-to-play.report-support-and-bugs": {
+    "message": "サポートが必要な場合は<support-link>サポートチーム</support-link>にお問い合わせください。不具合は GitHub で<github-link>バグ報告</github-link>を作成してください。"
+  },
+  "app.modal.install-to-play.reviewed-files": {
+    "message": "Modrinth で公開されていないファイルは審査されていません。"
+  },
+  "app.modal.install-to-play.shared-instance": {
+    "message": "共有インスタンス"
+  },
+  "app.modal.install-to-play.shared-instance-content": {
+    "message": "共有インスタンスのコンテンツ"
+  },
+  "app.modal.install-to-play.shared-instance-unknown-files-description": {
+    "message": "このインスタンスには Modrinth にないファイルが含まれています。信頼できる提供元のファイルだけをインストールすることを強くおすすめします。"
+  },
+  "app.modal.install-to-play.unavailable-description": {
+    "message": "このサーバーが使うモッドパックのバージョンは現在ダウンロードできません。公開が取り消されたか、審査中の可能性があります。しばらくしてから再試行するか、サーバー管理者に連絡してください。"
+  },
+  "app.modal.install-to-play.unavailable-header": {
+    "message": "サーバーのモッドパックは現在利用できません"
+  },
+  "app.modal.install-to-play.unknown-files-description": {
+    "message": "このモッドパックには Modrinth で公開されていないファイルが含まれています。信頼できる提供元のファイルだけをインストールすることを強くおすすめします。"
+  },
+  "app.modal.install-to-play.unknown-files-warning": {
+    "message": "不明なファイルの警告"
+  },
+  "app.modal.install-to-play.unrecognized-files": {
+    "message": "認識できないファイル"
+  },
+  "app.modal.install-to-play.user-blocked": {
+    "message": "ユーザーをブロックしました"
+  },
+  "app.modal.install-to-play.view-contents": {
+    "message": "内容を表示"
+  },
+  "app.modal.update-to-play.header": {
+    "message": "アップデートしてプレイ"
+  },
+  "app.modal.update-to-play.removed": {
+    "message": "削除済み"
+  },
+  "app.modal.update-to-play.server-modpack-unknown-files-description": {
+    "message": "このサーバーの Mod には Modrinth にないものがあります。信頼できる提供元のファイルだけをインストールすることを強くおすすめします。"
+  },
+  "app.modal.update-to-play.shared-instance-added-label": {
+    "message": "追加"
+  },
+  "app.modal.update-to-play.shared-instance-removed-label": {
+    "message": "削除"
+  },
+  "app.modal.update-to-play.shared-instance-unknown-files-description": {
+    "message": "この共有インスタンスには Modrinth にないファイルが含まれています。信頼できる提供元のファイルだけをインストールすることを強くおすすめします。"
+  },
+  "app.modal.update-to-play.update-required": {
+    "message": "アップデートが必要です"
+  },
+  "app.modal.update-to-play.update-required-description": {
+    "message": "{name} をプレイするにはアップデートが必要です。最新バージョンに更新してからゲームを起動してください。"
+  },
+  "app.nav.add-account": {
+    "message": "アカウントを追加"
+  },
+  "app.nav.create-new-instance": {
+    "message": "インスタンスを作成"
+  },
+  "app.nav.home": {
+    "message": "ホーム"
+  },
+  "app.nav.loading-profile": {
+    "message": "プロフィールを読み込み中…"
+  },
+  "app.nav.remove-account": {
+    "message": "アカウントを削除"
+  },
+  "app.nav.screenshots": {
+    "message": "スクリーンショット"
+  },
+  "app.nav.switch-account": {
+    "message": "アカウントを切り替え"
+  },
+  "app.nav.view-profile": {
+    "message": "プロフィールを表示"
+  },
+  "app.navigation.go-back": {
+    "message": "戻る"
+  },
+  "app.navigation.go-forward": {
+    "message": "進む"
+  },
+  "app.navigation.home": {
+    "message": "ホーム"
+  },
+  "app.navigation.next-image": {
+    "message": "次の画像"
+  },
+  "app.notification.warning": {
+    "message": "警告"
+  },
+  "app.project.actions.label": {
+    "message": "プロジェクトの操作"
+  },
+  "app.project.coming-soon": {
+    "message": "近日公開"
+  },
+  "app.project.install-button.already-installed": {
+    "message": "このプロジェクトはインストール済みです"
+  },
+  "app.project.install-button.switch-version": {
+    "message": "バージョンを切り替え"
+  },
+  "app.project.install-context.back-to-browse": {
+    "message": "探すページに戻る"
+  },
+  "app.project.install-context.back-to-instance": {
+    "message": "インスタンスに戻る"
+  },
+  "app.project.load-error": {
+    "message": "このプロジェクトのデータを読み込めません。"
+  },
+  "app.project.more-options": {
+    "message": "その他のオプション"
+  },
+  "app.project.tab.description": {
+    "message": "説明"
+  },
+  "app.project.tab.gallery": {
+    "message": "ギャラリー"
+  },
+  "app.project.tab.versions": {
+    "message": "バージョン"
+  },
+  "app.project.version.all-versions": {
+    "message": "すべてのバージョン"
+  },
+  "app.project.version.download-in-browser": {
+    "message": "ブラウザーでダウンロード"
+  },
+  "app.project.version.installing": {
+    "message": "インストール中"
+  },
+  "app.project.versions.already-installed": {
+    "message": "インストール済み"
+  },
+  "app.quick-instance-switcher.actions.label": {
+    "message": "インスタンスの操作"
+  },
+  "app.quick-instance-switcher.drag-show-tooltip": {
+    "message": "ドラッグして最近のインスタンスを表示"
+  },
+  "app.quick-instance-switcher.drag-tooltip": {
+    "message": "ドラッグしてサイズを変更"
+  },
+  "app.quick-instance-switcher.instance-locked": {
+    "message": "このインスタンスはロックされています"
+  },
+  "app.quick-instance-switcher.title": {
+    "message": "最近のインスタンス"
+  },
+  "app.quick-instance-switcher.view-instance": {
+    "message": "インスタンスを表示"
+  },
+  "app.restarting": {
+    "message": "再起動中…"
+  },
+  "app.screenshots.copied": {
+    "message": "コピーしました"
+  },
+  "app.screenshots.copy": {
+    "message": "画像をコピー"
+  },
+  "app.screenshots.delete-description": {
+    "message": "{name} を完全に削除しますか？この操作は元に戻せません。"
+  },
+  "app.screenshots.delete-success": {
+    "message": "スクリーンショットを削除しました"
+  },
+  "app.screenshots.delete-title": {
+    "message": "スクリーンショットを削除"
+  },
+  "app.screenshots.deselect": {
+    "message": "{name} の選択を解除"
+  },
+  "app.screenshots.edit": {
+    "message": "スクリーンショットを編集"
+  },
+  "app.screenshots.empty-description": {
+    "message": "ゲーム内で撮ったスクリーンショットがここに表示されます。"
+  },
+  "app.screenshots.empty-heading": {
+    "message": "スクリーンショットはまだありません"
+  },
+  "app.screenshots.error-heading": {
+    "message": "スクリーンショットを読み込めません"
+  },
+  "app.screenshots.go-to-instance": {
+    "message": "インスタンスへ移動"
+  },
+  "app.screenshots.group-by": {
+    "message": "グループ化"
+  },
+  "app.screenshots.group.all-screenshots": {
+    "message": "すべてのスクリーンショット"
+  },
+  "app.screenshots.group.collapse": {
+    "message": "グループを折りたたむ"
+  },
+  "app.screenshots.group.custom": {
+    "message": "カスタムグループ"
+  },
+  "app.screenshots.group.date": {
+    "message": "日付"
+  },
+  "app.screenshots.group.delete": {
+    "message": "グループを削除"
+  },
+  "app.screenshots.group.delete-description": {
+    "message": "このグループのスクリーンショットはグループから外れます。"
+  },
+  "app.screenshots.group.edit": {
+    "message": "グループ名を編集"
+  },
+  "app.screenshots.group.empty": {
+    "message": "ここにファイルをドロップしてスクリーンショットを追加します。"
+  },
+  "app.screenshots.group.expand": {
+    "message": "グループを展開"
+  },
+  "app.screenshots.group.instance": {
+    "message": "インスタンス"
+  },
+  "app.screenshots.group.new": {
+    "message": "新しいグループ"
+  },
+  "app.screenshots.group.none": {
+    "message": "なし"
+  },
+  "app.screenshots.group.this-month": {
+    "message": "今月"
+  },
+  "app.screenshots.group.this-week": {
+    "message": "今週"
+  },
+  "app.screenshots.group.today": {
+    "message": "今日"
+  },
+  "app.screenshots.group.ungrouped": {
+    "message": "未分類"
+  },
+  "app.screenshots.group.yesterday": {
+    "message": "昨日"
+  },
+  "app.screenshots.heading": {
+    "message": "スクリーンショット"
+  },
+  "app.screenshots.more-actions": {
+    "message": "その他の操作"
+  },
+  "app.screenshots.no-results-description": {
+    "message": "検索キーワードやフィルターを変えてみてください。"
+  },
+  "app.screenshots.no-results-heading": {
+    "message": "一致するスクリーンショットはありません"
+  },
+  "app.screenshots.preview.instance-and-date": {
+    "message": "{instance} · {date}"
+  },
+  "app.screenshots.search": {
+    "message": "検索"
+  },
+  "app.screenshots.select": {
+    "message": "{name} を選択"
+  },
+  "app.screenshots.selection.aria-label": {
+    "message": "選択中のスクリーンショット"
+  },
+  "app.screenshots.selection.delete-description": {
+    "message": "{count, plural, other {# 枚のスクリーンショット}}を削除しますか？この操作は元に戻せません。"
+  },
+  "app.screenshots.selection.delete-success": {
+    "message": "{count, plural, other {# 枚のスクリーンショット}}を削除しました"
+  },
+  "app.screenshots.selection.delete-title": {
+    "message": "スクリーンショットを削除"
+  },
+  "app.screenshots.selection.export-zip": {
+    "message": "ZIP としてエクスポート"
+  },
+  "app.screenshots.selection.global-export-filename": {
+    "message": "Modrinth スクリーンショット.zip"
+  },
+  "app.screenshots.selection.instance-export-filename": {
+    "message": "{instance} スクリーンショット.zip"
+  },
+  "app.screenshots.selection.remove-from-group": {
+    "message": "グループから外す"
+  },
+  "app.screenshots.selection.selected-count": {
+    "message": "{count} 件選択中"
+  },
+  "app.screenshots.selection.zip-archive": {
+    "message": "ZIP アーカイブ"
+  },
+  "app.screenshots.show-in-folder": {
+    "message": "フォルダーで表示"
+  },
+  "app.screenshots.sort-by": {
+    "message": "並べ替え"
+  },
+  "app.screenshots.sort.name": {
+    "message": "名前"
+  },
+  "app.screenshots.sort.newest": {
+    "message": "新しい順"
+  },
+  "app.screenshots.sort.oldest": {
+    "message": "古い順"
+  },
+  "app.settings.app-version": {
+    "message": "gecl {version}"
+  },
+  "app.settings.default-instance-options.environment-variables.description": {
+    "message": "インスタンスの起動時に設定する環境変数です。"
+  },
+  "app.settings.default-instance-options.environment-variables.placeholder": {
+    "message": "環境変数を入力…"
+  },
+  "app.settings.default-instance-options.environment-variables.title": {
+    "message": "環境変数"
+  },
+  "app.settings.default-instance-options.fullscreen.description": {
+    "message": "インスタンスの options.txt を更新して、フルスクリーンで起動します。"
+  },
+  "app.settings.default-instance-options.fullscreen.title": {
+    "message": "フルスクリーン"
+  },
+  "app.settings.default-instance-options.height.description": {
+    "message": "起動時のゲームウィンドウの高さです。"
+  },
+  "app.settings.default-instance-options.height.placeholder": {
+    "message": "高さを入力…"
+  },
+  "app.settings.default-instance-options.height.title": {
+    "message": "高さ"
+  },
+  "app.settings.default-instance-options.java-arguments.description": {
+    "message": "インスタンスの起動時に Java に渡す引数です。"
+  },
+  "app.settings.default-instance-options.java-arguments.placeholder": {
+    "message": "Java 引数を入力…"
+  },
+  "app.settings.default-instance-options.java-arguments.title": {
+    "message": "Java 引数"
+  },
+  "app.settings.default-instance-options.memory-allocation.description": {
+    "message": "各インスタンスが使用できる最大メモリです。"
+  },
+  "app.settings.default-instance-options.memory-allocation.title": {
+    "message": "メモリ割り当て"
+  },
+  "app.settings.default-instance-options.post-exit-hook.description": {
+    "message": "ゲーム終了後に実行します。"
+  },
+  "app.settings.default-instance-options.post-exit-hook.placeholder": {
+    "message": "終了後のコマンドを入力…"
+  },
+  "app.settings.default-instance-options.post-exit-hook.title": {
+    "message": "終了後のコマンド"
+  },
+  "app.settings.default-instance-options.pre-launch-hook.description": {
+    "message": "インスタンスの起動前に実行します。"
+  },
+  "app.settings.default-instance-options.pre-launch-hook.placeholder": {
+    "message": "起動前のコマンドを入力…"
+  },
+  "app.settings.default-instance-options.pre-launch-hook.title": {
+    "message": "起動前のコマンド"
+  },
+  "app.settings.default-instance-options.width.description": {
+    "message": "起動時のゲームウィンドウの幅です。"
+  },
+  "app.settings.default-instance-options.width.placeholder": {
+    "message": "幅を入力…"
+  },
+  "app.settings.default-instance-options.width.title": {
+    "message": "幅"
+  },
+  "app.settings.default-instance-options.wrapper-hook.description": {
+    "message": "Minecraft の起動処理をラップするコマンドです。"
+  },
+  "app.settings.default-instance-options.wrapper-hook.placeholder": {
+    "message": "ラッパーコマンドを入力…"
+  },
+  "app.settings.default-instance-options.wrapper-hook.title": {
+    "message": "ラッパーコマンド"
+  },
+  "app.settings.developer-mode-button.label": {
+    "message": "開発者モードを切り替え"
+  },
+  "app.settings.developer-mode-enabled": {
+    "message": "開発者モードがオンになりました。"
+  },
+  "app.settings.downloading": {
+    "message": "v{version} をダウンロード中"
+  },
+  "app.settings.game-options.category.accessibility.description": {
+    "message": "アクセシビリティの設定"
+  },
+  "app.settings.game-options.category.accessibility.label": {
+    "message": "アクセシビリティ"
+  },
+  "app.settings.game-options.category.chat.description": {
+    "message": "チャットの表示と見た目"
+  },
+  "app.settings.game-options.category.chat.label": {
+    "message": "チャット"
+  },
+  "app.settings.game-options.category.controls.description": {
+    "message": "マウス、移動、キー割り当て"
+  },
+  "app.settings.game-options.category.controls.label": {
+    "message": "操作設定"
+  },
+  "app.settings.game-options.category.custom.description": {
+    "message": "Mod によって追加された設定"
+  },
+  "app.settings.game-options.category.custom.label": {
+    "message": "カスタム設定"
+  },
+  "app.settings.game-options.category.language.description": {
+    "message": "ゲームの言語"
+  },
+  "app.settings.game-options.category.language.label": {
+    "message": "言語"
+  },
+  "app.settings.game-options.category.music-and-sound.description": {
+    "message": "音量とオーディオの設定"
+  },
+  "app.settings.game-options.category.music-and-sound.label": {
+    "message": "音楽と音声"
+  },
+  "app.settings.game-options.category.online.description": {
+    "message": "オンラインと Realms の設定"
+  },
+  "app.settings.game-options.category.online.label": {
+    "message": "オンライン"
+  },
+  "app.settings.game-options.category.skin-customization.description": {
+    "message": "スキンのレイヤーと利き手"
+  },
+  "app.settings.game-options.category.skin-customization.label": {
+    "message": "スキンのカスタマイズ"
+  },
+  "app.settings.game-options.category.video.description": {
+    "message": "カメラと表示の設定"
+  },
+  "app.settings.game-options.category.video.label": {
+    "message": "ビデオ"
+  },
+  "app.settings.game-options.choice.all": {
+    "message": "すべて"
+  },
+  "app.settings.game-options.choice.balanced": {
+    "message": "バランス"
+  },
+  "app.settings.game-options.choice.by-player": {
+    "message": "プレイヤーごと"
+  },
+  "app.settings.game-options.choice.chat": {
+    "message": "チャット"
+  },
+  "app.settings.game-options.choice.commands-only": {
+    "message": "コマンドのみ"
+  },
+  "app.settings.game-options.choice.constant": {
+    "message": "常時"
+  },
+  "app.settings.game-options.choice.crosshair": {
+    "message": "照準"
+  },
+  "app.settings.game-options.choice.custom": {
+    "message": "カスタム"
+  },
+  "app.settings.game-options.choice.decreased": {
+    "message": "低め"
+  },
+  "app.settings.game-options.choice.default": {
+    "message": "デフォルト"
+  },
+  "app.settings.game-options.choice.fabulous": {
+    "message": "最高品質!"
+  },
+  "app.settings.game-options.choice.fancy": {
+    "message": "描画優先"
+  },
+  "app.settings.game-options.choice.far": {
+    "message": "遠い"
+  },
+  "app.settings.game-options.choice.fast": {
+    "message": "処理優先"
+  },
+  "app.settings.game-options.choice.frequent": {
+    "message": "頻繁"
+  },
+  "app.settings.game-options.choice.hidden": {
+    "message": "非表示"
+  },
+  "app.settings.game-options.choice.hotbar": {
+    "message": "ホットバー"
+  },
+  "app.settings.game-options.choice.left": {
+    "message": "左"
+  },
+  "app.settings.game-options.choice.limited": {
+    "message": "制限付き"
+  },
+  "app.settings.game-options.choice.max-fps": {
+    "message": "最大 FPS"
+  },
+  "app.settings.game-options.choice.maximum": {
+    "message": "最大"
+  },
+  "app.settings.game-options.choice.minimal": {
+    "message": "最小限"
+  },
+  "app.settings.game-options.choice.minimum": {
+    "message": "最小"
+  },
+  "app.settings.game-options.choice.nearby": {
+    "message": "近く"
+  },
+  "app.settings.game-options.choice.never": {
+    "message": "しない"
+  },
+  "app.settings.game-options.choice.none": {
+    "message": "なし"
+  },
+  "app.settings.game-options.choice.normal": {
+    "message": "標準"
+  },
+  "app.settings.game-options.choice.off": {
+    "message": "オフ"
+  },
+  "app.settings.game-options.choice.on": {
+    "message": "オン"
+  },
+  "app.settings.game-options.choice.opengl": {
+    "message": "OpenGL"
+  },
+  "app.settings.game-options.choice.pause": {
+    "message": "ポーズ画面"
+  },
+  "app.settings.game-options.choice.pause-and-toast": {
+    "message": "ポーズメニューとトースト"
+  },
+  "app.settings.game-options.choice.power-saver": {
+    "message": "省電力"
+  },
+  "app.settings.game-options.choice.right": {
+    "message": "右"
+  },
+  "app.settings.game-options.choice.short": {
+    "message": "短い"
+  },
+  "app.settings.game-options.choice.shown": {
+    "message": "表示"
+  },
+  "app.settings.game-options.choice.system": {
+    "message": "システム"
+  },
+  "app.settings.game-options.choice.tiny": {
+    "message": "極小"
+  },
+  "app.settings.game-options.choice.vulkan": {
+    "message": "Vulkan"
+  },
+  "app.settings.game-options.choice.when-minimized": {
+    "message": "最小化時"
+  },
+  "app.settings.game-options.choice.while-afk": {
+    "message": "放置中"
+  },
+  "app.settings.game-options.compatibility.none": {
+    "message": "一部のインスタンスではこの設定を使用できません"
+  },
+  "app.settings.game-options.compatibility.reason.launcher-controlled": {
+    "message": "このオプションはランチャーの起動設定で管理されています。"
+  },
+  "app.settings.game-options.custom-value.placeholder": {
+    "message": "値を入力"
+  },
+  "app.settings.game-options.keybind.assigned-status": {
+    "message": "{setting} を {binding} に割り当てました。"
+  },
+  "app.settings.game-options.keybind.cancelled-status": {
+    "message": "キー割り当ての変更をキャンセルしました。"
+  },
+  "app.settings.game-options.keybind.change": {
+    "message": "{setting}：{binding}。選択するとキー割り当てを変更できます。"
+  },
+  "app.settings.game-options.keybind.choose": {
+    "message": "キーを選択"
+  },
+  "app.settings.game-options.keybind.conflict-description": {
+    "message": "これはすでに {settings} で使われています。"
+  },
+  "app.settings.game-options.keybind.key.arrow-down": {
+    "message": "下矢印"
+  },
+  "app.settings.game-options.keybind.key.arrow-left": {
+    "message": "左矢印"
+  },
+  "app.settings.game-options.keybind.key.arrow-right": {
+    "message": "右矢印"
+  },
+  "app.settings.game-options.keybind.key.arrow-up": {
+    "message": "上矢印"
+  },
+  "app.settings.game-options.keybind.key.backspace": {
+    "message": "Backspace"
+  },
+  "app.settings.game-options.keybind.key.caps-lock": {
+    "message": "Caps Lock"
+  },
+  "app.settings.game-options.keybind.key.delete": {
+    "message": "Delete"
+  },
+  "app.settings.game-options.keybind.key.end": {
+    "message": "End"
+  },
+  "app.settings.game-options.keybind.key.enter": {
+    "message": "Enter"
+  },
+  "app.settings.game-options.keybind.key.escape": {
+    "message": "Escape"
+  },
+  "app.settings.game-options.keybind.key.home": {
+    "message": "Home"
+  },
+  "app.settings.game-options.keybind.key.insert": {
+    "message": "Insert"
+  },
+  "app.settings.game-options.keybind.key.keypad-key": {
+    "message": "テンキー {key}"
+  },
+  "app.settings.game-options.keybind.key.left-alt": {
+    "message": "左 Alt"
+  },
+  "app.settings.game-options.keybind.key.left-command": {
+    "message": "左 Command"
+  },
+  "app.settings.game-options.keybind.key.left-control": {
+    "message": "左 Ctrl"
+  },
+  "app.settings.game-options.keybind.key.left-shift": {
+    "message": "左 Shift"
+  },
+  "app.settings.game-options.keybind.key.left-super": {
+    "message": "左 Super"
+  },
+  "app.settings.game-options.keybind.key.menu": {
+    "message": "Menu"
+  },
+  "app.settings.game-options.keybind.key.num-lock": {
+    "message": "Num Lock"
+  },
+  "app.settings.game-options.keybind.key.page-down": {
+    "message": "Page Down"
+  },
+  "app.settings.game-options.keybind.key.page-up": {
+    "message": "Page Up"
+  },
+  "app.settings.game-options.keybind.key.pause": {
+    "message": "Pause"
+  },
+  "app.settings.game-options.keybind.key.print-screen": {
+    "message": "Print Screen"
+  },
+  "app.settings.game-options.keybind.key.right-alt": {
+    "message": "右 Alt"
+  },
+  "app.settings.game-options.keybind.key.right-command": {
+    "message": "右 Command"
+  },
+  "app.settings.game-options.keybind.key.right-control": {
+    "message": "右 Ctrl"
+  },
+  "app.settings.game-options.keybind.key.right-shift": {
+    "message": "右 Shift"
+  },
+  "app.settings.game-options.keybind.key.right-super": {
+    "message": "右 Super"
+  },
+  "app.settings.game-options.keybind.key.scroll-lock": {
+    "message": "Sscroll Lock"
+  },
+  "app.settings.game-options.keybind.key.space": {
+    "message": "スペース"
+  },
+  "app.settings.game-options.keybind.key.tab": {
+    "message": "Tab"
+  },
+  "app.settings.game-options.keybind.key.unbound": {
+    "message": "未割り当て"
+  },
+  "app.settings.game-options.keybind.key.unknown": {
+    "message": "不明なキー"
+  },
+  "app.settings.game-options.keybind.listen": {
+    "message": "キーを選択…"
+  },
+  "app.settings.game-options.keybind.listening-status": {
+    "message": "キーまたはマウスボタンの入力を待っています。Esc で割り当てを解除します。"
+  },
+  "app.settings.game-options.keybind.mixed": {
+    "message": "インスタンスごとに異なる"
+  },
+  "app.settings.game-options.keybind.modifier.alt": {
+    "message": "Alt"
+  },
+  "app.settings.game-options.keybind.modifier.command": {
+    "message": "Command"
+  },
+  "app.settings.game-options.keybind.modifier.control": {
+    "message": "Ctrl"
+  },
+  "app.settings.game-options.keybind.modifier.shift": {
+    "message": "Shift"
+  },
+  "app.settings.game-options.keybind.modifier.super": {
+    "message": "Super"
+  },
+  "app.settings.game-options.keybind.mouse.button": {
+    "message": "マウス {button}"
+  },
+  "app.settings.game-options.keybind.mouse.left": {
+    "message": "マウス左ボタン"
+  },
+  "app.settings.game-options.keybind.mouse.middle": {
+    "message": "マウス中ボタン"
+  },
+  "app.settings.game-options.keybind.mouse.right": {
+    "message": "マウス右ボタン"
+  },
+  "app.settings.game-options.keybind.recording-label": {
+    "message": "{setting}：キーまたはマウスボタンの入力を待っています。Esc で割り当てを解除します。"
+  },
+  "app.settings.game-options.keybind.scancode": {
+    "message": "スキャンコード {code}"
+  },
+  "app.settings.game-options.keybind.unsupported-status": {
+    "message": "Minecraft ではこの入力を使用できません。別のキーを押してください。"
+  },
+  "app.settings.game-options.setting.advanced-opengl.label": {
+    "message": "高度な OpenGL"
+  },
+  "app.settings.game-options.setting.allow-cursor-changes.label": {
+    "message": "カーソルの変更を許可"
+  },
+  "app.settings.game-options.setting.allow-server-listing.description": {
+    "message": "サーバーのプレイヤーリストに名前を表示することを許可します。"
+  },
+  "app.settings.game-options.setting.allow-server-listing.label": {
+    "message": "サーバーリスト"
+  },
+  "app.settings.game-options.setting.alternate-blocks.label": {
+    "message": "代替ブロック"
+  },
+  "app.settings.game-options.setting.ambient-occlusion.label": {
+    "message": "スムーズライティング"
+  },
+  "app.settings.game-options.setting.ambient-volume.label": {
+    "message": "環境音"
+  },
+  "app.settings.game-options.setting.anaglyph-3d.label": {
+    "message": "3D アナグリフ"
+  },
+  "app.settings.game-options.setting.anisotropic-filtering.label": {
+    "message": "異方性フィルタリング"
+  },
+  "app.settings.game-options.setting.anisotropy.label": {
+    "message": "異方性"
+  },
+  "app.settings.game-options.setting.attack-indicator.label": {
+    "message": "攻撃インジケーター"
+  },
+  "app.settings.game-options.setting.auto-jump.description": {
+    "message": "1 ブロックの段差を自動でジャンプします。"
+  },
+  "app.settings.game-options.setting.auto-jump.label": {
+    "message": "自動ジャンプ"
+  },
+  "app.settings.game-options.setting.auto-suggestions.label": {
+    "message": "コマンドの候補"
+  },
+  "app.settings.game-options.setting.autosave-indicator.label": {
+    "message": "自動保存インジケーター"
+  },
+  "app.settings.game-options.setting.biome-blend-radius.description": {
+    "message": "バイオームの色が混ざる距離です。"
+  },
+  "app.settings.game-options.setting.biome-blend-radius.label": {
+    "message": "バイオームの色の混合"
+  },
+  "app.settings.game-options.setting.blocks-volume.label": {
+    "message": "ブロック"
+  },
+  "app.settings.game-options.setting.brightness.label": {
+    "message": "明るさ"
+  },
+  "app.settings.game-options.setting.cape.description": {
+    "message": "プレイヤーのマントを表示します（エリトラのテクスチャを含む）。"
+  },
+  "app.settings.game-options.setting.cape.label": {
+    "message": "マント"
+  },
+  "app.settings.game-options.setting.chat-background-only.label": {
+    "message": "チャットの背景のみ"
+  },
+  "app.settings.game-options.setting.chat-colors.label": {
+    "message": "チャットの色"
+  },
+  "app.settings.game-options.setting.chat-delay.label": {
+    "message": "チャットの遅延"
+  },
+  "app.settings.game-options.setting.chat-line-spacing.label": {
+    "message": "チャットの行間"
+  },
+  "app.settings.game-options.setting.chat-links-prompt.description": {
+    "message": "チャットのリンクを開く前に確認します。"
+  },
+  "app.settings.game-options.setting.chat-links-prompt.label": {
+    "message": "リンクを開く前に確認"
+  },
+  "app.settings.game-options.setting.chat-links.description": {
+    "message": "チャット内のウェブリンクを開けるようにします。"
+  },
+  "app.settings.game-options.setting.chat-links.label": {
+    "message": "ウェブリンク"
+  },
+  "app.settings.game-options.setting.chat-opacity.description": {
+    "message": "チャットの文字の不透明度です。"
+  },
+  "app.settings.game-options.setting.chat-opacity.label": {
+    "message": "チャットの不透明度"
+  },
+  "app.settings.game-options.setting.chat-preview.label": {
+    "message": "チャットのプレビュー"
+  },
+  "app.settings.game-options.setting.chat-scale.label": {
+    "message": "チャットの文字サイズ"
+  },
+  "app.settings.game-options.setting.chat-visibility.label": {
+    "message": "チャットの表示"
+  },
+  "app.settings.game-options.setting.chat-width.label": {
+    "message": "チャットの幅"
+  },
+  "app.settings.game-options.setting.chunk-fade-time.label": {
+    "message": "チャンクのフェードイン時間"
+  },
+  "app.settings.game-options.setting.cloud-range.label": {
+    "message": "雲の距離"
+  },
+  "app.settings.game-options.setting.clouds.label": {
+    "message": "雲"
+  },
+  "app.settings.game-options.setting.ctrl-click-right-click.label": {
+    "message": "Control + クリック = 右クリック"
+  },
+  "app.settings.game-options.setting.cutout-leaves.label": {
+    "message": "葉の透過"
+  },
+  "app.settings.game-options.setting.damage-tilt.label": {
+    "message": "ダメージ時の画面の揺れ"
+  },
+  "app.settings.game-options.setting.dark-splash.description": {
+    "message": "Mojang Studios の読み込み画面の背景を黒にします。"
+  },
+  "app.settings.game-options.setting.dark-splash.label": {
+    "message": "モノクロのロゴ"
+  },
+  "app.settings.game-options.setting.darkness-pulsing.label": {
+    "message": "暗闇の明滅"
+  },
+  "app.settings.game-options.setting.debug-gui-scale.label": {
+    "message": "デバッグ画面のサイズ"
+  },
+  "app.settings.game-options.setting.directional-audio.label": {
+    "message": "方向性オーディオ"
+  },
+  "app.settings.game-options.setting.discrete-mouse-scroll.description": {
+    "message": "マウスホイールの入力を 1 回ずつのスクロールとして扱います。"
+  },
+  "app.settings.game-options.setting.discrete-mouse-scroll.label": {
+    "message": "段階的なスクロール"
+  },
+  "app.settings.game-options.setting.entity-distance.label": {
+    "message": "エンティティの描画距離"
+  },
+  "app.settings.game-options.setting.entity-shadows.label": {
+    "message": "エンティティの影"
+  },
+  "app.settings.game-options.setting.exclusive-fullscreen.label": {
+    "message": "排他的フルスクリーン"
+  },
+  "app.settings.game-options.setting.extra-telemetry.label": {
+    "message": "データ収集"
+  },
+  "app.settings.game-options.setting.focused-chat-height.label": {
+    "message": "フォーカス時のチャットの高さ"
+  },
+  "app.settings.game-options.setting.force-unicode-font.label": {
+    "message": "Unicode フォントを強制"
+  },
+  "app.settings.game-options.setting.fov-effects.label": {
+    "message": "視野の効果"
+  },
+  "app.settings.game-options.setting.fov.label": {
+    "message": "視野"
+  },
+  "app.settings.game-options.setting.fullscreen.label": {
+    "message": "フルスクリーン"
+  },
+  "app.settings.game-options.setting.glint-speed.label": {
+    "message": "エンチャントの輝きの速さ"
+  },
+  "app.settings.game-options.setting.glint-strength.label": {
+    "message": "エンチャントの輝きの強さ"
+  },
+  "app.settings.game-options.setting.graphics-backend.label": {
+    "message": "グラフィックス API"
+  },
+  "app.settings.game-options.setting.graphics.description": {
+    "message": "見た目の品質とパフォーマンスを調整します。"
+  },
+  "app.settings.game-options.setting.graphics.label": {
+    "message": "グラフィックス"
+  },
+  "app.settings.game-options.setting.gui-scale.description": {
+    "message": "ゲームの画面と HUD の大きさです。"
+  },
+  "app.settings.game-options.setting.gui-scale.label": {
+    "message": "GUI の大きさ"
+  },
+  "app.settings.game-options.setting.hat.description": {
+    "message": "スキンの帽子レイヤーを表示します。"
+  },
+  "app.settings.game-options.setting.hat.label": {
+    "message": "帽子"
+  },
+  "app.settings.game-options.setting.held-item-tooltips.label": {
+    "message": "手持ちアイテムの説明"
+  },
+  "app.settings.game-options.setting.hide-lightning-flashes.label": {
+    "message": "雷の閃光を隠す"
+  },
+  "app.settings.game-options.setting.hide-matched-names.label": {
+    "message": "一致する名前を隠す"
+  },
+  "app.settings.game-options.setting.hide-server-address.label": {
+    "message": "サーバーアドレスを隠す"
+  },
+  "app.settings.game-options.setting.hide-splash-texts.label": {
+    "message": "スプラッシュテキストを隠す"
+  },
+  "app.settings.game-options.setting.high-contrast-outline.label": {
+    "message": "高コントラストのブロック枠"
+  },
+  "app.settings.game-options.setting.high-contrast.description": {
+    "message": "操作できる要素のコントラストを上げます。"
+  },
+  "app.settings.game-options.setting.high-contrast.label": {
+    "message": "高コントラスト"
+  },
+  "app.settings.game-options.setting.hostile-volume.label": {
+    "message": "敵対的なモブ"
+  },
+  "app.settings.game-options.setting.improved-transparency.label": {
+    "message": "透過の改善"
+  },
+  "app.settings.game-options.setting.in-game-notifications.label": {
+    "message": "ゲーム内の通知"
+  },
+  "app.settings.game-options.setting.inactivity-framerate-limit.label": {
+    "message": "非アクティブ時のフレームレート制限"
+  },
+  "app.settings.game-options.setting.invert-horizontal-mouse.label": {
+    "message": "マウスの左右を反転"
+  },
+  "app.settings.game-options.setting.invert-mouse.description": {
+    "message": "マウスの上下の動きを反転します。"
+  },
+  "app.settings.game-options.setting.invert-mouse.label": {
+    "message": "マウスを反転"
+  },
+  "app.settings.game-options.setting.jacket.description": {
+    "message": "スキンの上着レイヤーを表示します。"
+  },
+  "app.settings.game-options.setting.jacket.label": {
+    "message": "上着"
+  },
+  "app.settings.game-options.setting.japanese-glyph-variants.label": {
+    "message": "日本語の字形"
+  },
+  "app.settings.game-options.setting.key-advancements.label": {
+    "message": "進捗"
+  },
+  "app.settings.game-options.setting.key-attack.label": {
+    "message": "攻撃/破壊"
+  },
+  "app.settings.game-options.setting.key-back.label": {
+    "message": "後退"
+  },
+  "app.settings.game-options.setting.key-chat.label": {
+    "message": "チャットを開く"
+  },
+  "app.settings.game-options.setting.key-command.label": {
+    "message": "コマンド"
+  },
+  "app.settings.game-options.setting.key-debug-advanced-tooltips.label": {
+    "message": "詳細な説明を表示"
+  },
+  "app.settings.game-options.setting.key-debug-chunk-borders.label": {
+    "message": "チャンクの境界を表示"
+  },
+  "app.settings.game-options.setting.key-debug-clear-chat.label": {
+    "message": "チャットを消去"
+  },
+  "app.settings.game-options.setting.key-debug-copy-location.label": {
+    "message": "位置をコピー"
+  },
+  "app.settings.game-options.setting.key-debug-copy-recreate-command.label": {
+    "message": "再現用のコマンドをコピー"
+  },
+  "app.settings.game-options.setting.key-debug-crash.label": {
+    "message": "デバッグ用クラッシュを起こす"
+  },
+  "app.settings.game-options.setting.key-debug-dump-dynamic-textures.label": {
+    "message": "動的テクスチャをダンプ"
+  },
+  "app.settings.game-options.setting.key-debug-dump-version.label": {
+    "message": "バージョン情報をダンプ"
+  },
+  "app.settings.game-options.setting.key-debug-focus-pause.label": {
+    "message": "フォーカスを失ったら一時停止"
+  },
+  "app.settings.game-options.setting.key-debug-fps-charts.label": {
+    "message": "FPS グラフ"
+  },
+  "app.settings.game-options.setting.key-debug-hitboxes.label": {
+    "message": "当たり判定を表示"
+  },
+  "app.settings.game-options.setting.key-debug-improved-transparency.label": {
+    "message": "透過の改善のデバッグ表示"
+  },
+  "app.settings.game-options.setting.key-debug-lightmap-texture.label": {
+    "message": "ライトマップのテクスチャ"
+  },
+  "app.settings.game-options.setting.key-debug-modifier.label": {
+    "message": "デバッグ修飾キー"
+  },
+  "app.settings.game-options.setting.key-debug-network-charts.label": {
+    "message": "ネットワークグラフ"
+  },
+  "app.settings.game-options.setting.key-debug-options.label": {
+    "message": "デバッグオプション"
+  },
+  "app.settings.game-options.setting.key-debug-overlay.label": {
+    "message": "デバッグ画面"
+  },
+  "app.settings.game-options.setting.key-debug-profiling-chart.label": {
+    "message": "プロファイリンググラフ"
+  },
+  "app.settings.game-options.setting.key-debug-profiling.label": {
+    "message": "プロファイリングを開始"
+  },
+  "app.settings.game-options.setting.key-debug-reload-chunks.label": {
+    "message": "チャンクを再読み込み"
+  },
+  "app.settings.game-options.setting.key-debug-reload-resource-packs.label": {
+    "message": "リソースパックを再読み込み"
+  },
+  "app.settings.game-options.setting.key-debug-spectate.label": {
+    "message": "エンティティを観戦"
+  },
+  "app.settings.game-options.setting.key-debug-switch-game-mode.label": {
+    "message": "ゲームモードを切り替え"
+  },
+  "app.settings.game-options.setting.key-drop.label": {
+    "message": "選択中のアイテムを捨てる"
+  },
+  "app.settings.game-options.setting.key-forward.label": {
+    "message": "前進"
+  },
+  "app.settings.game-options.setting.key-friends.label": {
+    "message": "フレンド"
+  },
+  "app.settings.game-options.setting.key-fullscreen.label": {
+    "message": "フルスクリーンの切り替え"
+  },
+  "app.settings.game-options.setting.key-hotbar-1.label": {
+    "message": "ホットバー 1"
+  },
+  "app.settings.game-options.setting.key-hotbar-2.label": {
+    "message": "ホットバー 2"
+  },
+  "app.settings.game-options.setting.key-hotbar-3.label": {
+    "message": "ホットバー 3"
+  },
+  "app.settings.game-options.setting.key-hotbar-4.label": {
+    "message": "ホットバー 4"
+  },
+  "app.settings.game-options.setting.key-hotbar-5.label": {
+    "message": "ホットバー 5"
+  },
+  "app.settings.game-options.setting.key-hotbar-6.label": {
+    "message": "ホットバー 6"
+  },
+  "app.settings.game-options.setting.key-hotbar-7.label": {
+    "message": "ホットバー 7"
+  },
+  "app.settings.game-options.setting.key-hotbar-8.label": {
+    "message": "ホットバー 8"
+  },
+  "app.settings.game-options.setting.key-hotbar-9.label": {
+    "message": "ホットバー 9"
+  },
+  "app.settings.game-options.setting.key-inventory.label": {
+    "message": "インベントリの開閉"
+  },
+  "app.settings.game-options.setting.key-jump.label": {
+    "message": "ジャンプ"
+  },
+  "app.settings.game-options.setting.key-left.label": {
+    "message": "左へ移動"
+  },
+  "app.settings.game-options.setting.key-load-toolbar.label": {
+    "message": "ホットバーを読み込む"
+  },
+  "app.settings.game-options.setting.key-perspective.label": {
+    "message": "視点の切り替え"
+  },
+  "app.settings.game-options.setting.key-pick-item.label": {
+    "message": "ブロック選択"
+  },
+  "app.settings.game-options.setting.key-player-list.label": {
+    "message": "プレイヤーリスト"
+  },
+  "app.settings.game-options.setting.key-quick-actions.label": {
+    "message": "クイックアクション"
+  },
+  "app.settings.game-options.setting.key-right.label": {
+    "message": "右へ移動"
+  },
+  "app.settings.game-options.setting.key-save-toolbar.label": {
+    "message": "ホットバーを保存"
+  },
+  "app.settings.game-options.setting.key-screenshot.label": {
+    "message": "スクリーンショットを撮る"
+  },
+  "app.settings.game-options.setting.key-smooth-camera.label": {
+    "message": "シネマティックカメラの切り替え"
+  },
+  "app.settings.game-options.setting.key-sneak.label": {
+    "message": "スニーク"
+  },
+  "app.settings.game-options.setting.key-social-interactions.label": {
+    "message": "ソーシャルインタラクション"
+  },
+  "app.settings.game-options.setting.key-spectator-hotbar.label": {
+    "message": "スペクテイターホットバー"
+  },
+  "app.settings.game-options.setting.key-spectator-outlines.label": {
+    "message": "プレイヤーを強調表示（スペクテイター）"
+  },
+  "app.settings.game-options.setting.key-sprint.label": {
+    "message": "ダッシュ"
+  },
+  "app.settings.game-options.setting.key-swap-offhand.label": {
+    "message": "オフハンドとアイテムを交換"
+  },
+  "app.settings.game-options.setting.key-toggle-gui.label": {
+    "message": "HUD の切り替え"
+  },
+  "app.settings.game-options.setting.key-toggle-spectator-shader.label": {
+    "message": "スペクテイター用シェーダーの切り替え"
+  },
+  "app.settings.game-options.setting.key-use.label": {
+    "message": "アイテムの使用/ブロックの設置"
+  },
+  "app.settings.game-options.setting.language.label": {
+    "message": "言語"
+  },
+  "app.settings.game-options.setting.left-pants-leg.label": {
+    "message": "左脚"
+  },
+  "app.settings.game-options.setting.left-sleeve.label": {
+    "message": "左袖"
+  },
+  "app.settings.game-options.setting.legacy-framerate-limit.label": {
+    "message": "フレームレートの制限"
+  },
+  "app.settings.game-options.setting.legacy-view-distance.label": {
+    "message": "描画距離"
+  },
+  "app.settings.game-options.setting.mac-fullscreen-menu.label": {
+    "message": "フルスクリーン時に macOS のメニューを表示"
+  },
+  "app.settings.game-options.setting.main-hand.description": {
+    "message": "利き手を左右から選びます。"
+  },
+  "app.settings.game-options.setting.main-hand.label": {
+    "message": "利き手"
+  },
+  "app.settings.game-options.setting.master-volume.label": {
+    "message": "主音量"
+  },
+  "app.settings.game-options.setting.max-framerate.label": {
+    "message": "最大フレームレート"
+  },
+  "app.settings.game-options.setting.menu-background-blur.label": {
+    "message": "メニュー背景のぼかし"
+  },
+  "app.settings.game-options.setting.mipmap-levels.description": {
+    "message": "遠くのテクスチャを滑らかにします。"
+  },
+  "app.settings.game-options.setting.mipmap-levels.label": {
+    "message": "ミップマップレベル"
+  },
+  "app.settings.game-options.setting.mouse-wheel-sensitivity.label": {
+    "message": "スクロールの感度"
+  },
+  "app.settings.game-options.setting.music-frequency.label": {
+    "message": "音楽の頻度"
+  },
+  "app.settings.game-options.setting.music-toast.description": {
+    "message": "曲名をポーズメニューやトーストに表示するかを選びます。"
+  },
+  "app.settings.game-options.setting.music-toast.label": {
+    "message": "音楽のトースト"
+  },
+  "app.settings.game-options.setting.music-volume.label": {
+    "message": "音楽"
+  },
+  "app.settings.game-options.setting.narrator-hotkey.label": {
+    "message": "ナレーターのショートカット"
+  },
+  "app.settings.game-options.setting.narrator.description": {
+    "message": "ナレーターが読み上げる内容を選びます。"
+  },
+  "app.settings.game-options.setting.narrator.label": {
+    "message": "ナレーター"
+  },
+  "app.settings.game-options.setting.neutral-volume.label": {
+    "message": "友好的なモブ"
+  },
+  "app.settings.game-options.setting.notification-time.description": {
+    "message": "通知を表示する時間です。"
+  },
+  "app.settings.game-options.setting.notification-time.label": {
+    "message": "通知の表示時間"
+  },
+  "app.settings.game-options.setting.operator-items-tab.label": {
+    "message": "管理者用アイテムタブ"
+  },
+  "app.settings.game-options.setting.panorama-speed.label": {
+    "message": "パノラマのスクロール速度"
+  },
+  "app.settings.game-options.setting.particles.label": {
+    "message": "パーティクル"
+  },
+  "app.settings.game-options.setting.players-volume.label": {
+    "message": "プレイヤー"
+  },
+  "app.settings.game-options.setting.prioritize-chunk-updates.label": {
+    "message": "チャンク更新の優先"
+  },
+  "app.settings.game-options.setting.quit-shortcuts.label": {
+    "message": "終了のショートカット"
+  },
+  "app.settings.game-options.setting.raw-mouse-input.label": {
+    "message": "マウスの生入力"
+  },
+  "app.settings.game-options.setting.realms-notifications.label": {
+    "message": "Realms の通知"
+  },
+  "app.settings.game-options.setting.record-volume.label": {
+    "message": "ジュークボックス/音符ブロック"
+  },
+  "app.settings.game-options.setting.reduced-debug-info.label": {
+    "message": "デバッグ情報の簡略化"
+  },
+  "app.settings.game-options.setting.render-distance.label": {
+    "message": "描画距離"
+  },
+  "app.settings.game-options.setting.right-pants-leg.label": {
+    "message": "右脚"
+  },
+  "app.settings.game-options.setting.right-sleeve.label": {
+    "message": "右袖"
+  },
+  "app.settings.game-options.setting.rotate-with-minecart.label": {
+    "message": "トロッコと一緒に回転"
+  },
+  "app.settings.game-options.setting.save-chat-drafts.label": {
+    "message": "チャットの下書きを保存"
+  },
+  "app.settings.game-options.setting.screen-effects.label": {
+    "message": "画面効果"
+  },
+  "app.settings.game-options.setting.secure-chat-only.label": {
+    "message": "安全なチャットのみ表示"
+  },
+  "app.settings.game-options.setting.sensitivity.label": {
+    "message": "マウス感度"
+  },
+  "app.settings.game-options.setting.server-textures.label": {
+    "message": "サーバーのテクスチャ"
+  },
+  "app.settings.game-options.setting.share-presence.label": {
+    "message": "プレイ状況を共有"
+  },
+  "app.settings.game-options.setting.simulation-distance.description": {
+    "message": "エンティティが更新され、ブロックや液体がティック処理される範囲です。"
+  },
+  "app.settings.game-options.setting.simulation-distance.label": {
+    "message": "シミュレーション距離"
+  },
+  "app.settings.game-options.setting.snooper.label": {
+    "message": "データ収集"
+  },
+  "app.settings.game-options.setting.sprint-window.label": {
+    "message": "ダッシュの受付時間"
+  },
+  "app.settings.game-options.setting.subtitles.description": {
+    "message": "ゲーム内で鳴っている音の字幕を表示します。"
+  },
+  "app.settings.game-options.setting.subtitles.label": {
+    "message": "字幕"
+  },
+  "app.settings.game-options.setting.text-background-opacity.label": {
+    "message": "テキスト背景の不透明度"
+  },
+  "app.settings.game-options.setting.texture-filtering.label": {
+    "message": "テクスチャフィルタリング"
+  },
+  "app.settings.game-options.setting.toggle-attack.label": {
+    "message": "攻撃の切り替え"
+  },
+  "app.settings.game-options.setting.toggle-crouch.description": {
+    "message": "1 回押すとスニークし続けます。"
+  },
+  "app.settings.game-options.setting.toggle-crouch.label": {
+    "message": "スニークの切り替え"
+  },
+  "app.settings.game-options.setting.toggle-sprint.description": {
+    "message": "1 回押すとダッシュし続けます。"
+  },
+  "app.settings.game-options.setting.toggle-sprint.label": {
+    "message": "ダッシュの切り替え"
+  },
+  "app.settings.game-options.setting.toggle-use.label": {
+    "message": "使用の切り替え"
+  },
+  "app.settings.game-options.setting.touchscreen.label": {
+    "message": "タッチスクリーンモード"
+  },
+  "app.settings.game-options.setting.ui-volume.label": {
+    "message": "UI"
+  },
+  "app.settings.game-options.setting.unfocused-chat-height.label": {
+    "message": "非フォーカス時のチャットの高さ"
+  },
+  "app.settings.game-options.setting.use-vbo.label": {
+    "message": "VBO を使用"
+  },
+  "app.settings.game-options.setting.view-bobbing.description": {
+    "message": "歩くときに視点を揺らします。"
+  },
+  "app.settings.game-options.setting.view-bobbing.label": {
+    "message": "画面の揺れ"
+  },
+  "app.settings.game-options.setting.vignette.label": {
+    "message": "ビネット"
+  },
+  "app.settings.game-options.setting.voice-volume.label": {
+    "message": "ナレーター/音声"
+  },
+  "app.settings.game-options.setting.vsync.description": {
+    "message": "フレームレートをモニターのリフレッシュレートに制限し、画面のティアリングを防ぎます。"
+  },
+  "app.settings.game-options.setting.vsync.label": {
+    "message": "垂直同期"
+  },
+  "app.settings.game-options.setting.weather-radius.label": {
+    "message": "天候の範囲"
+  },
+  "app.settings.game-options.setting.weather-volume.label": {
+    "message": "天候"
+  },
+  "app.settings.game-options.validation.changed-since-opened": {
+    "message": "この設定は別の場所で変更されました。確認してから再試行してください。"
+  },
+  "app.settings.game-options.validation.invalid-value": {
+    "message": "有効な値を選択してください。"
+  },
+  "app.settings.game-options.validation.missing-value": {
+    "message": "先に値を選択してください。"
+  },
+  "app.settings.game-options.validation.no-compatible-instances": {
+    "message": "一部のインスタンスではこの設定を使用できません"
+  },
+  "app.settings.java-installations.location.title": {
+    "message": "Java {version, number} の場所"
+  },
+  "app.settings.operating-system.macos": {
+    "message": "macOS"
+  },
+  "app.settings.resource-management.always-show-copy-details.description": {
+    "message": "インストールの待機中や実行中にも「詳細をコピー」を表示します。失敗または中断したインストールでは常に利用できます。"
+  },
+  "app.settings.resource-management.always-show-copy-details.title": {
+    "message": "常に「詳細をコピー」を表示"
+  },
+  "app.settings.resource-management.app-cache.confirm.description": {
+    "message": "キャッシュが再構築されるまで、アプリの読み込みが遅くなる場合があります。"
+  },
+  "app.settings.resource-management.app-cache.description": {
+    "message": "消去後は必要に応じてキャッシュを再ダウンロードするため、初回の読み込みが少し遅くなる場合があります。"
+  },
+  "app.settings.resource-management.app-cache.title": {
+    "message": "アプリのキャッシュ"
+  },
+  "app.settings.resource-management.app-database-backups.description": {
+    "message": "重要なアプリデータのバックアップがここに保存されます。復元が必要になったときに使えます。"
+  },
+  "app.settings.resource-management.app-database-backups.open-folder": {
+    "message": "バックアップフォルダーを開く"
+  },
+  "app.settings.resource-management.app-database-backups.title": {
+    "message": "アプリのデータベースのバックアップ"
+  },
+  "app.settings.resource-management.app-directory.browse": {
+    "message": "アプリのディレクトリを参照"
+  },
+  "app.settings.resource-management.app-directory.description": {
+    "message": "gecl がインスタンスやその他のファイルを保存する場所です。変更はアプリの再起動後に反映されます。"
+  },
+  "app.settings.resource-management.app-directory.select": {
+    "message": "新しいアプリのディレクトリを選択"
+  },
+  "app.settings.resource-management.app-directory.title": {
+    "message": "アプリのディレクトリ"
+  },
+  "app.settings.resource-management.debug-info.description": {
+    "message": "ランチャーのログと診断情報を ZIP ファイルにエクスポートし、問題の調査に役立てます。"
+  },
+  "app.settings.resource-management.debug-info.export": {
+    "message": "デバッグ情報をエクスポート"
+  },
+  "app.settings.resource-management.debug-info.title": {
+    "message": "デバッグ情報"
+  },
+  "app.settings.resource-management.maximum-concurrent-downloads.description": {
+    "message": "アプリが同時にダウンロードできるファイル数です。接続が不安定な場合は下げてください。アプリの再起動が必要です。"
+  },
+  "app.settings.resource-management.maximum-concurrent-downloads.title": {
+    "message": "同時ダウンロードの最大数"
+  },
+  "app.settings.resource-management.maximum-concurrent-writes.description": {
+    "message": "アプリが同時にディスクへ書き込めるファイル数です。I/O エラーが頻繁に出る場合は下げてください。アプリの再起動が必要です。"
+  },
+  "app.settings.resource-management.maximum-concurrent-writes.title": {
+    "message": "同時書き込みの最大数"
+  },
+  "app.settings.resource-management.store.attention": {
+    "message": "まだ確認が必要なファイルがあります"
+  },
+  "app.settings.resource-management.store.cache-limit.description": {
+    "message": "今後のインストールのために未使用のコンテンツをこの量まで保持します。\n多く保持するほどダウンロード時間を節約できます。"
+  },
+  "app.settings.resource-management.store.cache-limit.label": {
+    "message": "未使用のダウンロードを保持"
+  },
+  "app.settings.resource-management.store.cache-limit.unit": {
+    "message": "GiB"
+  },
+  "app.settings.resource-management.store.calculating": {
+    "message": "計算中"
+  },
+  "app.settings.resource-management.store.clear": {
+    "message": "未使用分を消去"
+  },
+  "app.settings.resource-management.store.clear.description": {
+    "message": "未使用のダウンロードを削除"
+  },
+  "app.settings.resource-management.store.cleared": {
+    "message": "{size} のディスク容量を解放しました。"
+  },
+  "app.settings.resource-management.store.clearing": {
+    "message": "消去中…"
+  },
+  "app.settings.resource-management.store.description": {
+    "message": "ゲーム本体、Mod、各種パックをインスタンス間で再利用して容量を節約します。"
+  },
+  "app.settings.resource-management.store.issues": {
+    "message": "{count, plural, other {# 件の問題}}を表示"
+  },
+  "app.settings.resource-management.store.nothing-to-clear": {
+    "message": "消去できる未使用のコンテンツはありません。"
+  },
+  "app.settings.resource-management.store.repair": {
+    "message": "検証して修復"
+  },
+  "app.settings.resource-management.store.repair.running-description": {
+    "message": "実行中のインスタンスはすべて終了します。"
+  },
+  "app.settings.resource-management.store.repair.verify-description": {
+    "message": "欠落または破損したファイルを確認して修復します。"
+  },
+  "app.settings.resource-management.store.repairing": {
+    "message": "検証・修復中…"
+  },
+  "app.settings.resource-management.store.shared.label": {
+    "message": "共有"
+  },
+  "app.settings.resource-management.store.title": {
+    "message": "コンテンツストア"
+  },
+  "app.settings.resource-management.store.total": {
+    "message": "{size} 保存済み"
+  },
+  "app.settings.resource-management.store.unique.label": {
+    "message": "インスタンスごと"
+  },
+  "app.settings.resource-management.store.unused.label": {
+    "message": "未使用"
+  },
+  "app.settings.resource-management.store.verification-result": {
+    "message": "{checked, plural, other {# 個のファイル}}を確認し、{repaired, plural, other {# 件}}を修復しました。"
+  },
+  "app.settings.resource-management.store.verified": {
+    "message": "検証が完了しました"
+  },
+  "app.settings.sidebar.label.instance-defaults": {
+    "message": "インスタンスの既定値"
+  },
+  "app.settings.sidebar.label.system": {
+    "message": "システム"
+  },
+  "app.settings.synced-options.choose-sync-source.command-history-description": {
+    "message": "コマンド履歴をコピーするインスタンスを選びます。最初の同期にのみ使われ、その後はどのインスタンスからでも編集できます。"
+  },
+  "app.settings.synced-options.choose-sync-source.command-history-title": {
+    "message": "コマンド履歴のコピー元を選択"
+  },
+  "app.settings.synced-options.choose-sync-source.creative-hotbars-description": {
+    "message": "保存済みのクリエイティブのホットバーをコピーするインスタンスを選びます。最初の同期にのみ使われ、その後はどのインスタンスからでも編集できます。"
+  },
+  "app.settings.synced-options.choose-sync-source.creative-hotbars-title": {
+    "message": "クリエイティブのホットバーのコピー元を選択"
+  },
+  "app.settings.synced-options.choose-sync-source.data-packs-title": {
+    "message": "データパックのコピー元を選択"
+  },
+  "app.settings.synced-options.choose-sync-source.game-settings-description": {
+    "message": "ゲーム設定をコピーするインスタンスを選びます。最初の同期にのみ使われ、その後はどのインスタンスからでも編集できます。"
+  },
+  "app.settings.synced-options.choose-sync-source.game-settings-title": {
+    "message": "ゲーム設定のコピー元を選択"
+  },
+  "app.settings.synced-options.choose-sync-source.ineligible": {
+    "message": "このインスタンスは同期元に選べません"
+  },
+  "app.settings.synced-options.choose-sync-source.load-error": {
+    "message": "同期元を読み込めません。しばらくしてから再試行してください。"
+  },
+  "app.settings.synced-options.choose-sync-source.multiplayer-servers-description": {
+    "message": "マルチプレイのサーバーリストをコピーするインスタンスを選びます。最初の同期にのみ使われ、その後はどのインスタンスからでも編集できます。"
+  },
+  "app.settings.synced-options.choose-sync-source.multiplayer-servers-title": {
+    "message": "マルチプレイサーバーのコピー元を選択"
+  },
+  "app.settings.synced-options.choose-sync-source.no-instances-found": {
+    "message": "インスタンスが見つかりません"
+  },
+  "app.settings.synced-options.choose-sync-source.resource-packs-title": {
+    "message": "リソースパックのコピー元を選択"
+  },
+  "app.settings.synced-options.choose-sync-source.retry": {
+    "message": "再試行"
+  },
+  "app.settings.synced-options.choose-sync-source.search-placeholder": {
+    "message": "インスタンスを検索"
+  },
+  "app.settings.synced-options.choose-sync-source.sync": {
+    "message": "同期"
+  },
+  "app.settings.synced-options.command-history": {
+    "message": "コマンド履歴を同期"
+  },
+  "app.settings.synced-options.command-history.editor-title": {
+    "message": "コマンド履歴を編集"
+  },
+  "app.settings.synced-options.data-packs": {
+    "message": "データパックを同期"
+  },
+  "app.settings.synced-options.edit.no-synced-data": {
+    "message": "編集する前に同期元を選択してください。"
+  },
+  "app.settings.synced-options.game-settings": {
+    "message": "ゲーム設定を同期"
+  },
+  "app.settings.synced-options.game-settings.button": {
+    "message": "ゲーム設定を編集"
+  },
+  "app.settings.synced-options.game-settings.conflict-text": {
+    "message": "最新の設定を読み込みました。変更を確認してから、もう一度保存してください。"
+  },
+  "app.settings.synced-options.game-settings.conflict-title": {
+    "message": "これらの設定は別の場所で変更されました"
+  },
+  "app.settings.synced-options.game-settings.custom-empty": {
+    "message": "インスタンスを読み込むと、Mod が追加した設定がここに表示されます。"
+  },
+  "app.settings.synced-options.game-settings.disable-all": {
+    "message": "すべての同期を解除"
+  },
+  "app.settings.synced-options.game-settings.empty": {
+    "message": "検索やフィルターに一致する設定はありません。"
+  },
+  "app.settings.synced-options.game-settings.enable-all": {
+    "message": "すべて同期"
+  },
+  "app.settings.synced-options.game-settings.load-failed": {
+    "message": "ゲーム設定を読み込めませんでした。"
+  },
+  "app.settings.synced-options.game-settings.loading": {
+    "message": "設定を読み込み中…"
+  },
+  "app.settings.synced-options.game-settings.no-options-to-edit": {
+    "message": "編集できるオプションはまだありません"
+  },
+  "app.settings.synced-options.game-settings.not-being-synced": {
+    "message": "同期していません"
+  },
+  "app.settings.synced-options.game-settings.retry": {
+    "message": "再試行"
+  },
+  "app.settings.synced-options.game-settings.save": {
+    "message": "設定を保存"
+  },
+  "app.settings.synced-options.game-settings.search": {
+    "message": "設定を検索…"
+  },
+  "app.settings.synced-options.game-settings.sync-description": {
+    "message": "同期したオプションはすべてのインスタンスに適用され、モッドパックに含まれる値を上書きします。"
+  },
+  "app.settings.synced-options.game-settings.sync-setting": {
+    "message": "{setting} をインスタンス間で同期"
+  },
+  "app.settings.synced-options.game-settings.sync-title": {
+    "message": "ゲーム設定を同期"
+  },
+  "app.settings.synced-options.game-settings.synced-across-instances": {
+    "message": "インスタンス間で同期中"
+  },
+  "app.settings.synced-options.game-settings.title": {
+    "message": "ゲーム設定"
+  },
+  "app.settings.synced-options.game-settings.unsaved-changes": {
+    "message": "保存していない変更があります。"
+  },
+  "app.settings.synced-options.game-settings.unsync-setting": {
+    "message": "{setting} のインスタンス間の同期を停止"
+  },
+  "app.settings.synced-options.game-settings.value-mixed": {
+    "message": "インスタンスごとに異なる"
+  },
+  "app.settings.synced-options.game-settings.value-off": {
+    "message": "オフ"
+  },
+  "app.settings.synced-options.game-settings.value-on": {
+    "message": "オン"
+  },
+  "app.settings.synced-options.game-settings.value-unset": {
+    "message": "値を選択"
+  },
+  "app.settings.synced-options.multiplayer-servers": {
+    "message": "マルチプレイのサーバーリストを同期"
+  },
+  "app.settings.synced-options.multiplayer-servers.address": {
+    "message": "サーバーアドレス"
+  },
+  "app.settings.synced-options.multiplayer-servers.copy-address": {
+    "message": "アドレスをコピー"
+  },
+  "app.settings.synced-options.multiplayer-servers.count": {
+    "message": "{count, plural, other {# 個のサーバー}}"
+  },
+  "app.settings.synced-options.multiplayer-servers.editor-title": {
+    "message": "同期中のサーバーを編集"
+  },
+  "app.settings.synced-options.multiplayer-servers.empty": {
+    "message": "現在、ユーザーが追加したサーバーは同期されていません。"
+  },
+  "app.settings.synced-options.multiplayer-servers.filter-offline": {
+    "message": "オフライン"
+  },
+  "app.settings.synced-options.multiplayer-servers.filter-online": {
+    "message": "オンライン"
+  },
+  "app.settings.synced-options.multiplayer-servers.more-options": {
+    "message": "その他のサーバー設定"
+  },
+  "app.settings.synced-options.multiplayer-servers.name": {
+    "message": "サーバー名"
+  },
+  "app.settings.synced-options.multiplayer-servers.no-results": {
+    "message": "検索やフィルターに一致するサーバーはありません。"
+  },
+  "app.settings.synced-options.multiplayer-servers.none-synced-yet": {
+    "message": "まだサーバーを同期していません"
+  },
+  "app.settings.synced-options.multiplayer-servers.players-online": {
+    "message": "{count, number} 人がオンライン"
+  },
+  "app.settings.synced-options.multiplayer-servers.search": {
+    "message": "{count, number} 件の同期中の{count, plural, other {サーバー}}を検索…"
+  },
+  "app.settings.synced-options.multiplayer-servers.status": {
+    "message": "オンライン人数"
+  },
+  "app.settings.synced-options.resource-packs": {
+    "message": "リソースパックを同期"
+  },
+  "app.settings.tabs.appearance": {
+    "message": "外観"
+  },
+  "app.settings.tabs.behavior": {
+    "message": "動作"
+  },
+  "app.settings.tabs.java-and-memory": {
+    "message": "Java とメモリ"
+  },
+  "app.settings.tabs.java-installations": {
+    "message": "Java の管理"
+  },
+  "app.settings.tabs.launch-hooks": {
+    "message": "起動フック"
+  },
+  "app.settings.tabs.resources": {
+    "message": "リソース管理"
+  },
+  "app.settings.tabs.troubleshooting": {
+    "message": "トラブルシューティング"
+  },
+  "app.settings.tabs.window": {
+    "message": "ウィンドウ"
+  },
+  "app.settings.troubleshooting.clear-cache": {
+    "message": "キャッシュを消去"
+  },
+  "app.settings.troubleshooting.clear-cache.confirm.title": {
+    "message": "アプリのキャッシュを消去しますか？"
+  },
+  "app.skins.add-button": {
+    "message": "スキンを追加"
+  },
+  "app.skins.add-button.drag-and-drop": {
+    "message": "ドラッグ＆ドロップ"
+  },
+  "app.skins.apply-button": {
+    "message": "適用"
+  },
+  "app.skins.delete-button": {
+    "message": "スキンを削除"
+  },
+  "app.skins.delete-modal.description": {
+    "message": "選択したスキンを完全に削除します。この操作は元に戻せません。"
+  },
+  "app.skins.delete-modal.title": {
+    "message": "このスキンを削除しますか？"
+  },
+  "app.skins.demo.apply-tooltip": {
+    "message": "スキンを使うにはサインインしてください。"
+  },
+  "app.skins.demo.description": {
+    "message": "Minecraft アカウントにサインインすると、スキンを保存して適用できます！"
+  },
+  "app.skins.demo.title": {
+    "message": "デモアカウントで編集中"
+  },
+  "app.skins.dropped-file-error.text": {
+    "message": "ドロップしたファイルを読み込めません。"
+  },
+  "app.skins.dropped-file-error.title": {
+    "message": "ファイルの処理中にエラーが発生しました"
+  },
+  "app.skins.ears-feature-notice": {
+    "message": "このスキンは {ears} Mod の機能を使用しています"
+  },
+  "app.skins.edit-button": {
+    "message": "スキンを編集"
+  },
+  "app.skins.modal.add-skin-button": {
+    "message": "スキンを追加"
+  },
+  "app.skins.modal.add-title": {
+    "message": "スキンを追加"
+  },
+  "app.skins.modal.arm-style-section": {
+    "message": "腕のスタイル"
+  },
+  "app.skins.modal.arm-style-slim": {
+    "message": "細い"
+  },
+  "app.skins.modal.arm-style-wide": {
+    "message": "太い"
+  },
+  "app.skins.modal.cape-fallback-name": {
+    "message": "マント"
+  },
+  "app.skins.modal.cape-section": {
+    "message": "マント"
+  },
+  "app.skins.modal.demo-save-tooltip": {
+    "message": "スキンを保存するにはサインインしてください。"
+  },
+  "app.skins.modal.edit-title": {
+    "message": "スキンを編集"
+  },
+  "app.skins.modal.make-edit-first-tooltip": {
+    "message": "先にスキンを編集してください！"
+  },
+  "app.skins.modal.no-cape-tooltip": {
+    "message": "マントなし"
+  },
+  "app.skins.modal.none-cape-option": {
+    "message": "なし"
+  },
+  "app.skins.modal.replace-texture-button": {
+    "message": "テクスチャを置き換え"
+  },
+  "app.skins.modal.save-skin-button": {
+    "message": "スキンを保存"
+  },
+  "app.skins.modal.saving-tooltip": {
+    "message": "保存中…"
+  },
+  "app.skins.modal.texture-section": {
+    "message": "テクスチャ"
+  },
+  "app.skins.modal.upload-skin-first-tooltip": {
+    "message": "先にスキンをアップロードしてください！"
+  },
+  "app.skins.preview.edit-button": {
+    "message": "スキンを編集"
+  },
+  "app.skins.previewing-badge": {
+    "message": "プレビュー中"
+  },
+  "app.skins.rate-limit.text": {
+    "message": "スキンの変更が多すぎます。Mojang のサーバーが一時的にリクエストをブロックしています。少し待ってから再試行してください。"
+  },
+  "app.skins.rate-limit.title": {
+    "message": "少し待ってください！"
+  },
+  "app.skins.reorder-error.text": {
+    "message": "スキンの順序を保存できません。"
+  },
+  "app.skins.reorder-error.title": {
+    "message": "スキンの並べ替えに失敗しました"
+  },
+  "app.skins.section.builders-and-biomes": {
+    "message": "Builders & Biomes"
+  },
+  "app.skins.section.chaos-cubed": {
+    "message": "Chaos Cubed"
+  },
+  "app.skins.section.chase-the-skies": {
+    "message": "Chase the Skies"
+  },
+  "app.skins.section.default-skins": {
+    "message": "デフォルトのスキン"
+  },
+  "app.skins.section.dungeons-hero": {
+    "message": "Dungeons Hero"
+  },
+  "app.skins.section.dungeons-ii-hero": {
+    "message": "Dungeons II Hero"
+  },
+  "app.skins.section.minecon-earth-2017": {
+    "message": "MINECON Earth 2017"
+  },
+  "app.skins.section.modrinth": {
+    "message": "Modrinth"
+  },
+  "app.skins.section.modrinth-pride": {
+    "message": "Modrinth Pride"
+  },
+  "app.skins.section.modrinth-pride.tooltip": {
+    "message": "プライド月間に Modrinth のプライド募金に寄付したため、これらのスキンを獲得しました。"
+  },
+  "app.skins.section.mounts-of-mayhem": {
+    "message": "Mounts of Mayhem"
+  },
+  "app.skins.section.saved-skins": {
+    "message": "保存したスキン"
+  },
+  "app.skins.section.striding-hero": {
+    "message": "Striding Hero"
+  },
+  "app.skins.section.the-copper-age": {
+    "message": "The Copper Age"
+  },
+  "app.skins.section.the-garden-awakens": {
+    "message": "The Garden Awakens"
+  },
+  "app.skins.section.tiny-takeover": {
+    "message": "Tiny Takeover"
+  },
+  "app.skins.section.wilderness-bound": {
+    "message": "Wilderness Bound"
+  },
+  "app.skins.sign-in.button": {
+    "message": "Minecraft にサインイン"
+  },
+  "app.skins.title": {
+    "message": "スキン選択"
+  },
+  "app.skins.toggle-ears-features-off": {
+    "message": "オフにする"
+  },
+  "app.skins.toggle-ears-features-on": {
+    "message": "オンにする"
+  },
+  "app.sync-instances-update.badge": {
+    "message": "このアップデートの新機能"
+  },
+  "app.sync-instances-update.choose-source.all": {
+    "message": "ゲーム設定、リソースパック、コマンド履歴、クリエイティブのホットバー、マルチプレイのサーバーリストをコピーするインスタンスを選びます。最初の同期にのみ使われ、その後はどのインスタンスからでも編集できます。"
+  },
+  "app.sync-instances-update.choose-source.all-title": {
+    "message": "同期元を選択"
+  },
+  "app.sync-instances-update.choose-source.data-packs": {
+    "message": "データパックをコピーするインスタンスを選びます。最初の同期にのみ使われ、その後はどのインスタンスからでも編集できます。"
+  },
+  "app.sync-instances-update.choose-source.resource-packs": {
+    "message": "リソースパックをコピーするインスタンスを選びます。最初の同期にのみ使われ、その後はどのインスタンスからでも編集できます。"
+  },
+  "app.sync-instances-update.creative-hotbars": {
+    "message": "クリエイティブのホットバーを同期"
+  },
+  "app.sync-instances-update.description": {
+    "message": "ゲーム設定、サーバー、リソースパックなどをインスタンス間で同期できるようになりました。いつ遊んでも同じ環境で楽しめます！"
+  },
+  "app.sync-instances-update.load-error": {
+    "message": "同期設定を読み込めません。しばらくしてから再試行してください。"
+  },
+  "app.sync-instances-update.manage-later": {
+    "message": "今すぐ同期を有効にして、あとからアプリ設定で管理できます。"
+  },
+  "app.sync-instances-update.notification.description": {
+    "message": "ゲーム設定、サーバー、リソースパックなどを複数のインスタンス間で同期します。"
+  },
+  "app.sync-instances-update.notification.dismiss": {
+    "message": "閉じる"
+  },
+  "app.sync-instances-update.notification.title": {
+    "message": "インスタンスを同期"
+  },
+  "app.sync-instances-update.notification.view-update": {
+    "message": "アップデートを見る"
+  },
+  "app.sync-instances-update.retry": {
+    "message": "再試行"
+  },
+  "app.sync-instances-update.skip": {
+    "message": "スキップ"
+  },
+  "app.sync-instances-update.sync-all": {
+    "message": "すべて同期"
+  },
+  "app.sync-instances-update.title": {
+    "message": "インスタンスを同期"
+  },
+  "app.synced-content.change.disable-description": {
+    "message": "同期中のすべてのインスタンスで、またはこのインスタンスだけでこのコンテンツを無効にします。ここだけで無効にすると、このインスタンスで上書きが有効になります。"
+  },
+  "app.synced-content.change.disable-everywhere": {
+    "message": "すべての場所で無効化"
+  },
+  "app.synced-content.change.disable-everywhere-description": {
+    "message": "同期中のすべてのインスタンスでこのコンテンツを無効にします。"
+  },
+  "app.synced-content.change.disable-here": {
+    "message": "ここだけ無効化"
+  },
+  "app.synced-content.change.disable-title": {
+    "message": "コンテンツを無効にしますか？"
+  },
+  "app.synced-content.change.enable-description": {
+    "message": "同期中のすべてのインスタンスで、またはこのインスタンスだけでこのコンテンツを有効にします。ここだけで有効にすると、このインスタンスで上書きが有効になります。"
+  },
+  "app.synced-content.change.enable-everywhere": {
+    "message": "すべての場所で有効化"
+  },
+  "app.synced-content.change.enable-everywhere-description": {
+    "message": "同期中のすべてのインスタンスでこのコンテンツを有効にします。"
+  },
+  "app.synced-content.change.enable-here": {
+    "message": "ここだけ有効化"
+  },
+  "app.synced-content.change.enable-title": {
+    "message": "コンテンツを有効にしますか？"
+  },
+  "app.synced-content.delete.delete-everywhere": {
+    "message": "すべての場所から削除"
+  },
+  "app.synced-content.delete.delete-here": {
+    "message": "ここだけ削除"
+  },
+  "app.synced-content.delete.description": {
+    "message": "このコンテンツを削除すると、同期中のすべてのインスタンスから削除されます。"
+  },
+  "app.synced-content.delete.mixed": {
+    "message": "選択したコンテンツのうち同期していないものは、このインスタンスからのみ削除されます。"
+  },
+  "app.synced-content.delete.override-description": {
+    "message": "このインスタンスだけ、または同期中のすべてのインスタンスから削除できます。ここだけで削除すると上書きが有効になり、このインスタンスはこの種類のコンテンツの同期された変更を受け取らなくなります。"
+  },
+  "app.synced-content.delete.resource-pack-description": {
+    "message": "{count, plural, other {これら}}はこのインスタンスだけ、または同期中のすべてのインスタンスから削除できます。ここだけで{count, plural, other {削除}}すると上書きが有効になり、このインスタンスは同期されたリソースパックの変更を受け取らなくなります。"
+  },
+  "app.synced-content.delete.resource-pack-header": {
+    "message": "{count, plural, other {これらのリソースパックは同期されています}}"
+  },
+  "app.synced-content.desync.description": {
+    "message": "このインスタンスは独自のコピーを保持します。他のインスタンスでは同期を続けますか？それとも他のインスタンスから削除しますか？"
+  },
+  "app.synced-content.desync.keep": {
+    "message": "残す"
+  },
+  "app.synced-content.desync.remove": {
+    "message": "削除"
+  },
+  "app.synced-content.desync.title": {
+    "message": "コンテンツの同期を解除"
+  },
+  "app.synced-content.warning.title": {
+    "message": "このコンテンツは同期されています"
+  },
+  "app.synced-packs.data-packs.title": {
+    "message": "同期中のデータパック"
+  },
+  "app.synced-packs.empty": {
+    "message": "インスタンスのコンテンツページからパックを追加すると同期が始まります。"
+  },
+  "app.synced-packs.load-failed": {
+    "message": "パックを読み込めません。更新してみてください。"
+  },
+  "app.synced-packs.resource-packs.title": {
+    "message": "同期中のリソースパック"
+  },
+  "app.update-popup.body.download-complete": {
+    "message": "gecl v{version} のダウンロードが完了しました！今すぐ再起動して更新するか、終了時に自動でインストールされます。"
+  },
+  "app.update-popup.body.linux": {
+    "message": "gecl v{version} が公開されました。パッケージマネージャーで更新して、最新の機能と修正を入手してください！"
+  },
+  "app.update-popup.body.metered": {
+    "message": "gecl v{version} が公開されました！従量制課金の接続を使用しているため、自動ではダウンロードされていません。"
+  },
+  "app.update-popup.changelog": {
+    "message": "変更履歴"
+  },
+  "app.update-popup.download": {
+    "message": "ダウンロード（{size}）"
+  },
+  "app.update-popup.download-complete": {
+    "message": "ダウンロード完了"
+  },
+  "app.update-popup.reload": {
+    "message": "再読み込みして更新"
+  },
+  "app.update-popup.title": {
+    "message": "アップデートがあります"
+  },
+  "app.update.complete-toast.text": {
+    "message": "ここをクリックすると変更履歴を表示します。"
+  },
+  "app.update.complete-toast.title": {
+    "message": "バージョン {version} をインストールしました！"
+  },
+  "app.update.download-error.missing-version": {
+    "message": "アップデートのダウンロードに失敗しました：利用できるバージョンがありません"
+  },
+  "app.world.server-modal.placeholder-address": {
+    "message": "example.modrinth.gg"
+  },
+  "app.world.server-modal.select-an-option": {
+    "message": "オプションを選択"
+  },
+  "app.world.world-item.incompatible-version": {
+    "message": "互換性のないバージョン {version}"
+  },
+  "app.world.world-item.not-played-yet": {
+    "message": "未プレイ"
+  },
+  "app.world.world-item.offline": {
+    "message": "オフライン"
+  },
+  "app.world.world-item.players-online": {
+    "message": "{count} 人がオンライン"
+  },
+  "content.shared-instance.change-version-body": {
+    "message": "バージョンの変更はローカルのコピーにのみ反映されます。今後の共有インスタンスの更新で元に戻されたり変更されたりする場合があります。"
+  },
+  "content.shared-instance.delete-bulk-body": {
+    "message": "選択したプロジェクトの一部は共有インスタンスに含まれています。削除してもローカルのコピーにのみ反映され、今後の共有インスタンスの更新で復元されたり変更されたりする場合があります。"
+  },
+  "content.shared-instance.delete-button": {
+    "message": "それでも削除"
+  },
+  "content.shared-instance.delete-many-button": {
+    "message": "それでも {count, number} 件のプロジェクトを削除"
+  },
+  "content.shared-instance.delete-single-body": {
+    "message": "削除してもローカルのコピーにのみ反映されます。今後の共有インスタンスの更新で復元されたり変更されたりする場合があります。"
+  },
+  "content.shared-instance.disable-bulk-body": {
+    "message": "選択したプロジェクトの一部は共有インスタンスに含まれています。無効にしてもローカルのコピーにのみ反映され、今後の共有インスタンスの更新で再び有効化、復元、変更される場合があります。"
+  },
+  "content.shared-instance.disable-button": {
+    "message": "それでも無効化"
+  },
+  "content.shared-instance.disable-many-button": {
+    "message": "それでも {count, number} 件のプロジェクトを無効化"
+  },
+  "content.shared-instance.disable-single-body": {
+    "message": "無効にしてもローカルのコピーにのみ反映されます。今後の共有インスタンスの更新で再び有効化、復元、変更される場合があります。"
+  },
+  "content.shared-instance.unlink-body": {
+    "message": "リンクの解除はローカルのコピーにのみ反映されます。今後の共有インスタンスの更新で復元されたり変更されたりする場合があります。"
+  },
+  "content.shared-instance.warning-header": {
+    "message": "これは共有インスタンスの一部です"
+  },
+  "friends.action.add-friend": {
+    "message": "フレンドを追加"
+  },
+  "gecl.accounts.add-and-select": {
+    "message": "追加して選択"
+  },
+  "gecl.accounts.add-offline-account": {
+    "message": "オフラインアカウントを追加"
+  },
+  "gecl.accounts.cancel-sign-in": {
+    "message": "サインインをキャンセル"
+  },
+  "gecl.accounts.code-expired": {
+    "message": "サインインコードの有効期限が切れました。もう一度サインインしてください。"
+  },
+  "gecl.accounts.enter-code": {
+    "message": "Microsoft のサインインページでこのコードを入力してください："
+  },
+  "gecl.accounts.invalid-username": {
+    "message": "ユーザー名は 3〜16 文字の英数字またはアンダースコアにしてください"
+  },
+  "gecl.accounts.microsoft-account": {
+    "message": "Microsoft アカウント"
+  },
+  "gecl.accounts.microsoft-sign-in": {
+    "message": "Microsoft アカウントでサインイン"
+  },
+  "gecl.accounts.offline-account": {
+    "message": "オフラインアカウント"
+  },
+  "gecl.accounts.offline-hint": {
+    "message": "3〜16 文字の英数字またはアンダースコア。オフラインアカウントはシングルプレイとオフライン接続を許可するサーバー向けで、正規の所有を示すものではありません。"
+  },
+  "gecl.accounts.offline-name": {
+    "message": "{name}（オフライン）"
+  },
+  "gecl.accounts.offline-username": {
+    "message": "オフラインのユーザー名"
+  },
+  "gecl.accounts.open-sign-in-page": {
+    "message": "Microsoft のサインインページを開く"
+  },
+  "gecl.accounts.save-failed": {
+    "message": "オフラインアカウントを保存できません。データフォルダーの権限を確認して再試行してください。"
+  },
+  "gecl.accounts.saving": {
+    "message": "保存中…"
+  },
+  "gecl.appearance.accent-code": {
+    "message": "アクセントカラーのコード"
+  },
+  "gecl.appearance.accent-heading": {
+    "message": "アクセントカラー"
+  },
+  "gecl.appearance.accent-presets": {
+    "message": "プリセットのアクセントカラー"
+  },
+  "gecl.appearance.accent.amber": {
+    "message": "アンバー"
+  },
+  "gecl.appearance.accent.coral": {
+    "message": "コーラル"
+  },
+  "gecl.appearance.accent.forest": {
+    "message": "フォレスト"
+  },
+  "gecl.appearance.accent.graphite": {
+    "message": "グラファイト"
+  },
+  "gecl.appearance.accent.indigo": {
+    "message": "インディゴ"
+  },
+  "gecl.appearance.accent.ocean": {
+    "message": "オーシャン"
+  },
+  "gecl.appearance.accent.rose": {
+    "message": "ローズ"
+  },
+  "gecl.appearance.accent.teal": {
+    "message": "ティール"
+  },
+  "gecl.appearance.background-heading": {
+    "message": "背景画像"
+  },
+  "gecl.appearance.background-preview": {
+    "message": "背景のプレビュー"
+  },
+  "gecl.appearance.background-unavailable": {
+    "message": "画像を利用できません。もう一度選択してください。"
+  },
+  "gecl.appearance.blur": {
+    "message": "背景のぼかし"
+  },
+  "gecl.appearance.change-image": {
+    "message": "画像を変更"
+  },
+  "gecl.appearance.choose-image": {
+    "message": "画像を選択"
+  },
+  "gecl.appearance.custom-accent": {
+    "message": "カスタム"
+  },
+  "gecl.appearance.image-filter": {
+    "message": "画像"
+  },
+  "gecl.appearance.import-failed": {
+    "message": "画像を取り込めません。別の画像を選んでください。"
+  },
+  "gecl.appearance.invalid-color": {
+    "message": "#176fb0 のような 6 桁の 16 進数カラーを入力してください"
+  },
+  "gecl.appearance.load-failed": {
+    "message": "外観の設定を読み込めません。再試行してください。"
+  },
+  "gecl.appearance.mode-heading": {
+    "message": "テーマ"
+  },
+  "gecl.appearance.mode.dark": {
+    "message": "ダーク"
+  },
+  "gecl.appearance.mode.light": {
+    "message": "ライト"
+  },
+  "gecl.appearance.mode.oled": {
+    "message": "OLED"
+  },
+  "gecl.appearance.mode.retro": {
+    "message": "レトロ"
+  },
+  "gecl.appearance.mode.system": {
+    "message": "システムに合わせる"
+  },
+  "gecl.appearance.native-decorations": {
+    "message": "システムのタイトルバー"
+  },
+  "gecl.appearance.no-background": {
+    "message": "背景は設定されていません"
+  },
+  "gecl.appearance.other-options": {
+    "message": "その他の外観オプション"
+  },
+  "gecl.appearance.overlay": {
+    "message": "背景のオーバーレイ"
+  },
+  "gecl.appearance.position": {
+    "message": "画像の配置"
+  },
+  "gecl.appearance.position-bottom": {
+    "message": "下"
+  },
+  "gecl.appearance.position-center": {
+    "message": "中央"
+  },
+  "gecl.appearance.position-top": {
+    "message": "上"
+  },
+  "gecl.appearance.preview-instance": {
+    "message": "インスタンス"
+  },
+  "gecl.appearance.preview-play": {
+    "message": "プレイ"
+  },
+  "gecl.appearance.processing": {
+    "message": "処理中…"
+  },
+  "gecl.appearance.remove": {
+    "message": "削除"
+  },
+  "gecl.appearance.restart-required": {
+    "message": "再起動後に反映されます"
+  },
+  "gecl.appearance.restore-defaults": {
+    "message": "外観を既定に戻す"
+  },
+  "gecl.appearance.retry": {
+    "message": "再試行"
+  },
+  "gecl.appearance.save-failed": {
+    "message": "外観を保存できません。再試行してください。"
+  },
+  "gecl.appearance.shadows": {
+    "message": "UI の影"
+  },
+  "gecl.appearance.show-background": {
+    "message": "背景画像を表示"
+  },
+  "gecl.appearance.surface-opacity": {
+    "message": "パネルの不透明度"
+  },
+  "gecl.artwork.choose": {
+    "message": "アイコンを選択"
+  },
+  "gecl.artwork.icon": {
+    "message": "モッドパックのアイコン"
+  },
+  "gecl.artwork.images": {
+    "message": "画像"
+  },
+  "gecl.artwork.processing": {
+    "message": "処理中…"
+  },
+  "gecl.auth-error-modal.cause": {
+    "message": "考えられる原因"
+  },
+  "gecl.auth-error-modal.copy-diagnostics": {
+    "message": "診断情報をコピー"
+  },
+  "gecl.auth-error-modal.diagnostics": {
+    "message": "診断情報"
+  },
+  "gecl.auth-error-modal.fix": {
+    "message": "対処方法"
+  },
+  "gecl.auth-error-modal.header": {
+    "message": "サインインに失敗しました"
+  },
+  "gecl.auth-error-modal.no-details": {
+    "message": "エラーの詳細はありません。"
+  },
+  "gecl.auth-error-modal.sign-in-again": {
+    "message": "もう一度サインイン"
+  },
+  "gecl.auth-error-modal.support": {
+    "message": "サポートページを見る"
+  },
+  "gecl.auth-error-modal.unknown-action": {
+    "message": "<link>Minecraft のサインインページ</link>でサインインし、表示される案内に従ってアカウントの問題を解決してください。報告する際は診断情報を添えてください。"
+  },
+  "gecl.auth-error-modal.unknown-body": {
+    "message": "このエラーの原因は現在特定できません。"
+  },
+  "gecl.auth-error-modal.unknown-heading": {
+    "message": "不明なエラー"
+  },
+  "gecl.auth-error-modal.warning": {
+    "message": "Microsoft アカウントにサインインできません。アカウントの権限や地域の制限が原因の可能性があります。"
+  },
+  "gecl.auth-error.adult.step-1": {
+    "message": "<link>Xbox のウェブサイト</link>にサインイン"
+  },
+  "gecl.auth-error.adult.step-2": {
+    "message": "本人確認を済ませてから、もう一度サインイン"
+  },
+  "gecl.auth-error.adult.what": {
+    "message": "このアカウントは韓国で必要な成人認証を完了する必要があります。"
+  },
+  "gecl.auth-error.age.step-1": {
+    "message": "<link>Minecraft のサインインページ</link>でサインイン"
+  },
+  "gecl.auth-error.age.step-2": {
+    "message": "表示に従って年齢確認を済ませてから再試行"
+  },
+  "gecl.auth-error.age.what": {
+    "message": "アカウントは地域で必要な年齢確認を完了する必要があります。"
+  },
+  "gecl.auth-error.banned.step-1": {
+    "message": "<link>Xbox サポート</link>で措置の詳細を確認"
+  },
+  "gecl.auth-error.banned.step-2": {
+    "message": "異議申し立てが可能な場合は、案内に従って申し立て"
+  },
+  "gecl.auth-error.banned.what": {
+    "message": "このアカウントは Xbox コミュニティ規定に違反したため停止されています。"
+  },
+  "gecl.auth-error.clock.step-1": {
+    "message": "システムの日付と時刻の設定を開く"
+  },
+  "gecl.auth-error.clock.step-2": {
+    "message": "時刻とタイムゾーンの自動設定をオンにして、すぐに同期"
+  },
+  "gecl.auth-error.clock.step-3": {
+    "message": "gecl を再起動してもう一度サインイン"
+  },
+  "gecl.auth-error.clock.what": {
+    "message": "Xbox がサインインの応答を拒否しました。システムの時刻やタイムゾーンのずれが原因の可能性があります。"
+  },
+  "gecl.auth-error.network.step-1": {
+    "message": "インターネット接続を確認してもう一度サインイン"
+  },
+  "gecl.auth-error.network.step-2": {
+    "message": "ファイアウォール、セキュリティソフト、プロキシ、VPN、hosts の設定が関連サービスをブロックしていないか確認"
+  },
+  "gecl.auth-error.network.step-3": {
+    "message": "別のネットワークを試すか、使用中のプロキシや VPN を一時的にオフにして再試行"
+  },
+  "gecl.auth-error.network.what": {
+    "message": "サインインに必要な Microsoft、Xbox、Minecraft のサービスに接続できません。ネットワーク、DNS、プロキシ、ファイアウォール、hosts ファイル、セキュリティソフトを確認してください。"
+  },
+  "gecl.auth-error.no-profile.step-1": {
+    "message": "<link>Minecraft 公式ランチャー</link>にサインインして、Java 版を一度起動"
+  },
+  "gecl.auth-error.no-profile.step-2": {
+    "message": "ゲームを購入したばかり、またはプロフィールを作成したばかりの場合は、同期されるまでお待ちください"
+  },
+  "gecl.auth-error.no-profile.step-3": {
+    "message": "ゲームを所有している Microsoft アカウントか確認してから、gecl でサインイン"
+  },
+  "gecl.auth-error.no-profile.what": {
+    "message": "このアカウントの Java 版プロフィールを取得できません。購入直後、プロフィール未作成、または別のアカウントでサインインしている可能性があります。"
+  },
+  "gecl.auth-error.no-xbox.step-1": {
+    "message": "このアカウントが Minecraft を購入済みか確認"
+  },
+  "gecl.auth-error.no-xbox.step-2": {
+    "message": "Minecraft のウェブサイトにサインインし、案内に従って Xbox プロフィールを設定"
+  },
+  "gecl.auth-error.no-xbox.step-3": {
+    "message": "完了したらもう一度サインイン"
+  },
+  "gecl.auth-error.no-xbox.what": {
+    "message": "このアカウントは Xbox プロフィールが未設定か、Minecraft を所有していません。"
+  },
+  "gecl.auth-error.rate-limited.step-1": {
+    "message": "繰り返し試すのをやめ、しばらくしてからサインイン"
+  },
+  "gecl.auth-error.rate-limited.step-2": {
+    "message": "まだ制限される場合は、さらに時間をおいてください"
+  },
+  "gecl.auth-error.rate-limited.what": {
+    "message": "最近サインインのリクエストが多すぎたため、Microsoft または Minecraft が一時的に制限しています。"
+  },
+  "gecl.auth-error.region.step-1": {
+    "message": "<link>Xbox のサービス提供地域一覧</link>で対応地域を確認"
+  },
+  "gecl.auth-error.region.what": {
+    "message": "アカウントの地域では Xbox Live を利用できないため、サインインがブロックされました。"
+  },
+  "gecl.auth-error.restricted.step-1": {
+    "message": "保護者に <link>Microsoft ファミリー</link>へサインインしてもらう"
+  },
+  "gecl.auth-error.restricted.step-2": {
+    "message": "オンラインプレイの権限を確認・変更してから、もう一度サインイン"
+  },
+  "gecl.auth-error.restricted.what": {
+    "message": "このアカウントは制限されており、オンラインプレイの権限がありません。"
+  },
+  "gecl.auth-error.terms.step-1": {
+    "message": "<link>Xbox のウェブサイト</link>にサインイン"
+  },
+  "gecl.auth-error.terms.step-2": {
+    "message": "案内に従って規約に同意してから再試行"
+  },
+  "gecl.auth-error.terms.what": {
+    "message": "このアカウントは Xbox の利用規約にまだ同意していません。"
+  },
+  "gecl.auth-error.token-expired.step-1": {
+    "message": "該当する Microsoft アカウントを削除"
+  },
+  "gecl.auth-error.token-expired.step-2": {
+    "message": "アカウントを追加し直してサインイン"
+  },
+  "gecl.auth-error.token-expired.step-3": {
+    "message": "サインイン後にゲームをもう一度起動"
+  },
+  "gecl.auth-error.token-expired.what": {
+    "message": "保存された Microsoft のサインイン情報が期限切れか取り消されたため、Minecraft のセッションを更新できません。"
+  },
+  "gecl.auth-error.unavailable.step-1": {
+    "message": "数分待ってから再試行"
+  },
+  "gecl.auth-error.unavailable.step-2": {
+    "message": "<link>Xbox のサービス状況</link>を確認"
+  },
+  "gecl.auth-error.unavailable.step-3": {
+    "message": "Minecraft 公式ランチャーでサインインし、サービス全体の障害かどうか確認"
+  },
+  "gecl.auth-error.unavailable.what": {
+    "message": "Minecraft の認証サービスがサーバーエラーを返したため、現在サインインできません。"
+  },
+  "gecl.auth-error.underage.step-1": {
+    "message": "保護者に<link>ファミリー設定のガイド</link>を確認してもらう"
+  },
+  "gecl.auth-error.underage.step-2": {
+    "message": "必要に応じてファミリーグループに参加または作成してから再試行"
+  },
+  "gecl.auth-error.underage.what": {
+    "message": "このアカウントは未成年で、Microsoft ファミリーグループに参加していません。"
+  },
+  "gecl.auth-error.xsts.step-1": {
+    "message": "Minecraft 公式ランチャーでサインインし、Microsoft、Xbox、Minecraft の案内を完了"
+  },
+  "gecl.auth-error.xsts.step-2": {
+    "message": "gecl に戻ってもう一度サインイン"
+  },
+  "gecl.auth-error.xsts.step-3": {
+    "message": "公式ランチャーでも失敗する場合は、そのエラーの案内に従うか Xbox サポートに問い合わせ"
+  },
+  "gecl.auth-error.xsts.what": {
+    "message": "Xbox が Minecraft の認可リクエストを拒否しましたが、特定できるアカウントの制限は返されませんでした。"
+  },
+  "gecl.browse.all-sources": {
+    "message": "すべての提供元"
+  },
+  "gecl.browse.chinese-no-match": {
+    "message": "この中国語名に対応する Modrinth のプロジェクトは見つかりません。英語名で試してください。"
+  },
+  "gecl.browse.chinese-unavailable": {
+    "message": "中国語名の検索は現在利用できません。しばらくしてから再試行するか、英語名を使ってください。"
+  },
+  "gecl.browse.one-filter": {
+    "message": "ゲームバージョンとローダーは 1 つずつ選択してください。"
+  },
+  "gecl.browse.open-in-curseforge": {
+    "message": "CurseForge で開く"
+  },
+  "gecl.browse.search-source": {
+    "message": "検索元"
+  },
+  "gecl.content-install.instance-not-found": {
+    "message": "インスタンスが見つかりません"
+  },
+  "gecl.content-install.no-compatible-file": {
+    "message": "このゲームバージョンとローダーに対応する Mod ファイルはありません。"
+  },
+  "gecl.creation.modpack-filter": {
+    "message": "モッドパック"
+  },
+  "gecl.curseforge.install.no-file": {
+    "message": "{gameVersion} / {loader} に対応する Mod のバージョンはありません。"
+  },
+  "gecl.curseforge.project.actions": {
+    "message": "操作"
+  },
+  "gecl.curseforge.project.add-to-instance": {
+    "message": "インスタンスに追加"
+  },
+  "gecl.curseforge.project.all-loaders": {
+    "message": "すべて"
+  },
+  "gecl.curseforge.project.all-versions": {
+    "message": "すべてのバージョン"
+  },
+  "gecl.curseforge.project.alpha": {
+    "message": "アルファ"
+  },
+  "gecl.curseforge.project.authors": {
+    "message": "作者"
+  },
+  "gecl.curseforge.project.back": {
+    "message": "戻る"
+  },
+  "gecl.curseforge.project.beta": {
+    "message": "ベータ"
+  },
+  "gecl.curseforge.project.browse-only": {
+    "message": "バージョンの閲覧のみ"
+  },
+  "gecl.curseforge.project.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.curseforge.project.cancelled": {
+    "message": "キャンセルしました"
+  },
+  "gecl.curseforge.project.cancelling": {
+    "message": "キャンセルして元に戻しています…"
+  },
+  "gecl.curseforge.project.description-empty": {
+    "message": "説明はまだありません"
+  },
+  "gecl.curseforge.project.description-failed": {
+    "message": "説明を読み込めません"
+  },
+  "gecl.curseforge.project.description-region": {
+    "message": "Mod の説明"
+  },
+  "gecl.curseforge.project.download-count": {
+    "message": "ダウンロード数"
+  },
+  "gecl.curseforge.project.downloads": {
+    "message": "{count} ダウンロード"
+  },
+  "gecl.curseforge.project.file-version": {
+    "message": "ファイルのバージョン"
+  },
+  "gecl.curseforge.project.filter-game-version": {
+    "message": "ゲームバージョンで絞り込む"
+  },
+  "gecl.curseforge.project.gallery-empty": {
+    "message": "作者はまだ画像をアップロードしていません。"
+  },
+  "gecl.curseforge.project.gallery-region": {
+    "message": "プロジェクトの画像"
+  },
+  "gecl.curseforge.project.game-version": {
+    "message": "ゲームバージョン"
+  },
+  "gecl.curseforge.project.install": {
+    "message": "インストール"
+  },
+  "gecl.curseforge.project.install-to": {
+    "message": "インストール先"
+  },
+  "gecl.curseforge.project.instances-failed": {
+    "message": "インスタンス一覧を読み込めません。"
+  },
+  "gecl.curseforge.project.list-separator": {
+    "message": "、"
+  },
+  "gecl.curseforge.project.load-failed": {
+    "message": "CurseForge のプロジェクトを読み込めません：{error}"
+  },
+  "gecl.curseforge.project.loader": {
+    "message": "ローダー"
+  },
+  "gecl.curseforge.project.mcmod": {
+    "message": "MC百科"
+  },
+  "gecl.curseforge.project.mcmod-not-found": {
+    "message": "対応する MC百科 の項目が見つかりません"
+  },
+  "gecl.curseforge.project.mcmod-searching": {
+    "message": "検索中…"
+  },
+  "gecl.curseforge.project.no-files": {
+    "message": "現在のゲームバージョンとローダーに対応するファイルはありません。"
+  },
+  "gecl.curseforge.project.open-website": {
+    "message": "公式サイトへ"
+  },
+  "gecl.curseforge.project.page-navigation": {
+    "message": "CurseForge のプロジェクトページ"
+  },
+  "gecl.curseforge.project.release": {
+    "message": "リリース"
+  },
+  "gecl.curseforge.project.retry": {
+    "message": "再試行"
+  },
+  "gecl.curseforge.project.source-code": {
+    "message": "ソースコード"
+  },
+  "gecl.curseforge.project.supported-versions": {
+    "message": "対応バージョン"
+  },
+  "gecl.curseforge.project.tab-description": {
+    "message": "説明"
+  },
+  "gecl.curseforge.project.tab-gallery": {
+    "message": "ギャラリー"
+  },
+  "gecl.curseforge.project.tab-versions": {
+    "message": "バージョン"
+  },
+  "gecl.curseforge.project.updated": {
+    "message": "{date} に更新"
+  },
+  "gecl.curseforge.project.versions-region": {
+    "message": "CurseForge のバージョン一覧"
+  },
+  "gecl.curseforge.project.view-installed": {
+    "message": "インストール済みのコンテンツを表示"
+  },
+  "gecl.curseforge.project.website": {
+    "message": "公式サイト"
+  },
+  "gecl.curseforge.project.wiki": {
+    "message": "Wiki"
+  },
+  "gecl.curseforge.task.already-running": {
+    "message": "このインスタンスではすでに CurseForge のインストールが実行中です。完了までお待ちください。"
+  },
+  "gecl.curseforge.task.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.curseforge.task.canceled": {
+    "message": "キャンセルしました"
+  },
+  "gecl.curseforge.task.canceling": {
+    "message": "キャンセルして元に戻しています…"
+  },
+  "gecl.curseforge.task.close": {
+    "message": "閉じる"
+  },
+  "gecl.curseforge.task.failed": {
+    "message": "インストールに失敗しました"
+  },
+  "gecl.curseforge.task.phase.downloading": {
+    "message": "Mod をダウンロード中"
+  },
+  "gecl.curseforge.task.phase.finished": {
+    "message": "インストール完了"
+  },
+  "gecl.curseforge.task.phase.installing": {
+    "message": "Mod をインストール中"
+  },
+  "gecl.curseforge.task.phase.resolving": {
+    "message": "依存関係を解決中"
+  },
+  "gecl.curseforge.task.retry": {
+    "message": "再試行"
+  },
+  "gecl.download-manager.downloading-file": {
+    "message": "ファイルをダウンロード中"
+  },
+  "gecl.download-source.invalid-thresholds": {
+    "message": "しきい値は 16〜8192 KiB/s、観測時間は 3〜60 秒にしてください。"
+  },
+  "gecl.download-source.mirror-note": {
+    "message": "中国本土向けミラーは <link>BMCLAPI</link> が提供しており、Minecraft、ゲームのアセット、一部のローダーに対応しています。Mod ファイルは引き続き元の提供元からダウンロードされます。"
+  },
+  "gecl.download-source.mirror-only": {
+    "message": "中国ミラーのみ（対応ファイル）"
+  },
+  "gecl.download-source.mirror-preferred": {
+    "message": "中国ミラーを優先し、失敗したら公式に切り替え"
+  },
+  "gecl.download-source.observation": {
+    "message": "観測時間（秒）"
+  },
+  "gecl.download-source.official-only": {
+    "message": "公式のみ"
+  },
+  "gecl.download-source.official-preferred": {
+    "message": "公式を優先し、遅いときや失敗したらミラーに切り替え"
+  },
+  "gecl.download-source.policy": {
+    "message": "ダウンロード方式"
+  },
+  "gecl.download-source.save-failed": {
+    "message": "保存できません。再試行してください。"
+  },
+  "gecl.download-source.slow-threshold": {
+    "message": "低速のしきい値（KiB/s）"
+  },
+  "gecl.download-source.switch-note": {
+    "message": "速度がしきい値を下回り続けるか、ダウンロードに失敗するとバックアップの提供元に切り替えます。次回のダウンロードから反映されます。"
+  },
+  "gecl.error.cancel-move": {
+    "message": "移動をキャンセル"
+  },
+  "gecl.error.close": {
+    "message": "閉じる"
+  },
+  "gecl.error.copy-diagnostics": {
+    "message": "診断情報をコピー"
+  },
+  "gecl.error.diagnostics": {
+    "message": "診断情報"
+  },
+  "gecl.error.game-pass.body": {
+    "message": "先に <link>Minecraft 公式ランチャー</link>にサインインしてアカウントの設定を済ませてから、gecl でサインインしてください。"
+  },
+  "gecl.error.game-pass.heading": {
+    "message": "PC Game Pass を利用中、統合版から移行、またはゲームを購入したばかりですか？"
+  },
+  "gecl.error.move-failed.body": {
+    "message": "選択したフォルダーにデータを移動できません。調査用に診断情報を保存するか、変更をキャンセルしてください。"
+  },
+  "gecl.error.network.body": {
+    "message": "gecl は Microsoft のサーバーに接続できません。ネットワークを確認して再試行してください。それでも失敗する場合は<link>上流のトラブルシューティング</link>をご覧ください。"
+  },
+  "gecl.error.network.heading": {
+    "message": "ネットワークの問題"
+  },
+  "gecl.error.no-details": {
+    "message": "エラーの詳細はありません。"
+  },
+  "gecl.error.no-loader.action": {
+    "message": "下のボタンを押してインスタンスを修復してください。"
+  },
+  "gecl.error.no-loader.body": {
+    "message": "このインスタンスのローダーのバージョンが見つかりません。"
+  },
+  "gecl.error.other-account.body": {
+    "message": "このアカウントが Minecraft を所有しているか確認してください。別の Microsoft アカウントで購入した可能性があります。"
+  },
+  "gecl.error.other-account.heading": {
+    "message": "別の Microsoft アカウントを試す"
+  },
+  "gecl.error.permission.body": {
+    "message": "gecl は選択したフォルダーに書き込めません。権限を変更して再試行するか、変更をキャンセルしてください。"
+  },
+  "gecl.error.permission.heading": {
+    "message": "フォルダーの権限を確認"
+  },
+  "gecl.error.refused.body": {
+    "message": "Microsoft、Xbox、Minecraft のサービスへの接続が拒否されました。ファイアウォール、プロキシ、hosts ファイルを確認するか、<link>上流のトラブルシューティング</link>で手順を確認してください。"
+  },
+  "gecl.error.repair-instance": {
+    "message": "インスタンスを修復"
+  },
+  "gecl.error.retry-move": {
+    "message": "移動を再試行"
+  },
+  "gecl.error.sign-in-again": {
+    "message": "もう一度サインイン"
+  },
+  "gecl.error.space.body": {
+    "message": "選択したフォルダーのドライブの空き容量が足りません。空き容量を確保して再試行するか、変更をキャンセルしてください。"
+  },
+  "gecl.error.space.heading": {
+    "message": "ディスクの空き容量不足"
+  },
+  "gecl.error.state-init.body": {
+    "message": "gecl を読み込めませんでした。ファイルが破損しているか、重要なファイルが欠けている可能性があります。"
+  },
+  "gecl.error.state-init.network": {
+    "message": "インターネット接続を確認してから、アプリを再起動してください。"
+  },
+  "gecl.error.state-init.reinstall": {
+    "message": "アプリを再ダウンロードしてください。"
+  },
+  "gecl.error.state-init.steps": {
+    "message": "次の方法を試してください："
+  },
+  "gecl.error.support-note": {
+    "message": "問題が解決しない場合は<link>上流のサポートページ</link>をご覧ください。gecl は独立した派生版です。報告する際はバージョンを明記し、下の診断情報を添えてください。"
+  },
+  "gecl.error.switch-account": {
+    "message": "アカウントを切り替え"
+  },
+  "gecl.error.title.directory-move": {
+    "message": "アプリのディレクトリを変更できません"
+  },
+  "gecl.error.title.generic": {
+    "message": "エラーが発生しました"
+  },
+  "gecl.error.title.minecraft-auth": {
+    "message": "Minecraft にサインインできません"
+  },
+  "gecl.error.title.no-loader": {
+    "message": "ローダーが選択されていません"
+  },
+  "gecl.error.title.state-init": {
+    "message": "gecl の初期化に失敗しました"
+  },
+  "gecl.error.upstream-help": {
+    "message": "上流のヘルプを見る"
+  },
+  "gecl.export.modrinth-modpack": {
+    "message": "Modrinth モッドパック"
+  },
+  "gecl.first-run.exit": {
+    "message": "終了"
+  },
+  "gecl.first-run.finish": {
+    "message": "設定を完了"
+  },
+  "gecl.first-run.heading": {
+    "message": "プレイ用アカウントを追加"
+  },
+  "gecl.first-run.loading": {
+    "message": "アカウントを読み込み中…"
+  },
+  "gecl.folder-import.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.folder-import.cancel-import": {
+    "message": "インポートをキャンセル"
+  },
+  "gecl.folder-import.choose-folder": {
+    "message": "フォルダーを選択"
+  },
+  "gecl.folder-import.choose-title": {
+    "message": "インストール済みのゲームフォルダーを選択"
+  },
+  "gecl.folder-import.close": {
+    "message": "閉じる"
+  },
+  "gecl.folder-import.copying": {
+    "message": "ゲームをコピーして登録中… {done} / {total} MB"
+  },
+  "gecl.folder-import.description": {
+    "message": "単一のインスタンスフォルダー、または versions を含む .minecraft フォルダーを選択してください。"
+  },
+  "gecl.folder-import.detecting": {
+    "message": "検出中…"
+  },
+  "gecl.folder-import.done": {
+    "message": "完了"
+  },
+  "gecl.folder-import.help": {
+    "message": "インポートする前にゲームを終了してください。profiles に登録済みのバージョンはそのまま登録され、それ以外はゲームデータフォルダーにコピーされます。元のファイルは移動しません。不足している実行ファイルはインストール時に補完されます。"
+  },
+  "gecl.folder-import.import-selected": {
+    "message": "選択したバージョンをインポート"
+  },
+  "gecl.folder-import.imported": {
+    "message": "{name} をインポートしました。初回使用時に実行環境を補完してください。"
+  },
+  "gecl.folder-import.mod-files": {
+    "message": "Mod ファイル"
+  },
+  "gecl.folder-import.mods": {
+    "message": "Mod"
+  },
+  "gecl.folder-import.resource-pack-files": {
+    "message": "リソースパックのファイル"
+  },
+  "gecl.folder-import.resource-packs": {
+    "message": "リソースパック"
+  },
+  "gecl.folder-import.shader-files": {
+    "message": "シェーダーのファイル"
+  },
+  "gecl.folder-import.shaders": {
+    "message": "シェーダー"
+  },
+  "gecl.folder-import.title": {
+    "message": "フォルダーからゲームをインポート"
+  },
+  "gecl.folder-import.vanilla": {
+    "message": "バニラ"
+  },
+  "gecl.folder-import.worlds": {
+    "message": "ワールド"
+  },
+  "gecl.gallery.image": {
+    "message": "ギャラリーの画像"
+  },
+  "gecl.gallery.open-in-new-tab": {
+    "message": "新しいタブで画像を開く"
+  },
+  "gecl.home.loading": {
+    "message": "インスタンスを読み込み中…"
+  },
+  "gecl.install.unknown-error": {
+    "message": "不明なエラー"
+  },
+  "gecl.instance-item.repair-runtime": {
+    "message": "実行環境を補完"
+  },
+  "gecl.instance.content.add-failed": {
+    "message": "追加できません：{name}"
+  },
+  "gecl.instance.content.adding": {
+    "message": "追加中 {done} / {total}：{name}"
+  },
+  "gecl.instance.content.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.instance.content.drop-to-add": {
+    "message": "ドロップしてファイルを追加"
+  },
+  "gecl.instance.content.modpack-file": {
+    "message": "モッドパックは「モッドパックをインポート」から追加してください。単体の Mod としてはインストールできません。"
+  },
+  "gecl.instance.content.source-mismatch": {
+    "message": "Mod バージョンの提供元が一致しません"
+  },
+  "gecl.instance.content.stopping": {
+    "message": "停止中…"
+  },
+  "gecl.instance.header.loader-tooltip": {
+    "message": "ローダーと Minecraft のバージョン"
+  },
+  "gecl.instance.header.locked": {
+    "message": "ロック済み"
+  },
+  "gecl.instance.header.locked-info": {
+    "message": "インスタンスのロック情報"
+  },
+  "gecl.instance.header.playtime-tooltip": {
+    "message": "合計プレイ時間"
+  },
+  "gecl.instance.header.shared": {
+    "message": "共有中"
+  },
+  "gecl.instance.header.shared-info": {
+    "message": "共有インスタンスの情報"
+  },
+  "gecl.instance.java.browse": {
+    "message": "参照"
+  },
+  "gecl.instance.java.detect": {
+    "message": "自動検出"
+  },
+  "gecl.launch.dismiss": {
+    "message": "起動の通知を閉じる"
+  },
+  "gecl.launch.dismiss-notice": {
+    "message": "閉じる"
+  },
+  "gecl.launch.failed": {
+    "message": "起動が完了しませんでした。ログを確認してください。"
+  },
+  "gecl.launch.minutes": {
+    "message": "{minutes} 分 {seconds} 秒"
+  },
+  "gecl.launch.read-failed": {
+    "message": "起動の進行状況を読み込めません"
+  },
+  "gecl.launch.region": {
+    "message": "ゲームの起動状況"
+  },
+  "gecl.launch.seconds": {
+    "message": "{seconds} 秒"
+  },
+  "gecl.launch.stage-progress": {
+    "message": "起動段階：{percent}%"
+  },
+  "gecl.launch.stage.checking-files": {
+    "message": "ゲームファイルを確認中"
+  },
+  "gecl.launch.stage.checking-java": {
+    "message": "Java を確認中"
+  },
+  "gecl.launch.stage.loading-mods": {
+    "message": "Mod を読み込み中"
+  },
+  "gecl.launch.stage.loading-resources": {
+    "message": "ゲームのリソースを読み込み中"
+  },
+  "gecl.launch.stage.preparing": {
+    "message": "起動の準備中"
+  },
+  "gecl.launch.stage.starting-java": {
+    "message": "Java を起動中"
+  },
+  "gecl.launch.stage.window-ready": {
+    "message": "ゲームウィンドウが表示されました"
+  },
+  "gecl.launch.took": {
+    "message": "所要時間 {time}"
+  },
+  "gecl.launch.view-logs": {
+    "message": "ログを表示"
+  },
+  "gecl.launch.waited": {
+    "message": "{time} 経過"
+  },
+  "gecl.library.group-drag.already-in-group": {
+    "message": "すでにこのグループにあります"
+  },
+  "gecl.library.group-drag.copy-many": {
+    "message": "{count} 個のインスタンスをグループにコピー"
+  },
+  "gecl.library.group-drag.copy-one": {
+    "message": "グループにコピー"
+  },
+  "gecl.library.instance-type.custom": {
+    "message": "カスタム"
+  },
+  "gecl.library.instance-type.modpack": {
+    "message": "モッドパック"
+  },
+  "gecl.library.instance-type.server": {
+    "message": "サーバー"
+  },
+  "gecl.logs.delete-disabled": {
+    "message": "インスタンスの実行中は latest.log を削除できません"
+  },
+  "gecl.logs.live": {
+    "message": "リアルタイムログ"
+  },
+  "gecl.mcmod.chinese-search-unavailable": {
+    "message": "中国語名を検索できません。しばらくしてから再試行するか、英語名を使ってください。"
+  },
+  "gecl.mcmod.throttled": {
+    "message": "MC百科 の検索が多すぎます。しばらくしてから再試行してください"
+  },
+  "gecl.mcmod.unavailable": {
+    "message": "現在 MC百科 を検索できません。再試行してください。"
+  },
+  "gecl.minecraft-required.body": {
+    "message": "ゲームを起動する前にアカウントを選択してください。Microsoft アカウントまたはオフラインアカウントを使えます。"
+  },
+  "gecl.minecraft-required.header": {
+    "message": "プレイ用アカウントを選択"
+  },
+  "gecl.nav.skins": {
+    "message": "スキン"
+  },
+  "gecl.pack-import.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.pack-import.header": {
+    "message": "モッドパックをインポート"
+  },
+  "gecl.pack-import.import": {
+    "message": "インポート"
+  },
+  "gecl.pack-import.name": {
+    "message": "名前"
+  },
+  "gecl.project.load-failed": {
+    "message": "プロジェクトを読み込めません"
+  },
+  "gecl.settings.credit.mcmod": {
+    "message": "MC百科"
+  },
+  "gecl.settings.credit.name-data": {
+    "message": "中国語名のデータ："
+  },
+  "gecl.settings.downloads": {
+    "message": "ダウンロード"
+  },
+  "gecl.settings.language.heading": {
+    "message": "表示言語"
+  },
+  "gecl.settings.language.save-failed": {
+    "message": "言語を切り替えましたが、保存できませんでした。"
+  },
+  "gecl.settings.tabs.language": {
+    "message": "言語"
+  },
+  "gecl.settings.updates": {
+    "message": "アップデートの確認"
+  },
+  "gecl.sidebar.accounts": {
+    "message": "プレイ用アカウント"
+  },
+  "gecl.sidebar.downloads": {
+    "message": "ダウンロード"
+  },
+  "gecl.sidebar.load-failed": {
+    "message": "インスタンス一覧を読み込めません"
+  },
+  "gecl.sidebar.recently-played": {
+    "message": "最近プレイ"
+  },
+  "gecl.sidebar.retry": {
+    "message": "再試行"
+  },
+  "gecl.sidebar.vanilla": {
+    "message": "バニラ"
+  },
+  "gecl.skins.ears-mod": {
+    "message": "Ears"
+  },
+  "gecl.skins.selector": {
+    "message": "スキン選択"
+  },
+  "gecl.update-settings.auto-check": {
+    "message": "起動時にアップデートを確認"
+  },
+  "gecl.update-settings.check": {
+    "message": "アップデートを確認"
+  },
+  "gecl.update-settings.check-failed": {
+    "message": "確認に失敗しました：{error}"
+  },
+  "gecl.update-settings.checking": {
+    "message": "確認中…"
+  },
+  "gecl.update-settings.found-skipped": {
+    "message": "新しいバージョン {version} があります（起動時の通知はスキップ済み）"
+  },
+  "gecl.update-settings.found-version": {
+    "message": "新しいバージョン {version} があります"
+  },
+  "gecl.update-settings.last-checked": {
+    "message": "最終確認 {time}"
+  },
+  "gecl.update-settings.new-version": {
+    "message": "新しいバージョン"
+  },
+  "gecl.update-settings.release-page": {
+    "message": "リリースページ"
+  },
+  "gecl.update-settings.up-to-date": {
+    "message": "最新バージョンです"
+  },
+  "gecl.update.available": {
+    "message": "gecl {version} が利用できます（現在 {current}）"
+  },
+  "gecl.update.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.update.cancelling": {
+    "message": "キャンセル中…"
+  },
+  "gecl.update.downloading": {
+    "message": "ダウンロード中 {done} / {total} MB"
+  },
+  "gecl.update.found": {
+    "message": "新しいバージョンがあります"
+  },
+  "gecl.update.game-running": {
+    "message": "実行中のゲームを先に終了してください"
+  },
+  "gecl.update.installing": {
+    "message": "インストール中です。完了すると自動で再起動します"
+  },
+  "gecl.update.later": {
+    "message": "後で"
+  },
+  "gecl.update.retry": {
+    "message": "再試行"
+  },
+  "gecl.update.skip": {
+    "message": "このバージョンをスキップ"
+  },
+  "gecl.update.update": {
+    "message": "アップデート"
+  },
+  "gecl.welcome.add-instance": {
+    "message": "インスタンスを追加"
+  },
+  "gecl.welcome.create": {
+    "message": "インスタンスを作成"
+  },
+  "gecl.welcome.empty": {
+    "message": "インスタンスはまだありません"
+  },
+  "gecl.welcome.import-folder": {
+    "message": "既存のゲームをインポート"
+  },
+  "gecl.welcome.import-launcher": {
+    "message": "他のランチャーからインポート"
+  },
+  "gecl.welcome.import-modpack": {
+    "message": "モッドパックをインポート"
+  },
+  "gecl.welcome.offline": {
+    "message": "オフラインです。新しいバージョンのダウンロードにはインターネット接続が必要です。"
+  },
+  "gecl.window.close": {
+    "message": "ウィンドウを閉じる"
+  },
+  "gecl.window.maximize": {
+    "message": "ウィンドウを最大化/元に戻す"
+  },
+  "gecl.window.minimize": {
+    "message": "ウィンドウを最小化"
+  },
+  "gecl.world-backup.backing-up": {
+    "message": "バックアップ中"
+  },
+  "gecl.world-backup.backup": {
+    "message": "バックアップ"
+  },
+  "gecl.world-backup.backup-done": {
+    "message": "バックアップが完了しました：{path}"
+  },
+  "gecl.world-backup.backup-header": {
+    "message": "ワールドをバックアップ"
+  },
+  "gecl.world-backup.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.world-backup.cancelling": {
+    "message": "キャンセル中…"
+  },
+  "gecl.world-backup.choose-file": {
+    "message": "バックアップファイルを選択"
+  },
+  "gecl.world-backup.choose-location": {
+    "message": "バックアップの保存先を選択"
+  },
+  "gecl.world-backup.close": {
+    "message": "閉じる"
+  },
+  "gecl.world-backup.filter": {
+    "message": "ワールドのバックアップ"
+  },
+  "gecl.world-backup.overwrite-warning": {
+    "message": "選択したワールドを上書きします。現在のワールドは先に別途保存されます。"
+  },
+  "gecl.world-backup.pick-file": {
+    "message": "ファイルを選択"
+  },
+  "gecl.world-backup.pick-folder": {
+    "message": "フォルダーを選択"
+  },
+  "gecl.world-backup.recovery": {
+    "message": "復元前のコピー：{path}"
+  },
+  "gecl.world-backup.restore-and-overwrite": {
+    "message": "復元して上書き"
+  },
+  "gecl.world-backup.restore-done": {
+    "message": "復元が完了しました"
+  },
+  "gecl.world-backup.restore-header": {
+    "message": "ワールドを復元"
+  },
+  "gecl.world-backup.restoring": {
+    "message": "復元中"
+  },
+  "gecl.world-backup.world": {
+    "message": "ワールド"
+  },
+  "installation-settings.shared-instance.linked-title": {
+    "message": "リンク済みの共有インスタンス"
+  },
+  "installation-settings.shared-instance.title": {
+    "message": "インスタンスの公開を停止"
+  },
+  "installation-settings.shared-instance.unlink-button": {
+    "message": "共有インスタンスのリンクを解除"
+  },
+  "installation-settings.shared-instance.unlink-description": {
+    "message": "このローカルインスタンスを今後の共有アップデートから切り離します。"
+  },
+  "installation-settings.shared-instance.unlinking-button": {
+    "message": "リンクを解除中…"
+  },
+  "installation-settings.shared-instance.unpublish-button": {
+    "message": "共有インスタンスの公開を停止"
+  },
+  "installation-settings.shared-instance.unpublish-description": {
+    "message": "この共有インスタンスを Modrinth から削除し、使用中のユーザーへの新しいアップデートの配信を停止します。ローカルのインスタンスには影響しません。"
+  },
+  "installation-settings.shared-instance.unpublishing-button": {
+    "message": "公開を停止中…"
+  },
+  "installation-settings.unlink-shared-instance.modal.admonition-body": {
+    "message": "これはローカルのインスタンスにのみ影響します。インストールしたコンテンツはデバイスに残り、他のユーザーが使用している共有インスタンスにも影響しません。"
+  },
+  "installation-settings.unlink-shared-instance.modal.admonition-header": {
+    "message": "共有インスタンスのリンクを解除"
+  },
+  "installation-settings.unlink-shared-instance.modal.header": {
+    "message": "共有インスタンスのリンクを解除"
+  },
+  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
+    "message": "Modrinth のサーバーからこの共有インスタンスを削除します。gecl でこれを使用しているユーザーはアップデートを受け取れなくなりますが、ローカルのインスタンスとそのコンテンツはこのデバイスに残ります。"
+  },
+  "installation-settings.unpublish-shared-instance.modal.admonition-header": {
+    "message": "共有インスタンスの公開を停止"
+  },
+  "installation-settings.unpublish-shared-instance.modal.header": {
+    "message": "共有インスタンスの公開を停止"
+  },
+  "instance.action.create-shortcut": {
+    "message": "ショートカットを作成"
+  },
+  "instance.action.export-modpack": {
+    "message": "モッドパックをエクスポート"
+  },
+  "instance.action.launch-instance": {
+    "message": "インスタンスを起動"
+  },
+  "instance.action.more-actions": {
+    "message": "その他の操作"
+  },
+  "instance.action.open-folder": {
+    "message": "フォルダーを開く"
+  },
+  "instance.action.repair": {
+    "message": "修復"
+  },
+  "instance.action.settings": {
+    "message": "インスタンス設定"
+  },
+  "instance.action.starting": {
+    "message": "起動中…"
+  },
+  "instance.action.stopping": {
+    "message": "停止中…"
+  },
+  "instance.add-server.add-and-play": {
+    "message": "追加してプレイ"
+  },
+  "instance.add-server.add-server": {
+    "message": "サーバーを追加"
+  },
+  "instance.add-server.resource-pack.disabled": {
+    "message": "無効"
+  },
+  "instance.add-server.resource-pack.enabled": {
+    "message": "有効"
+  },
+  "instance.add-server.resource-pack.prompt": {
+    "message": "確認する"
+  },
+  "instance.add-server.title": {
+    "message": "サーバーを追加"
+  },
+  "instance.edit-server.title": {
+    "message": "サーバーを編集"
+  },
+  "instance.edit-world.hide-from-home": {
+    "message": "ホームに表示しない"
+  },
+  "instance.edit-world.name": {
+    "message": "名前"
+  },
+  "instance.edit-world.placeholder-name": {
+    "message": "Minecraft のワールド"
+  },
+  "instance.edit-world.reset-icon": {
+    "message": "アイコンをリセット"
+  },
+  "instance.edit-world.title": {
+    "message": "ワールドを編集"
+  },
+  "instance.files.adding-files": {
+    "message": "ファイルを追加中（{completed}/{total}）"
+  },
+  "instance.files.managed-content-read-only": {
+    "message": "インストール済みのコンテンツは「コンテンツ」タブで管理します"
+  },
+  "instance.files.save-as": {
+    "message": "名前を付けて保存…"
+  },
+  "instance.icon-editor.background": {
+    "message": "背景"
+  },
+  "instance.icon-editor.background.blue": {
+    "message": "青"
+  },
+  "instance.icon-editor.background.dark-gray": {
+    "message": "ダークグレー"
+  },
+  "instance.icon-editor.background.dark-green": {
+    "message": "深緑"
+  },
+  "instance.icon-editor.background.gray": {
+    "message": "グレー"
+  },
+  "instance.icon-editor.background.green": {
+    "message": "緑"
+  },
+  "instance.icon-editor.background.indigo": {
+    "message": "インディゴ"
+  },
+  "instance.icon-editor.background.lavender": {
+    "message": "ラベンダー"
+  },
+  "instance.icon-editor.background.light-gray": {
+    "message": "ライトグレー"
+  },
+  "instance.icon-editor.background.lime": {
+    "message": "ライム"
+  },
+  "instance.icon-editor.background.orange": {
+    "message": "オレンジ"
+  },
+  "instance.icon-editor.background.pink": {
+    "message": "ピンク"
+  },
+  "instance.icon-editor.background.purple": {
+    "message": "紫"
+  },
+  "instance.icon-editor.background.red": {
+    "message": "赤"
+  },
+  "instance.icon-editor.background.rose": {
+    "message": "ローズ"
+  },
+  "instance.icon-editor.background.yellow": {
+    "message": "黄"
+  },
+  "instance.icon-editor.description": {
+    "message": "さまざまな要素を組み合わせて、自分だけのアイコンを作成しましょう。"
+  },
+  "instance.icon-editor.recents": {
+    "message": "最近使用したもの"
+  },
+  "instance.icon-editor.save": {
+    "message": "アイコンを保存"
+  },
+  "instance.icon-editor.surprise-me": {
+    "message": "おまかせ"
+  },
+  "instance.icon-editor.symbol": {
+    "message": "シンボル"
+  },
+  "instance.icon-editor.symbol.backpack": {
+    "message": "バックパック"
+  },
+  "instance.icon-editor.symbol.beacon": {
+    "message": "ビーコン"
+  },
+  "instance.icon-editor.symbol.blue-shark": {
+    "message": "青いサメ"
+  },
+  "instance.icon-editor.symbol.bookshelf": {
+    "message": "本棚"
+  },
+  "instance.icon-editor.symbol.brown-bear": {
+    "message": "ヒグマ"
+  },
+  "instance.icon-editor.symbol.cake": {
+    "message": "ケーキ"
+  },
+  "instance.icon-editor.symbol.campfire": {
+    "message": "焚き火"
+  },
+  "instance.icon-editor.symbol.chest": {
+    "message": "チェスト"
+  },
+  "instance.icon-editor.symbol.cogwheel": {
+    "message": "歯車"
+  },
+  "instance.icon-editor.symbol.command-block": {
+    "message": "コマンドブロック"
+  },
+  "instance.icon-editor.symbol.cooking-pot": {
+    "message": "調理鍋"
+  },
+  "instance.icon-editor.symbol.couch": {
+    "message": "ソファ"
+  },
+  "instance.icon-editor.symbol.crafting-table": {
+    "message": "作業台"
+  },
+  "instance.icon-editor.symbol.create-wrench": {
+    "message": "レンチ"
+  },
+  "instance.icon-editor.symbol.creeper": {
+    "message": "クリーパー"
+  },
+  "instance.icon-editor.symbol.enchanting-table": {
+    "message": "エンチャントテーブル"
+  },
+  "instance.icon-editor.symbol.ender-chest": {
+    "message": "エンダーチェスト"
+  },
+  "instance.icon-editor.symbol.ender-dragon": {
+    "message": "エンダードラゴン"
+  },
+  "instance.icon-editor.symbol.engine": {
+    "message": "ポータブルエンジン"
+  },
+  "instance.icon-editor.symbol.fabric": {
+    "message": "Fabric"
+  },
+  "instance.icon-editor.symbol.forge": {
+    "message": "Forge"
+  },
+  "instance.icon-editor.symbol.furnace": {
+    "message": "かまど"
+  },
+  "instance.icon-editor.symbol.gizmo": {
+    "message": "座標軸"
+  },
+  "instance.icon-editor.symbol.globe": {
+    "message": "地球儀"
+  },
+  "instance.icon-editor.symbol.grass-block": {
+    "message": "草ブロック"
+  },
+  "instance.icon-editor.symbol.lantern": {
+    "message": "ランタン"
+  },
+  "instance.icon-editor.symbol.moobloom": {
+    "message": "ムーブルーム"
+  },
+  "instance.icon-editor.symbol.mr-pack": {
+    "message": "ミスター・パック"
+  },
+  "instance.icon-editor.symbol.neoforge": {
+    "message": "NeoForge"
+  },
+  "instance.icon-editor.symbol.orb": {
+    "message": "起源のオーブ"
+  },
+  "instance.icon-editor.symbol.oxygen-distributor": {
+    "message": "酸素分配器"
+  },
+  "instance.icon-editor.symbol.pancakes": {
+    "message": "パンケーキ"
+  },
+  "instance.icon-editor.symbol.pickaxe": {
+    "message": "ツルハシ"
+  },
+  "instance.icon-editor.symbol.poke-ball": {
+    "message": "モンスターボール"
+  },
+  "instance.icon-editor.symbol.quilt": {
+    "message": "Quilt"
+  },
+  "instance.icon-editor.symbol.redstone-block": {
+    "message": "レッドストーンブロック"
+  },
+  "instance.icon-editor.symbol.sculk-sensor": {
+    "message": "スカルクセンサー"
+  },
+  "instance.icon-editor.symbol.skeleton": {
+    "message": "スケルトン"
+  },
+  "instance.icon-editor.symbol.skillet": {
+    "message": "フライパン"
+  },
+  "instance.icon-editor.symbol.slime-block": {
+    "message": "スライムブロック"
+  },
+  "instance.icon-editor.symbol.space-helmet": {
+    "message": "宇宙ヘルメット"
+  },
+  "instance.icon-editor.symbol.sticky-piston": {
+    "message": "粘着ピストン"
+  },
+  "instance.icon-editor.symbol.sword": {
+    "message": "剣"
+  },
+  "instance.icon-editor.symbol.terminal": {
+    "message": "ターミナル"
+  },
+  "instance.icon-editor.symbol.tiny-potato": {
+    "message": "ちっちゃなジャガイモ"
+  },
+  "instance.icon-editor.symbol.tire": {
+    "message": "タイヤ"
+  },
+  "instance.icon-editor.symbol.tnt": {
+    "message": "TNT"
+  },
+  "instance.icon-editor.symbol.wrenth-rinth": {
+    "message": "Modrinth レンチ"
+  },
+  "instance.icon-editor.symbol.zombie": {
+    "message": "ゾンビ"
+  },
+  "instance.icon-editor.title": {
+    "message": "アイコンエディター"
+  },
+  "instance.last-played": {
+    "message": "最終プレイ"
+  },
+  "instance.locked.delete-button": {
+    "message": "インスタンスを削除"
+  },
+  "instance.locked.play-tooltip": {
+    "message": "このインスタンスはロックされています"
+  },
+  "instance.playtime.never-played": {
+    "message": "未プレイ"
+  },
+  "instance.server-modal.address": {
+    "message": "アドレス"
+  },
+  "instance.server-modal.name": {
+    "message": "名前"
+  },
+  "instance.server-modal.placeholder-name": {
+    "message": "Minecraft サーバー"
+  },
+  "instance.server-modal.resource-pack": {
+    "message": "リソースパック"
+  },
+  "instance.settings.defaults.open-app-settings": {
+    "message": "既定の設定を管理"
+  },
+  "instance.settings.sharing.active-invites.actions": {
+    "message": "操作"
+  },
+  "instance.settings.sharing.active-invites.code": {
+    "message": "招待リンク"
+  },
+  "instance.settings.sharing.active-invites.description": {
+    "message": "招待リンクが有効な間は、リンクを知っている人なら誰でも参加できます。"
+  },
+  "instance.settings.sharing.active-invites.empty": {
+    "message": "有効な招待はありません。"
+  },
+  "instance.settings.sharing.active-invites.expires": {
+    "message": "有効期限"
+  },
+  "instance.settings.sharing.active-invites.revoke": {
+    "message": "招待を取り消す"
+  },
+  "instance.settings.sharing.active-invites.revoke-with-code": {
+    "message": "招待 {code} を取り消す"
+  },
+  "instance.settings.sharing.active-invites.title": {
+    "message": "有効な招待"
+  },
+  "instance.settings.sharing.active-invites.uses": {
+    "message": "使用回数"
+  },
+  "instance.settings.sharing.revoke-invite.admonition-body": {
+    "message": "招待リンク <monospace>{code}</monospace> はすぐに無効になります。すでに参加したメンバーは引き続きアクセスできます。"
+  },
+  "instance.settings.sharing.revoke-invite.admonition-header": {
+    "message": "この操作は元に戻せません"
+  },
+  "instance.settings.sharing.revoke-invite.confirm": {
+    "message": "招待を取り消す"
+  },
+  "instance.settings.sharing.revoke-invite.header": {
+    "message": "招待を取り消す"
+  },
+  "instance.settings.sidebar.label.game": {
+    "message": "ゲーム"
+  },
+  "instance.settings.sidebar.label.instance": {
+    "message": "インスタンス"
+  },
+  "instance.settings.synced-options.data-override": {
+    "message": "同期データを編集するには、この上書きをオフにしてください。"
+  },
+  "instance.settings.synced-options.data-packs": {
+    "message": "同期しないデータパック"
+  },
+  "instance.settings.synced-options.data-packs.description": {
+    "message": "このインスタンスのデータパックを同期中のパックと分けて管理します。"
+  },
+  "instance.settings.synced-options.data-packs.disabled": {
+    "message": "データパックの同期はアプリ設定でオフになっています。"
+  },
+  "instance.settings.synced-options.edit-packs": {
+    "message": "同期中のパックを編集"
+  },
+  "instance.settings.synced-options.packs-override": {
+    "message": "同期中のパックを編集するには、この上書きをオフにしてください。個別のパックは「コンテンツ」タブで管理できます。"
+  },
+  "instance.settings.synced-options.resource-packs": {
+    "message": "リソースパックの同期を解除"
+  },
+  "instance.settings.synced-options.resource-packs.description": {
+    "message": "このインスタンスのリソースパックを同期中のパックと分けて管理します。"
+  },
+  "instance.settings.synced-options.resource-packs.disabled": {
+    "message": "リソースパックの同期はアプリ設定でオフになっています。"
+  },
+  "instance.settings.tabs.general": {
+    "message": "一般"
+  },
+  "instance.settings.tabs.general.delete": {
+    "message": "インスタンスを削除"
+  },
+  "instance.settings.tabs.general.delete.button": {
+    "message": "インスタンスを削除"
+  },
+  "instance.settings.tabs.general.delete.description": {
+    "message": "このインスタンスを、すべてのワールド、設定ファイル、インストール済みのコンテンツを含めてデバイスから完全に削除します。この操作は元に戻せないため、慎重に行ってください。"
+  },
+  "instance.settings.tabs.general.deleting.button": {
+    "message": "削除中…"
+  },
+  "instance.settings.tabs.general.duplicate-button": {
+    "message": "複製"
+  },
+  "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
+    "message": "インストール中は複製できません。"
+  },
+  "instance.settings.tabs.general.duplicate-instance": {
+    "message": "インスタンスを複製"
+  },
+  "instance.settings.tabs.general.duplicate-instance.description": {
+    "message": "ワールド、設定、Mod などすべてを含めて、このインスタンスのコピーを作成します。"
+  },
+  "instance.settings.tabs.general.edit-icon": {
+    "message": "アイコンを編集"
+  },
+  "instance.settings.tabs.general.edit-icon.create": {
+    "message": "アイコンを作成"
+  },
+  "instance.settings.tabs.general.edit-icon.edit-created": {
+    "message": "アイコンを編集"
+  },
+  "instance.settings.tabs.general.edit-icon.remove": {
+    "message": "アイコンを削除"
+  },
+  "instance.settings.tabs.general.edit-icon.replace": {
+    "message": "アイコンを置き換え"
+  },
+  "instance.settings.tabs.general.edit-icon.select": {
+    "message": "アイコンを選択"
+  },
+  "instance.settings.tabs.general.icon": {
+    "message": "アイコン"
+  },
+  "instance.settings.tabs.general.name": {
+    "message": "名前"
+  },
+  "instance.settings.tabs.general.update-channel": {
+    "message": "アップデートチャンネル"
+  },
+  "instance.settings.tabs.general.update-channel.alpha": {
+    "message": "アルファ"
+  },
+  "instance.settings.tabs.general.update-channel.alpha.description": {
+    "message": "リリース、ベータ、アルファの各バージョンが利用可能なアップデートとして表示されます。"
+  },
+  "instance.settings.tabs.general.update-channel.beta": {
+    "message": "ベータ"
+  },
+  "instance.settings.tabs.general.update-channel.beta.description": {
+    "message": "リリースとベータのバージョンが利用可能なアップデートとして表示されます。"
+  },
+  "instance.settings.tabs.general.update-channel.release": {
+    "message": "リリース"
+  },
+  "instance.settings.tabs.general.update-channel.release.description": {
+    "message": "リリースバージョンのみが利用可能なアップデートとして表示されます。"
+  },
+  "instance.settings.tabs.general.update-channel.select": {
+    "message": "アップデートチャンネルを選択"
+  },
+  "instance.settings.tabs.hooks.default-settings-description": {
+    "message": "個別に設定しない場合、このインスタンスは既定の起動コマンドを使用します。"
+  },
+  "instance.settings.tabs.hooks.label": {
+    "message": "起動コマンド"
+  },
+  "instance.settings.tabs.hooks.post-exit": {
+    "message": "終了後に実行"
+  },
+  "instance.settings.tabs.hooks.post-exit.description": {
+    "message": "ゲームの終了後に実行されます。"
+  },
+  "instance.settings.tabs.hooks.post-exit.enter": {
+    "message": "終了後に実行するコマンドを入力…"
+  },
+  "instance.settings.tabs.hooks.pre-launch": {
+    "message": "起動前"
+  },
+  "instance.settings.tabs.hooks.pre-launch.description": {
+    "message": "インスタンスの起動前に実行されます。"
+  },
+  "instance.settings.tabs.hooks.pre-launch.enter": {
+    "message": "起動前のコマンドを入力…"
+  },
+  "instance.settings.tabs.hooks.title": {
+    "message": "カスタム起動フック"
+  },
+  "instance.settings.tabs.hooks.variables.description": {
+    "message": "フックはこのインスタンスの作業ディレクトリで実行され、次の変数を使用できます："
+  },
+  "instance.settings.tabs.hooks.variables.inst-dir.description": {
+    "message": "$INST_DIR：インスタンスフォルダーの絶対パス"
+  },
+  "instance.settings.tabs.hooks.variables.inst-id.description": {
+    "message": "$INST_ID：インスタンスフォルダーの名前"
+  },
+  "instance.settings.tabs.hooks.variables.inst-java-args.description": {
+    "message": "$INST_JAVA_ARGS：ゲームに渡される JVM 引数"
+  },
+  "instance.settings.tabs.hooks.variables.inst-java.description": {
+    "message": "$INST_JAVA：Java 実行ファイルの絶対パス"
+  },
+  "instance.settings.tabs.hooks.variables.inst-mc-dir.description": {
+    "message": "$INST_MC_DIR：$INST_DIR の別名"
+  },
+  "instance.settings.tabs.hooks.variables.inst-name.description": {
+    "message": "$INST_NAME：インスタンス名"
+  },
+  "instance.settings.tabs.hooks.wrapper": {
+    "message": "ラッパーコマンド"
+  },
+  "instance.settings.tabs.hooks.wrapper.description": {
+    "message": "Minecraft の起動に使用するラッパーコマンドです。"
+  },
+  "instance.settings.tabs.hooks.wrapper.enter": {
+    "message": "ラッパーコマンドを入力…"
+  },
+  "instance.settings.tabs.installation": {
+    "message": "インストール"
+  },
+  "instance.settings.tabs.installation.loader-version": {
+    "message": "{loader} のバージョン"
+  },
+  "instance.settings.tabs.installation.locked": {
+    "message": "インスタンスがロックされている間は、インストール設定を利用できません。"
+  },
+  "instance.settings.tabs.java.default-settings-description": {
+    "message": "個別に設定しない場合、このインスタンスは既定の Java とメモリの設定を使用します。"
+  },
+  "instance.settings.tabs.java.enter-environment-variables": {
+    "message": "環境変数を入力…"
+  },
+  "instance.settings.tabs.java.enter-java-arguments": {
+    "message": "Java 引数を入力…"
+  },
+  "instance.settings.tabs.java.environment-variables": {
+    "message": "カスタム環境変数"
+  },
+  "instance.settings.tabs.java.hooks": {
+    "message": "フック"
+  },
+  "instance.settings.tabs.java.java-arguments": {
+    "message": "カスタム Java 引数"
+  },
+  "instance.settings.tabs.java.java-installation": {
+    "message": "カスタム Java"
+  },
+  "instance.settings.tabs.java.java-memory": {
+    "message": "メモリを手動で割り当て"
+  },
+  "instance.settings.tabs.java.java-path-placeholder": {
+    "message": "/path/to/java"
+  },
+  "instance.settings.tabs.java.label": {
+    "message": "Java とメモリ"
+  },
+  "instance.settings.tabs.sharing": {
+    "message": "共有"
+  },
+  "instance.settings.tabs.synced-options.command-history": {
+    "message": "コマンド履歴を同期しない"
+  },
+  "instance.settings.tabs.synced-options.command-history.disabled-in-app": {
+    "message": "コマンド履歴の同期はアプリ設定でオフになっています。"
+  },
+  "instance.settings.tabs.synced-options.command-history.override-description": {
+    "message": "このインスタンスのコマンド履歴を同期中の履歴と分けて管理します。"
+  },
+  "instance.settings.tabs.synced-options.creative-hotbars": {
+    "message": "保存済みのクリエイティブホットバーの同期を解除"
+  },
+  "instance.settings.tabs.synced-options.creative-hotbars.disabled-in-app": {
+    "message": "保存済みのクリエイティブホットバーの同期はアプリ設定でオフになっています。"
+  },
+  "instance.settings.tabs.synced-options.creative-hotbars.override-description": {
+    "message": "このインスタンスに保存されたクリエイティブホットバーを同期中のものと分けて管理します。"
+  },
+  "instance.settings.tabs.synced-options.game-settings": {
+    "message": "同期しないゲーム設定"
+  },
+  "instance.settings.tabs.synced-options.game-settings.description": {
+    "message": "このインスタンスの options.txt を同期中のコピーと分けて管理します。"
+  },
+  "instance.settings.tabs.synced-options.game-settings.disabled-in-app": {
+    "message": "ゲーム設定の同期はアプリ設定でオフになっています。"
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.backup-description": {
+    "message": "変更を行う前に、置き換えられるバージョンは自動的にバックアップされます。"
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.description": {
+    "message": "{instance} と同期中のバージョンでクリエイティブホットバーが異なります。各インスタンスで使用するバージョンを選択してください。"
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.title": {
+    "message": "クリエイティブホットバーを選択"
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.use-instance": {
+    "message": "他のインスタンスのデータを上書き"
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.use-synced": {
+    "message": "同期中のバージョンを使用"
+  },
+  "instance.settings.tabs.synced-options.multiplayer-servers": {
+    "message": "マルチプレイサーバーの同期を解除"
+  },
+  "instance.settings.tabs.synced-options.multiplayer-servers.disabled-in-app": {
+    "message": "マルチプレイサーバーの同期はアプリ設定でオフになっています。"
+  },
+  "instance.settings.tabs.synced-options.multiplayer-servers.override-description": {
+    "message": "このインスタンスのマルチプレイサーバーを同期中のサーバーと分けて管理します。"
+  },
+  "instance.settings.tabs.synced-options.open-app-settings": {
+    "message": "同期設定を管理"
+  },
+  "instance.settings.tabs.synced-options.shared-settings.description": {
+    "message": "上書きを有効にすると、このインスタンスでは同期中の設定を個別に管理できます。"
+  },
+  "instance.settings.tabs.syncing": {
+    "message": "同期"
+  },
+  "instance.settings.tabs.window": {
+    "message": "カスタムウィンドウ設定"
+  },
+  "instance.settings.tabs.window.default-settings-description": {
+    "message": "個別に設定しない場合、このインスタンスは既定のウィンドウ設定を使用します。"
+  },
+  "instance.settings.tabs.window.fullscreen": {
+    "message": "フルスクリーン"
+  },
+  "instance.settings.tabs.window.fullscreen.description": {
+    "message": "ゲームをフルスクリーンで起動します（options.txt を使用）。"
+  },
+  "instance.settings.tabs.window.height": {
+    "message": "高さ"
+  },
+  "instance.settings.tabs.window.height.description": {
+    "message": "ゲーム起動時のウィンドウの高さです。"
+  },
+  "instance.settings.tabs.window.height.enter": {
+    "message": "高さを入力…"
+  },
+  "instance.settings.tabs.window.label": {
+    "message": "ウィンドウ"
+  },
+  "instance.settings.tabs.window.width": {
+    "message": "幅"
+  },
+  "instance.settings.tabs.window.width.description": {
+    "message": "ゲーム起動時のウィンドウの幅です。"
+  },
+  "instance.settings.tabs.window.width.enter": {
+    "message": "幅を入力…"
+  },
+  "instance.shared-instance.error.title": {
+    "message": "エラーが発生しました"
+  },
+  "instance.shared-instance.network-error.text": {
+    "message": "共有インスタンス API に接続できません"
+  },
+  "instance.shared-instance.network-error.title": {
+    "message": "ネットワークエラー"
+  },
+  "instance.shared-instance.owner-tooltip": {
+    "message": "このインスタンスのコンテンツは他のユーザーと共有されています。"
+  },
+  "instance.shared-instance.publish-review.added-label": {
+    "message": "追加"
+  },
+  "instance.shared-instance.publish-review.admonition-header": {
+    "message": "プレイヤーにアップデートを配信"
+  },
+  "instance.shared-instance.publish-review.config-title-v2": {
+    "message": "コンテンツの変更をプレビューし、今回のアップデートに含める設定ファイルを選択します"
+  },
+  "instance.shared-instance.publish-review.description": {
+    "message": "変更されたコンテンツを確認し、今回のアップデートに含める設定ファイルを選択してください。"
+  },
+  "instance.shared-instance.publish-review.header": {
+    "message": "変更内容を確認"
+  },
+  "instance.shared-instance.publish-review.publish-button": {
+    "message": "アップデートを配信"
+  },
+  "instance.shared-instance.publish-review.removed-label": {
+    "message": "削除済み"
+  },
+  "instance.shared-instance.tooltip": {
+    "message": "このインスタンスのコンテンツは他の人が管理しています。"
+  },
+  "instance.shared-instance.unavailable.access-revoked-text": {
+    "message": "この共有インスタンスへのアクセス権は取り消されました。インスタンスは引き続き使用できますが、リンクが解除され、今後のアップデートは受け取れません。"
+  },
+  "instance.shared-instance.unavailable.deleted-text": {
+    "message": "元のインスタンスは削除されました。このインスタンスは引き続き使用できますが、リンクが解除され、今後のアップデートは受け取れません。"
+  },
+  "instance.shared-instance.unavailable.locked-text": {
+    "message": "この共有インスタンスはモデレーションチームによってロックされました。元のインスタンスからのアップデートは受け取れなくなり、プレイもできません。"
+  },
+  "instance.shared-instance.unavailable.locked-title": {
+    "message": "インスタンスはロックされています"
+  },
+  "instance.shared-instance.unavailable.manager-fallback": {
+    "message": "このインスタンスの管理者"
+  },
+  "instance.shared-instance.unavailable.text": {
+    "message": "ローカルのインスタンスは引き続き使用できますが、リンクが解除され、今後のアップデートは受け取れません。"
+  },
+  "instance.shared-instance.unavailable.title": {
+    "message": "共有インスタンスは利用できなくなりました"
+  },
+  "instance.worlds.a_minecraft_server": {
+    "message": "Minecraft サーバー"
+  },
+  "instance.worlds.actions.label": {
+    "message": "ワールドの操作"
+  },
+  "instance.worlds.cant_connect": {
+    "message": "サーバーに接続できません"
+  },
+  "instance.worlds.copy_address": {
+    "message": "アドレスをコピー"
+  },
+  "instance.worlds.create_shortcut": {
+    "message": "ショートカットを作成"
+  },
+  "instance.worlds.desync-server.description": {
+    "message": "他の同期中のインスタンスでこのサーバーを残しますか？それとも一緒に削除しますか？"
+  },
+  "instance.worlds.desync-server.keep": {
+    "message": "残す"
+  },
+  "instance.worlds.desync-server.remove": {
+    "message": "削除"
+  },
+  "instance.worlds.desync-server.title": {
+    "message": "サーバーの同期を解除"
+  },
+  "instance.worlds.desync_server": {
+    "message": "同期を解除"
+  },
+  "instance.worlds.dont_show_on_home": {
+    "message": "ホームに表示しない"
+  },
+  "instance.worlds.game_already_open": {
+    "message": "インスタンスはすでに起動しています"
+  },
+  "instance.worlds.hardcore": {
+    "message": "ハードコアモード"
+  },
+  "instance.worlds.incompatible_server": {
+    "message": "互換性のないサーバー"
+  },
+  "instance.worlds.instance-locked": {
+    "message": "このインスタンスはロックされています"
+  },
+  "instance.worlds.linked_server": {
+    "message": "サーバープロジェクトが管理"
+  },
+  "instance.worlds.more-options": {
+    "message": "その他のオプション"
+  },
+  "instance.worlds.no_contact": {
+    "message": "サーバーと通信できません"
+  },
+  "instance.worlds.no_server_quick_play": {
+    "message": "サーバーへのクイックプレイは Minecraft Alpha 1.0.5 以降でのみ利用できます"
+  },
+  "instance.worlds.no_singleplayer_quick_play": {
+    "message": "シングルプレイワールドへのクイックプレイは Minecraft 1.20 以降でのみ利用できます"
+  },
+  "instance.worlds.play_instance": {
+    "message": "インスタンスをプレイ"
+  },
+  "instance.worlds.play_world": {
+    "message": "このワールドをプレイ"
+  },
+  "instance.worlds.shortcut-created": {
+    "message": "ショートカットを作成しました"
+  },
+  "instance.worlds.shortcut-creation-failed": {
+    "message": "ショートカットを作成できませんでした"
+  },
+  "instance.worlds.synced_server": {
+    "message": "インスタンス間で同期中"
+  },
+  "instance.worlds.view_instance": {
+    "message": "インスタンスを表示"
+  },
+  "instance.worlds.world_in_use": {
+    "message": "ワールドは使用中です"
+  },
+  "minecraft-account.add-account": {
+    "message": "Microsoft アカウントを追加"
+  },
+  "minecraft-account.label": {
+    "message": "Minecraft アカウント"
+  },
+  "minecraft-account.not-signed-in": {
+    "message": "サインインしていません"
+  },
+  "minecraft-account.remove-account": {
+    "message": "アカウントを削除"
+  },
+  "minecraft-account.select-account": {
+    "message": "アカウントを選択"
+  },
+  "minecraft-account.sign-in": {
+    "message": "Microsoft アカウントでサインイン"
+  },
+  "search.filter.locked.instance": {
+    "message": "インスタンスによって指定"
+  },
+  "search.filter.locked.instance-game-version.title": {
+    "message": "ゲームバージョンはインスタンスによって指定されています"
+  },
+  "search.filter.locked.instance-loader.title": {
+    "message": "ローダーはインスタンスによって指定されています"
+  },
+  "search.filter.locked.instance.sync": {
+    "message": "インスタンスと同期"
+  },
+  "search.filter.locked.server-environment.title": {
+    "message": "サーバーインスタンスに追加できるのはクライアント側の Mod のみです"
+  },
+  "settings.sidebar.label.account": {
+    "message": "アカウント"
+  },
+  "settings.sidebar.label.display": {
+    "message": "表示"
+  }
+}

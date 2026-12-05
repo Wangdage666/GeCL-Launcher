@@ -191,6 +191,8 @@ async function createShortcut() {
 }
 
 const messages = defineMessages({
+	backupWorld: { id: 'gecl.world-backup.backup-header', defaultMessage: '备份存档' },
+	restoreWorld: { id: 'gecl.world-backup.restore-header', defaultMessage: '恢复存档' },
 	shortcutCreated: {
 		id: 'instance.worlds.shortcut-created',
 		defaultMessage: 'Shortcut created',
@@ -395,7 +397,7 @@ const overflowOptions = computed((): ButtonMenuOption[] => [
 	},
 	{
 		id: 'backup',
-		label: '备份存档',
+		label: formatMessage(messages.backupWorld),
 		icon: FolderOpenIcon,
 		shown: props.supportsBackup,
 		disabled: props.playingInstance || props.startingInstance || locked.value,
@@ -403,7 +405,7 @@ const overflowOptions = computed((): ButtonMenuOption[] => [
 	},
 	{
 		id: 'restore',
-		label: '恢复存档',
+		label: formatMessage(messages.restoreWorld),
 		icon: UpdatedIcon,
 		shown: props.supportsBackup,
 		disabled: props.playingInstance || props.startingInstance || locked.value,

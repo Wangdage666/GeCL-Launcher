@@ -67,18 +67,30 @@ export const librarySortOptions = [
 ] as const
 
 export const libraryGroupOptions = [
-	{ value: 'Group', label: "自定义分组" },
-	{ value: "游戏版本类型", label: "游戏版本类型" },
+	{ value: 'Group', label: '自定义分组' },
+	{ value: '游戏版本类型', label: '游戏版本类型' },
 	{ value: 'Loader', label: 'Loader' },
-	{ value: 'Game version', label: "游戏版本" },
-	{ value: 'None', label: "不分组" },
+	{ value: 'Game version', label: '游戏版本' },
+	{ value: 'None', label: '不分组' },
 ] as const
 
-const libraryInstanceTypeLabels = {
-	custom: 'Custom',
-	modpack: 'Modpack',
-	server: 'Server',
-} as const
+const libraryInstanceTypeLabels = defineMessages({
+	custom: { id: 'gecl.library.instance-type.custom', defaultMessage: '自定义' },
+	modpack: { id: 'gecl.library.instance-type.modpack', defaultMessage: '整合包' },
+	server: { id: 'gecl.library.instance-type.server', defaultMessage: '服务器' },
+})
+
+const groupDragMessages = defineMessages({
+	alreadyInGroup: {
+		id: 'gecl.library.group-drag.already-in-group',
+		defaultMessage: '已在此分组中',
+	},
+	copyMany: {
+		id: 'gecl.library.group-drag.copy-many',
+		defaultMessage: '复制 {count} 个游戏版本到分组',
+	},
+	copyOne: { id: 'gecl.library.group-drag.copy-one', defaultMessage: '复制到分组' },
+})
 
 const libraryLoaderPriority: Record<string, number> = {
 	fabric: 0,
@@ -150,7 +162,7 @@ const instanceActionMessages = defineMessages({
 	},
 	editIcon: {
 		id: 'instance.settings.tabs.general.edit-icon',
-		defaultMessage: "编辑图标",
+		defaultMessage: '编辑图标',
 	},
 	selectIcon: {
 		id: 'instance.settings.tabs.general.edit-icon.select',
@@ -166,7 +178,7 @@ const instanceActionMessages = defineMessages({
 	},
 	editCreatedIcon: {
 		id: 'instance.settings.tabs.general.edit-icon.edit-created',
-		defaultMessage: "编辑图标",
+		defaultMessage: '编辑图标',
 	},
 	removeIcon: {
 		id: 'instance.settings.tabs.general.edit-icon.remove',
@@ -477,12 +489,12 @@ function createLibraryState(instances: Ref<GameInstance[]>) {
 		for (const instance of visibleInstances) {
 			const instanceGroupIds = getEffectiveInstanceGroupIds(instance)
 			switch (displayState.value.group) {
-				case "游戏版本类型":
+				case '游戏版本类型':
 					{
 						const instanceType = getInstanceType(instance)
 						addToGroup(
 							`Instance type:${instanceType}`,
-							libraryInstanceTypeLabels[instanceType],
+							formatMessage(libraryInstanceTypeLabels[instanceType]),
 							instance,
 						)
 					}
@@ -542,7 +554,7 @@ function createLibraryState(instances: Ref<GameInstance[]>) {
 			})
 		}
 
-		if (displayState.value.group === "游戏版本类型") {
+		if (displayState.value.group === '游戏版本类型') {
 			groups.sort((a, b) => a.key.localeCompare(b.key) || a.id.localeCompare(b.id))
 		}
 
@@ -689,17 +701,19 @@ function createLibraryState(instances: Ref<GameInstance[]>) {
 			const isSourceGroup =
 				normalizeInstanceGroupId(target) === activeInstanceGroupDrag.value?.fromGroup
 			if (!isSourceGroup && !dropState.canDrop && dropState.alreadyInGroup) {
-				return "已在此分组中"
+				return formatMessage(groupDragMessages.alreadyInGroup)
 			}
 			if (!dropState.canDrop || dropState.operation !== 'add') return
 
 			const count = new Set(
 				activeInstanceGroupDrag.value?.instances.map((selection) => selection.instanceId) ?? [],
 			).size
-			return count > 1 ? `Duplicate ${count} instances to group` : "复制到分组"
+			return count > 1
+				? formatMessage(groupDragMessages.copyMany, { count })
+				: formatMessage(groupDragMessages.copyOne)
 		}
 
-		if (isAddingInstanceToGroup.value) return "复制到分组"
+		if (isAddingInstanceToGroup.value) return formatMessage(groupDragMessages.copyOne)
 		return
 	})
 

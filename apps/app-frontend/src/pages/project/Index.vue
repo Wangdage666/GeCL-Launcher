@@ -133,21 +133,22 @@
 												: serverProjectSelected
 													? formatMessage(commonMessages.selectedLabel)
 													: instance
-														? '安装'
-														: '添加到游戏版本'
+														? formatMessage(messages.install)
+														: formatMessage(messages.addToInstance)
 								}}
 							</Button>
 							<Button
 								v-if="data.project_type === 'mod'"
-								aria-label="MC 百科"
+								:aria-label="formatMessage(messages.mcmod)"
 								native-type="button"
 								:loading="openingMcmod"
 								@click="openMcmod"
-								>{{ openingMcmod ? '查找中…' : 'MC 百科' }} <ExternalIcon
+								>{{ formatMessage(openingMcmod ? messages.mcmodSearching : messages.mcmod) }}
+								<ExternalIcon
 							/></Button>
 						</template>
 						<Button native-type="button" @click="openProjectInBrowser"
-							>官网 <ExternalIcon
+							>{{ formatMessage(messages.website) }} <ExternalIcon
 						/></Button>
 					</template>
 				</ProjectPageHeader>
@@ -319,7 +320,20 @@ const appSettings = useAppSettings()
 const { formatMessage } = useVIntl()
 
 const messages = defineMessages({
-	moreOptions: { id: 'app.project.more-options', defaultMessage: "更多选项" },
+	install: { id: 'gecl.curseforge.project.install', defaultMessage: '安装' },
+	addToInstance: {
+		id: 'gecl.curseforge.project.add-to-instance',
+		defaultMessage: '添加到游戏版本',
+	},
+	mcmod: { id: 'gecl.curseforge.project.mcmod', defaultMessage: 'MC 百科' },
+	mcmodSearching: { id: 'gecl.curseforge.project.mcmod-searching', defaultMessage: '查找中…' },
+	mcmodNotFound: {
+		id: 'gecl.curseforge.project.mcmod-not-found',
+		defaultMessage: '未找到对应的 MC 百科条目',
+	},
+	website: { id: 'gecl.curseforge.project.website', defaultMessage: '官网' },
+	loadFailed: { id: 'gecl.project.load-failed', defaultMessage: '项目加载失败' },
+	moreOptions: { id: 'app.project.more-options', defaultMessage: '更多选项' },
 	projectActionsLabel: { id: 'app.project.actions.label', defaultMessage: 'Project actions' },
 	descriptionTab: { id: 'app.project.tab.description', defaultMessage: 'Description' },
 	versionsTab: { id: 'app.project.tab.versions', defaultMessage: 'Versions' },
@@ -343,7 +357,7 @@ const messages = defineMessages({
 	},
 	switchVersion: {
 		id: 'app.project.install-button.switch-version',
-		defaultMessage: "切换版本",
+		defaultMessage: '切换版本',
 	},
 })
 
@@ -618,7 +632,7 @@ async function fetchProjectData() {
 	projectV3.value = projectV3Result
 
 	if (!project) {
-		handleError("项目加载失败")
+		handleError(formatMessage(messages.loadFailed))
 		return
 	}
 
@@ -857,18 +871,22 @@ const mcmodEntry = ref(/** @type {import('@/features/mcmod').McmodEntry | null} 
 const openingMcmod = ref(false)
 const mcmodError = ref('')
 let mcmodController = new AbortController()
-watch(() => data.value?.id, async (_id, _previous, onCleanup) => {
-	const project = data.value
-	mcmodEntry.value = null
-	mcmodError.value = ''
-	if (!project || project.project_type !== 'mod') return
-	const controller = new AbortController()
-	mcmodController = controller
-	onCleanup(() => controller.abort())
-	mcmodEntry.value = cachedMcmodEntry(project)
-	const entry = await resolveMcmod(project, controller.signal)
-	if (!controller.signal.aborted) mcmodEntry.value = entry
-}, { immediate: true })
+watch(
+	() => data.value?.id,
+	async (_id, _previous, onCleanup) => {
+		const project = data.value
+		mcmodEntry.value = null
+		mcmodError.value = ''
+		if (!project || project.project_type !== 'mod') return
+		const controller = new AbortController()
+		mcmodController = controller
+		onCleanup(() => controller.abort())
+		mcmodEntry.value = cachedMcmodEntry(project)
+		const entry = await resolveMcmod(project, controller.signal)
+		if (!controller.signal.aborted) mcmodEntry.value = entry
+	},
+	{ immediate: true },
+)
 async function openMcmod() {
 	const project = data.value
 	if (!project || openingMcmod.value) return
@@ -881,7 +899,7 @@ async function openMcmod() {
 			(await resolveMcmod(project, signal, { retryMissing: true, throwOnError: true }))
 		if (signal.aborted || data.value?.id !== project.id) return
 		if (!entry) {
-			mcmodError.value = '未找到对应的 MC 百科条目'
+			mcmodError.value = formatMessage(messages.mcmodNotFound)
 			return
 		}
 		mcmodEntry.value = entry

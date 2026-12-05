@@ -15,7 +15,8 @@
 				:color="createVersionButtonSecondary ? undefined : 'green'"
 				@click="openModal"
 			>
-				<PlusIcon /> 创建版本 </Button>
+				<PlusIcon /> {{ formatMessage(messages.createVersion) }}
+			</Button>
 
 			<Pagination
 				v-if="!openModal"
@@ -32,7 +33,8 @@
 		>
 			<span>
 				Showing {{ (currentPage - 1) * pageSize + 1 }} to
-				{{ Math.min(currentPage * pageSize, filteredVersions.length) }} ／ {{ filteredVersions.length }}
+				{{ Math.min(currentPage * pageSize, filteredVersions.length) }} ／
+				{{ filteredVersions.length }}
 			</span>
 
 			<Pagination
@@ -169,7 +171,7 @@
 			<div class="flex min-w-0 w-full max-w-[12rem] flex-wrap gap-1">
 				<template v-if="version.noModLoader">
 					<TagItem class="w-fit max-w-full truncate border !border-solid border-surface-5">
-						<span class="min-w-0 truncate">无模组加载器</span>
+						<span class="min-w-0 truncate">{{ formatMessage(geclUiMessages.noLoader) }}</span>
 					</TagItem>
 				</template>
 				<template v-else>
@@ -366,7 +368,9 @@
 								</template>
 							</FloatingMenu>
 							<template v-if="version.noModLoader">
-								<TagItem class="border !border-solid border-surface-5"> 无模组加载器 </TagItem>
+								<TagItem class="border !border-solid border-surface-5">
+									{{ formatMessage(geclUiMessages.noLoader) }}
+								</TagItem>
 							</template>
 							<template v-else>
 								<TagItem
@@ -493,6 +497,7 @@ import { useRelativeTime } from '../../composables'
 import { defineMessages, useVIntl } from '../../composables/i18n'
 import { formatTag } from '../../utils/tag-messages'
 import FloatingMenu from '../floating/FloatingMenu.vue'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 import { getEnvironmentFilterValue, getEnvironmentTags } from './settings/environment/environments'
 
 const { formatMessage } = useVIntl()
@@ -570,7 +575,7 @@ const versionColumns = computed<TableColumn<VersionTableColumn>[]>(() => {
 		},
 		{
 			key: 'gameVersions',
-			label: "游戏版本",
+			label: formatMessage(geclUiMessages.gameVersion),
 			cellClass: '!overflow-visible py-3 align-middle pr-2.5 min-w-0 max-w-[12rem]',
 		},
 		{
@@ -779,6 +784,7 @@ function updateQuery(newQueries: Record<string, string | string[] | undefined | 
 }
 
 const messages = defineMessages({
+	createVersion: { id: 'gecl.ui.project-versions.create', defaultMessage: '创建版本' },
 	withheld: {
 		id: 'project.versions.version.withheld',
 		defaultMessage: 'Withheld',

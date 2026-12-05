@@ -81,6 +81,7 @@ const fileMessages = defineMessages({
 	waiting: { id: 'app.file-download.waiting', defaultMessage: 'Waiting for the server…' },
 	canceling: { id: 'app.file-download.canceling', defaultMessage: 'Canceling download…' },
 	canceled: { id: 'app.action-bar.install.summary.canceled', defaultMessage: 'Canceled' },
+	downloadingFile: { id: 'gecl.download-manager.downloading-file', defaultMessage: '正在下载文件' },
 })
 
 const debugExportMessages = defineMessages({
@@ -202,7 +203,7 @@ export function useDownloadManager() {
 				canCancel: false,
 				title: bar.title ?? bar.bar_type?.file_name ?? '',
 				iconUrl: instances.value.get(bar.bar_type?.instance_id ?? '')?.icon ?? null,
-				text: bar.message ?? '正在下载文件',
+				text: bar.message ?? formatMessage(fileMessages.downloadingFile),
 				progress: Math.max(0, Math.min(1, fraction)),
 				overallProgress: Math.max(0, Math.min(1, fraction)),
 				progressLabel: total > 0 ? `${formatBytes(fraction * total)} / ${formatBytes(total)}` : '',
@@ -586,7 +587,10 @@ export function useDownloadManager() {
 			if (disposed) return
 			for (const [id, bar] of Object.entries(bars)) {
 				if (bar.bar_type?.type === 'content_download' && !finishedContentBars.has(id))
-					contentBars.value.set(id, { ...bar, message: '正在下载文件' })
+					contentBars.value.set(id, {
+						...bar,
+						message: formatMessage(fileMessages.downloadingFile),
+					})
 			}
 		} catch (error) {
 			reportError(error)
@@ -607,7 +611,7 @@ export function useDownloadManager() {
 		contentBars.value.set(id, {
 			...previous,
 			bar_type: event.event,
-			message: '正在下载文件',
+			message: formatMessage(fileMessages.downloadingFile),
 		})
 		if (!previous) void refreshContentBars()
 	})

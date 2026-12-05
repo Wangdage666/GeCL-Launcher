@@ -1,8 +1,15 @@
 <script setup lang="ts">
-import { Button, NewModal, ProgressBar } from '@modrinth/ui'
+import { Button, NewModal, ProgressBar, useVIntl } from '@modrinth/ui'
 import { onMounted, ref } from 'vue'
 
-import { downloadProgressLabel, INSTALLING_LABEL, useAppUpdate } from './use-app-update'
+import {
+	downloadProgressLabel,
+	installingLabel,
+	updateMessages,
+	useAppUpdate,
+} from './use-app-update'
+
+const { formatMessage } = useVIntl()
 
 const modal = ref<InstanceType<typeof NewModal>>()
 const {
@@ -38,7 +45,7 @@ async function dismiss() {
 <template>
 	<NewModal
 		ref="modal"
-		header="发现新版本"
+		:header="formatMessage(updateMessages.found)"
 		width="32rem"
 		:closable="phase === 'idle'"
 		:close-on-esc="phase === 'idle'"
@@ -46,7 +53,11 @@ async function dismiss() {
 		:before-hide="() => phase === 'idle'"
 	>
 		<div v-if="info" class="flex flex-col gap-3">
-			<p class="m-0 text-contrast">gecl {{ info.version }} 可用，当前 {{ info.current }}</p>
+			<p class="m-0 text-contrast">
+				{{
+					formatMessage(updateMessages.available, { version: info.version, current: info.current })
+				}}
+			</p>
 			<div
 				v-if="info.notes.trim() && phase === 'idle'"
 				class="max-h-48 overflow-y-auto whitespace-pre-wrap break-words text-sm"
@@ -59,21 +70,29 @@ async function dismiss() {
 				:max="Math.max(progress.total, 1)"
 				full-width
 				:label="
-					phase === 'installing' ? INSTALLING_LABEL : downloadProgressLabel(progress.done, progress.total)
+					phase === 'installing'
+						? installingLabel()
+						: downloadProgressLabel(progress.done, progress.total)
 				"
 			/>
 			<p v-if="error" role="alert" class="m-0 break-words text-red">{{ error }}</p>
 		</div>
 		<template #actions>
 			<div class="flex items-center justify-end gap-2">
-				<Button v-if="phase === 'idle'" type="quiet" class="mr-auto" @click="skip"
-					>跳过此版本</Button
-				>
+				<Button v-if="phase === 'idle'" type="quiet" class="mr-auto" @click="skip">{{
+					formatMessage(updateMessages.skip)
+				}}</Button>
 				<Button type="outlined" :disabled="phase === 'installing' || cancelling" @click="dismiss">{{
-					phase === 'downloading' ? (cancelling ? '正在取消…' : '取消') : '以后'
+					formatMessage(
+						phase === 'downloading'
+							? cancelling
+								? updateMessages.cancelling
+								: updateMessages.cancel
+							: updateMessages.later,
+					)
 				}}</Button>
 				<Button type="colored" color="brand" :disabled="phase !== 'idle'" @click="install">{{
-					error && phase === 'idle' ? '重试' : '更新'
+					formatMessage(error && phase === 'idle' ? updateMessages.retry : updateMessages.update)
 				}}</Button>
 			</div>
 		</template>

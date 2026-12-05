@@ -1,0 +1,5318 @@
+{
+  "app.action-bar.downloading-java": {
+    "message": "Downloading Java {version}"
+  },
+  "app.action-bar.downloading-update": {
+    "message": "Downloading update"
+  },
+  "app.action-bar.downloads": {
+    "message": "Downloads"
+  },
+  "app.action-bar.hide-downloads": {
+    "message": "Hide current downloads"
+  },
+  "app.action-bar.hide-more-running-instances": {
+    "message": "Hide more running instances"
+  },
+  "app.action-bar.install.copied-details": {
+    "message": "Copied"
+  },
+  "app.action-bar.install.copy-details": {
+    "message": "Copy details"
+  },
+  "app.action-bar.install.dismiss": {
+    "message": "Dismiss"
+  },
+  "app.action-bar.install.open-instance": {
+    "message": "Open instance"
+  },
+  "app.action-bar.install.retry": {
+    "message": "Retry"
+  },
+  "app.action-bar.install.summary.app-closing": {
+    "message": "Canceled because the app closed"
+  },
+  "app.action-bar.install.summary.bad-modpack-file": {
+    "message": "Couldn't read the modpack"
+  },
+  "app.action-bar.install.summary.canceled": {
+    "message": "Canceled"
+  },
+  "app.action-bar.install.summary.cleanup-incomplete": {
+    "message": "Couldn't finish cleaning up"
+  },
+  "app.action-bar.install.summary.content-download-failed": {
+    "message": "Couldn't download files"
+  },
+  "app.action-bar.install.summary.corrupt-download": {
+    "message": "The downloaded file is corrupted"
+  },
+  "app.action-bar.install.summary.could-not-save-files": {
+    "message": "Couldn't save files"
+  },
+  "app.action-bar.install.summary.download-failed": {
+    "message": "Couldn't finish the download"
+  },
+  "app.action-bar.install.summary.instance-error": {
+    "message": "Couldn't prepare the instance"
+  },
+  "app.action-bar.install.summary.invalid-file-path": {
+    "message": "Invalid file path"
+  },
+  "app.action-bar.install.summary.invalid-modpack": {
+    "message": "Invalid modpack data"
+  },
+  "app.action-bar.install.summary.invalid-modpack-files": {
+    "message": "The modpack files contain invalid metadata"
+  },
+  "app.action-bar.install.summary.java-setup-failed": {
+    "message": "Couldn't set up Java"
+  },
+  "app.action-bar.install.summary.loader-setup-failed": {
+    "message": "Loader setup failed"
+  },
+  "app.action-bar.install.summary.local-data-error": {
+    "message": "Couldn't update local data"
+  },
+  "app.action-bar.install.summary.minecraft-setup-failed": {
+    "message": "Minecraft setup failed"
+  },
+  "app.action-bar.install.summary.modrinth-unreachable": {
+    "message": "Couldn't reach Modrinth"
+  },
+  "app.action-bar.install.summary.no-write-permission": {
+    "message": "No write permission"
+  },
+  "app.action-bar.install.summary.pack-download-failed": {
+    "message": "Couldn't download the modpack"
+  },
+  "app.action-bar.install.summary.unexpected-error": {
+    "message": "Something went wrong"
+  },
+  "app.action-bar.install.unknown-instance": {
+    "message": "Unknown instance"
+  },
+  "app.action-bar.install.updating-shared-content": {
+    "message": "Updating shared content"
+  },
+  "app.action-bar.make-primary-instance": {
+    "message": "Make primary instance"
+  },
+  "app.action-bar.no-instances-running": {
+    "message": "No instances running"
+  },
+  "app.action-bar.offline": {
+    "message": "Offline"
+  },
+  "app.action-bar.primary-instance": {
+    "message": "Primary instance"
+  },
+  "app.action-bar.reload-to-update": {
+    "message": "Restart to finish updating"
+  },
+  "app.action-bar.show-downloads": {
+    "message": "Show current downloads"
+  },
+  "app.action-bar.show-more-running-instances": {
+    "message": "Show more running instances"
+  },
+  "app.action-bar.stop-instance": {
+    "message": "Stop instance"
+  },
+  "app.action-bar.update": {
+    "message": "Update"
+  },
+  "app.action-bar.view-active-downloads": {
+    "message": "View active downloads"
+  },
+  "app.action-bar.view-instance": {
+    "message": "View instance"
+  },
+  "app.action-bar.view-logs": {
+    "message": "View logs"
+  },
+  "app.appearance-settings.compact-mode.description": {
+    "message": "Show library instances in a compact row layout."
+  },
+  "app.appearance-settings.compact-mode.title": {
+    "message": "Compact mode"
+  },
+  "app.appearance-settings.default-landing-page.home": {
+    "message": "Home"
+  },
+  "app.appearance-settings.default-landing-page.library": {
+    "message": "Library"
+  },
+  "app.appearance-settings.hide-nametag.description": {
+    "message": "Hide your username on the player preview in the skin selector."
+  },
+  "app.appearance-settings.hide-nametag.title": {
+    "message": "Hide nametag"
+  },
+  "app.appearance-settings.minimize-launcher.description": {
+    "message": "Minimize gecl when the Minecraft process starts."
+  },
+  "app.appearance-settings.minimize-launcher.title": {
+    "message": "Minimize after launching"
+  },
+  "app.appearance-settings.show-play-time.description": {
+    "message": "Show how long you've played each instance."
+  },
+  "app.appearance-settings.show-play-time.title": {
+    "message": "Show play time"
+  },
+  "app.appearance-settings.skip-non-essential-warnings.description": {
+    "message": "Automatically skip low-risk confirmations, including reinstalling modpacks, routine content removal, bulk updates, unlinking modpacks and repair prompts. Dangerous warnings are still shown."
+  },
+  "app.appearance-settings.skip-non-essential-warnings.title": {
+    "message": "Skip non-essential warnings"
+  },
+  "app.appearance-settings.toggle-sidebar.description": {
+    "message": "Hide the right sidebar by default and add a button to show or hide it."
+  },
+  "app.appearance-settings.toggle-sidebar.title": {
+    "message": "Hide right sidebar"
+  },
+  "app.appearance-settings.unknown-pack-warning.description": {
+    "message": "Show a safety warning before installing a modpack (.mrpack) whose source can't be verified."
+  },
+  "app.appearance-settings.unknown-pack-warning.title": {
+    "message": "Warn me before installing unknown modpacks"
+  },
+  "app.auth-servers.unreachable.body": {
+    "message": "The Minecraft authentication servers may be unavailable right now. Check your internet connection and try again later."
+  },
+  "app.auth-servers.unreachable.header": {
+    "message": "Couldn't reach the authentication servers"
+  },
+  "app.behavior-settings.confirmations.title": {
+    "message": "Safety confirmations"
+  },
+  "app.behavior-settings.content.title": {
+    "message": "Home and content"
+  },
+  "app.behavior-settings.refocus-on-game-close.description": {
+    "message": "Bring gecl to the front after the game exits."
+  },
+  "app.behavior-settings.refocus-on-game-close.title": {
+    "message": "Show launcher when the game closes"
+  },
+  "app.behavior-settings.startup-and-navigation.title": {
+    "message": "Startup and navigation"
+  },
+  "app.behavior-settings.sync-across-devices.description": {
+    "message": "Use these behavior settings on every device you're signed in to. Turn this off to set them per device."
+  },
+  "app.behavior-settings.sync-across-devices.signed-out-tooltip": {
+    "message": "Cross-device sync isn't available in this version."
+  },
+  "app.behavior-settings.sync-across-devices.title": {
+    "message": "Sync behavior across devices"
+  },
+  "app.browse.add-servers-to-instance": {
+    "message": "Adding server to instance"
+  },
+  "app.browse.add-to-an-instance": {
+    "message": "Add to an instance"
+  },
+  "app.browse.add-to-instance": {
+    "message": "Add to instance"
+  },
+  "app.browse.add-to-instance-name": {
+    "message": "Add to {instanceName}"
+  },
+  "app.browse.added": {
+    "message": "Added"
+  },
+  "app.browse.already-added": {
+    "message": "Already added"
+  },
+  "app.browse.back-to-instance": {
+    "message": "Back to instance"
+  },
+  "app.browse.discover-project-type": {
+    "message": "Discover {projectType}"
+  },
+  "app.browse.discover-servers": {
+    "message": "Discover servers"
+  },
+  "app.browse.hide-added-servers": {
+    "message": "Hide added servers"
+  },
+  "app.browse.hide-installed-modpacks": {
+    "message": "Hide installed content"
+  },
+  "app.browse.project-actions.label": {
+    "message": "Project actions"
+  },
+  "app.browse.project-type.data-packs": {
+    "message": "Data packs"
+  },
+  "app.browse.project-type.modpacks": {
+    "message": "Modpacks"
+  },
+  "app.browse.project-type.mods": {
+    "message": "Mods"
+  },
+  "app.browse.project-type.resource-packs": {
+    "message": "Resource packs"
+  },
+  "app.browse.project-type.servers": {
+    "message": "Servers"
+  },
+  "app.browse.project-type.shaders": {
+    "message": "Shaders"
+  },
+  "app.browse.server-instance-content-warning": {
+    "message": "Adding content may stop you from joining this server. Everything you add will be removed when the server's managed content is updated."
+  },
+  "app.browse.server.installing": {
+    "message": "Installing"
+  },
+  "app.content-install.no-compatible-versions": {
+    "message": "No versions match {compatibilityLabel}. Choose a version if you still want to install it. Dependencies won't be installed automatically."
+  },
+  "app.content.desync-pack": {
+    "message": "Unsync"
+  },
+  "app.content.sync-data-packs-disabled": {
+    "message": "Turn on data pack syncing in the app settings first."
+  },
+  "app.content.sync-pack": {
+    "message": "Sync"
+  },
+  "app.content.sync-packs-override": {
+    "message": "Turn off the pack sync override in this instance's settings first."
+  },
+  "app.content.sync-resource-packs-disabled": {
+    "message": "Turn on resource pack syncing in the app settings first."
+  },
+  "app.debug-export.canceling": {
+    "message": "Canceling export…"
+  },
+  "app.debug-export.exporting": {
+    "message": "Exporting…"
+  },
+  "app.debug-export.finishing": {
+    "message": "Finishing…"
+  },
+  "app.debug-export.preparing": {
+    "message": "Preparing files…"
+  },
+  "app.download-manager.active": {
+    "message": "Active"
+  },
+  "app.download-manager.attention": {
+    "message": "Needs attention"
+  },
+  "app.download-manager.bulk-update-content": {
+    "message": "Updating {count, plural, one {# project} other {# projects}}"
+  },
+  "app.download-manager.cancel": {
+    "message": "Cancel install"
+  },
+  "app.download-manager.canceling": {
+    "message": "Canceling install…"
+  },
+  "app.download-manager.clear-all": {
+    "message": "Clear all"
+  },
+  "app.download-manager.clear-completed": {
+    "message": "Clear all completed tasks"
+  },
+  "app.download-manager.complete": {
+    "message": "Complete"
+  },
+  "app.download-manager.duplicated-instance": {
+    "message": "Duplicated instance"
+  },
+  "app.download-manager.empty": {
+    "message": "No install tasks"
+  },
+  "app.download-manager.estimated-rate": {
+    "message": "Estimated download speed"
+  },
+  "app.download-manager.eta": {
+    "message": "Estimated time remaining for this download"
+  },
+  "app.download-manager.hide": {
+    "message": "Hide install tasks"
+  },
+  "app.download-manager.imported-instance": {
+    "message": "Imported instance"
+  },
+  "app.download-manager.instance-installation": {
+    "message": "Instance installation"
+  },
+  "app.download-manager.modpack": {
+    "message": "Modpack"
+  },
+  "app.download-manager.modpack-installation": {
+    "message": "Modpack installation"
+  },
+  "app.download-manager.new-instance": {
+    "message": "New instance"
+  },
+  "app.download-manager.pause": {
+    "message": "Pause install"
+  },
+  "app.download-manager.paused": {
+    "message": "Paused"
+  },
+  "app.download-manager.remove": {
+    "message": "Remove from history"
+  },
+  "app.download-manager.resume": {
+    "message": "Resume install"
+  },
+  "app.download-manager.shared-instance": {
+    "message": "Shared instance"
+  },
+  "app.download-manager.shared-instance-update": {
+    "message": "Shared instance update"
+  },
+  "app.download-manager.show": {
+    "message": "Show install tasks"
+  },
+  "app.download-manager.tasks": {
+    "message": "Tasks"
+  },
+  "app.download-manager.title": {
+    "message": "Download manager"
+  },
+  "app.download-manager.verifying": {
+    "message": "Verifying"
+  },
+  "app.error.state-init.open-backups-folder": {
+    "message": "Open backups folder"
+  },
+  "app.export-modal.description-placeholder": {
+    "message": "Enter a modpack description…"
+  },
+  "app.export-modal.export-button": {
+    "message": "Export"
+  },
+  "app.export-modal.export-complete": {
+    "message": "Export complete"
+  },
+  "app.export-modal.export-complete-description": {
+    "message": "{name} was exported successfully."
+  },
+  "app.export-modal.header": {
+    "message": "Export modpack"
+  },
+  "app.export-modal.modpack-name-label": {
+    "message": "Modpack name"
+  },
+  "app.export-modal.modpack-name-placeholder": {
+    "message": "Modpack name"
+  },
+  "app.export-modal.version-number-label": {
+    "message": "Version number"
+  },
+  "app.export-modal.version-number-placeholder": {
+    "message": "1.0.0"
+  },
+  "app.file-download.canceling": {
+    "message": "Canceling download…"
+  },
+  "app.file-download.preparing": {
+    "message": "Preparing download…"
+  },
+  "app.file-download.waiting": {
+    "message": "Waiting for the server…"
+  },
+  "app.home.jump-back-in.actions.label": {
+    "message": "Instance actions"
+  },
+  "app.home.jump-back-in.instance-locked": {
+    "message": "This instance is locked"
+  },
+  "app.home.jump-back-in.instance-open": {
+    "message": "Instance is running"
+  },
+  "app.home.jump-back-in.more-options": {
+    "message": "More options"
+  },
+  "app.home.jump-back-in.never-played": {
+    "message": "Never played"
+  },
+  "app.home.jump-back-in.new-instance": {
+    "message": "New instance"
+  },
+  "app.home.jump-back-in.resize": {
+    "message": "Drag to resize"
+  },
+  "app.home.jump-back-in.title": {
+    "message": "Jump back in"
+  },
+  "app.home.jump-back-in.view-instance": {
+    "message": "View instance"
+  },
+  "app.install.phase.downloading_content": {
+    "message": "Downloading content"
+  },
+  "app.install.phase.downloading_minecraft": {
+    "message": "Downloading Minecraft"
+  },
+  "app.install.phase.downloading_pack_file": {
+    "message": "Downloading pack file"
+  },
+  "app.install.phase.extracting_overrides": {
+    "message": "Extracting overrides"
+  },
+  "app.install.phase.finalizing": {
+    "message": "Finishing up"
+  },
+  "app.install.phase.preparing_instance": {
+    "message": "Queued for install"
+  },
+  "app.install.phase.preparing_java": {
+    "message": "Preparing Java"
+  },
+  "app.install.phase.preparing_java.downloading": {
+    "message": "Downloading Java {version}"
+  },
+  "app.install.phase.preparing_java.extracting": {
+    "message": "Extracting Java {version}"
+  },
+  "app.install.phase.preparing_java.fetching-metadata": {
+    "message": "Fetching Java {version}"
+  },
+  "app.install.phase.preparing_java.resolving": {
+    "message": "Preparing Java {version}"
+  },
+  "app.install.phase.preparing_java.validating": {
+    "message": "Verifying Java {version}"
+  },
+  "app.install.phase.reading_pack_manifest": {
+    "message": "Reading modpack manifest"
+  },
+  "app.install.phase.resolving_loader": {
+    "message": "Resolving loader"
+  },
+  "app.install.phase.resolving_minecraft": {
+    "message": "Resolving Minecraft"
+  },
+  "app.install.phase.resolving_pack": {
+    "message": "Resolving content"
+  },
+  "app.install.phase.rolling_back": {
+    "message": "Rolling back"
+  },
+  "app.install.phase.running_loader_processors": {
+    "message": "Running loader processors"
+  },
+  "app.instance.action.add-content": {
+    "message": "Add content"
+  },
+  "app.instance.action.copy-path": {
+    "message": "Copy path"
+  },
+  "app.instance.action.edit": {
+    "message": "Edit"
+  },
+  "app.instance.action.open-folder": {
+    "message": "Open folder"
+  },
+  "app.instance.action.play": {
+    "message": "Play"
+  },
+  "app.instance.action.stop": {
+    "message": "Stop"
+  },
+  "app.instance.actions.label": {
+    "message": "Instance actions"
+  },
+  "app.instance.add-server.add": {
+    "message": "Add"
+  },
+  "app.instance.add-server.added": {
+    "message": "Added"
+  },
+  "app.instance.add-server.adding": {
+    "message": "Adding…"
+  },
+  "app.instance.add-server.cancel": {
+    "message": "Cancel"
+  },
+  "app.instance.add-server.compatibility-warning": {
+    "message": "This server may not be compatible with every instance."
+  },
+  "app.instance.add-server.search-placeholder": {
+    "message": "Search instances"
+  },
+  "app.instance.add-server.title": {
+    "message": "Add server to instance"
+  },
+  "app.instance.admonitions.shared-instance.added-label": {
+    "message": "Added"
+  },
+  "app.instance.admonitions.shared-instance.changes-body": {
+    "message": "Your local instance has changes that haven't been shared with other users yet."
+  },
+  "app.instance.admonitions.shared-instance.changes-header": {
+    "message": "Local changes not published yet"
+  },
+  "app.instance.admonitions.shared-instance.publish-button": {
+    "message": "Push update"
+  },
+  "app.instance.admonitions.shared-instance.publishing-button": {
+    "message": "Pushing…"
+  },
+  "app.instance.admonitions.shared-instance.removed-label": {
+    "message": "Removed"
+  },
+  "app.instance.admonitions.shared-instance.review-admonition-header": {
+    "message": "Push update"
+  },
+  "app.instance.admonitions.shared-instance.review-description": {
+    "message": "Preview the changes that will be synced to everyone using this instance."
+  },
+  "app.instance.admonitions.shared-instance.review-header": {
+    "message": "Review changes"
+  },
+  "app.instance.admonitions.shared-instance.reviewing-button": {
+    "message": "Reviewing…"
+  },
+  "app.instance.confirm-delete.admonition-body": {
+    "message": "All data in your instance will be permanently deleted, including your worlds, configs and all installed content."
+  },
+  "app.instance.confirm-delete.admonition-header": {
+    "message": "This can't be undone"
+  },
+  "app.instance.confirm-delete.bulk-admonition-body": {
+    "message": "The worlds, configs and other installed content in these {count} instances will be permanently deleted."
+  },
+  "app.instance.confirm-delete.bulk-delete-button": {
+    "message": "Delete {count} instances"
+  },
+  "app.instance.confirm-delete.bulk-header": {
+    "message": "Delete {count} instances"
+  },
+  "app.instance.confirm-delete.delete-button": {
+    "message": "Delete instance"
+  },
+  "app.instance.confirm-delete.header": {
+    "message": "Delete instance"
+  },
+  "app.instance.confirm-delete.instances-label": {
+    "message": "{count, plural, one {Instance ({count})} other {Instances ({count})}}"
+  },
+  "app.instance.content.managed-content.modpack-header": {
+    "message": "Modpack content"
+  },
+  "app.instance.content.managed-content.shared-header": {
+    "message": "Shared content"
+  },
+  "app.instance.modpack-already-installed.body": {
+    "message": "This modpack is already installed in the instance <bold>{instanceName}</bold>. Are you sure you want to install it again?"
+  },
+  "app.instance.modpack-already-installed.create": {
+    "message": "Create"
+  },
+  "app.instance.modpack-already-installed.header": {
+    "message": "Modpack already installed"
+  },
+  "app.instance.modpack-already-installed.instance": {
+    "message": "Instance"
+  },
+  "app.instance.mods.content-type-project": {
+    "message": "Project"
+  },
+  "app.instance.mods.freeze-content": {
+    "message": "Freeze versions"
+  },
+  "app.instance.mods.locked-content": {
+    "message": "Content in a locked instance can't be changed."
+  },
+  "app.instance.mods.project-was-added": {
+    "message": "Added \"{name}\""
+  },
+  "app.instance.mods.projects-were-added": {
+    "message": "Added {count} projects"
+  },
+  "app.instance.mods.share-text": {
+    "message": "Check out the projects I'm using in my modpack!"
+  },
+  "app.instance.mods.share-title": {
+    "message": "Share modpack content"
+  },
+  "app.instance.mods.successfully-uploaded": {
+    "message": "Uploaded successfully"
+  },
+  "app.instance.mods.unfreeze-content": {
+    "message": "Unfreeze versions"
+  },
+  "app.instance.navigation.back-to-instance": {
+    "message": "Back to instance"
+  },
+  "app.instance.shared-instance-wrong-account.fallback-username": {
+    "message": "the linked account"
+  },
+  "app.instance.shared-instance-wrong-account.owner-admonition-body-v2": {
+    "message": "to manage this shared instance. Otherwise you won't be able to push updates to other users."
+  },
+  "app.instance.shared-instance-wrong-account.sign-in-as-label": {
+    "message": "Sign in as"
+  },
+  "app.instance.shared-instance-wrong-account.signed-out-header": {
+    "message": "You need to sign in to Modrinth"
+  },
+  "app.instance.shared-instance-wrong-account.user-admonition-body-v2": {
+    "message": "to receive updates for this shared instance."
+  },
+  "app.instance.shared-instance-wrong-account.warning-header": {
+    "message": "You're signed in to the wrong Modrinth account"
+  },
+  "app.instance.shortcut.created": {
+    "message": "Shortcut created"
+  },
+  "app.instance.shortcut.creation-error": {
+    "message": "Couldn't create shortcut"
+  },
+  "app.instance.tab.content": {
+    "message": "Content"
+  },
+  "app.instance.tab.files": {
+    "message": "Files"
+  },
+  "app.instance.tab.logs": {
+    "message": "Logs"
+  },
+  "app.instance.tab.screenshots": {
+    "message": "Screenshots"
+  },
+  "app.instance.tab.share": {
+    "message": "Share"
+  },
+  "app.instance.tab.worlds": {
+    "message": "Worlds"
+  },
+  "app.instance.worlds.add-server": {
+    "message": "Add server"
+  },
+  "app.instance.worlds.browse-servers": {
+    "message": "Browse servers"
+  },
+  "app.instance.worlds.delete-world-modal.delete-button": {
+    "message": "Delete world"
+  },
+  "app.instance.worlds.delete-world-modal.title": {
+    "message": "Delete world"
+  },
+  "app.instance.worlds.delete-world-modal.warning-body": {
+    "message": "This world will be permanently deleted. This can't be undone."
+  },
+  "app.instance.worlds.delete-world-modal.warning-header": {
+    "message": "Deleting {name}"
+  },
+  "app.instance.worlds.filter-modded": {
+    "message": "Modded"
+  },
+  "app.instance.worlds.filter-offline": {
+    "message": "Offline"
+  },
+  "app.instance.worlds.filter-online": {
+    "message": "Online"
+  },
+  "app.instance.worlds.filter-vanilla": {
+    "message": "Vanilla"
+  },
+  "app.instance.worlds.no-worlds-description": {
+    "message": "Add a server or browse to get started"
+  },
+  "app.instance.worlds.no-worlds-heading": {
+    "message": "No servers or worlds added"
+  },
+  "app.instance.worlds.refreshing": {
+    "message": "Refreshing…"
+  },
+  "app.instance.worlds.remove-server-modal.remove-button": {
+    "message": "Remove server"
+  },
+  "app.instance.worlds.remove-server-modal.remove-everywhere": {
+    "message": "Remove everywhere"
+  },
+  "app.instance.worlds.remove-server-modal.remove-here": {
+    "message": "Remove here"
+  },
+  "app.instance.worlds.remove-server-modal.synced-description": {
+    "message": "You can remove it from this instance or from every synced instance. Removing it only here enables an override, and this instance will stop receiving synced server changes."
+  },
+  "app.instance.worlds.remove-server-modal.synced-header": {
+    "message": "This server is synced"
+  },
+  "app.instance.worlds.remove-server-modal.title": {
+    "message": "Remove server"
+  },
+  "app.instance.worlds.remove-server-modal.warning-body": {
+    "message": "This server will be removed from your server list, including the in-game one. You can add it back later if you remember the address."
+  },
+  "app.instance.worlds.remove-server-modal.warning-header": {
+    "message": "Removing {name}"
+  },
+  "app.instance.worlds.search-worlds-placeholder": {
+    "message": "Search {count} worlds…"
+  },
+  "app.java-detection.cancel": {
+    "message": "Cancel"
+  },
+  "app.java-detection.columns.actions": {
+    "message": "Actions"
+  },
+  "app.java-detection.columns.path": {
+    "message": "Path"
+  },
+  "app.java-detection.columns.version": {
+    "message": "Version"
+  },
+  "app.java-detection.no-installations-found": {
+    "message": "No Java installations found."
+  },
+  "app.java-detection.select": {
+    "message": "Select"
+  },
+  "app.java-detection.selected": {
+    "message": "Selected"
+  },
+  "app.java-detection.title": {
+    "message": "Select Java installation"
+  },
+  "app.java-selector.already-installed": {
+    "message": "Installed"
+  },
+  "app.java-selector.browse": {
+    "message": "Browse"
+  },
+  "app.java-selector.detect": {
+    "message": "Detect"
+  },
+  "app.java-selector.install-recommended": {
+    "message": "Install recommended"
+  },
+  "app.java-selector.installing": {
+    "message": "Installing…"
+  },
+  "app.java-selector.path.placeholder": {
+    "message": "/path/to/java"
+  },
+  "app.java-selector.test-installation": {
+    "message": "Test"
+  },
+  "app.library.actions.label": {
+    "message": "Library actions"
+  },
+  "app.library.context-menu.create-instance": {
+    "message": "Create instance"
+  },
+  "app.library.filter.add": {
+    "message": "Add filter"
+  },
+  "app.library.filter.clear": {
+    "message": "Clear filters"
+  },
+  "app.library.filter.game-version": {
+    "message": "Game version"
+  },
+  "app.library.filter.instance-type": {
+    "message": "Instance type"
+  },
+  "app.library.filter.instance-type.custom": {
+    "message": "Custom"
+  },
+  "app.library.filter.instance-type.modpack": {
+    "message": "Modpack"
+  },
+  "app.library.filter.instance-type.server": {
+    "message": "Server"
+  },
+  "app.library.filter.label": {
+    "message": "Filters"
+  },
+  "app.library.filter.loader": {
+    "message": "Mod loader"
+  },
+  "app.library.group-by.custom-group": {
+    "message": "Custom group"
+  },
+  "app.library.group-by.game-version": {
+    "message": "Game version"
+  },
+  "app.library.group-by.instance-type": {
+    "message": "Instance type"
+  },
+  "app.library.group-by.label": {
+    "message": "Group by"
+  },
+  "app.library.group-by.loader": {
+    "message": "Loader"
+  },
+  "app.library.group-by.none": {
+    "message": "None"
+  },
+  "app.library.group.actions.label": {
+    "message": "Group actions"
+  },
+  "app.library.group.collapse": {
+    "message": "Collapse group"
+  },
+  "app.library.group.context-menu.add-to-group": {
+    "message": "Add instances to group"
+  },
+  "app.library.group.create": {
+    "message": "Create group"
+  },
+  "app.library.group.create.cancel": {
+    "message": "Cancel"
+  },
+  "app.library.group.delete": {
+    "message": "Delete group"
+  },
+  "app.library.group.delete-description": {
+    "message": "Instances in this group will be ungrouped."
+  },
+  "app.library.group.edit-name": {
+    "message": "Edit group name"
+  },
+  "app.library.group.empty": {
+    "message": "Drag instances here to add them."
+  },
+  "app.library.group.expand": {
+    "message": "Expand group"
+  },
+  "app.library.group.favorites": {
+    "message": "Favorites"
+  },
+  "app.library.group.instance.add": {
+    "message": "Add"
+  },
+  "app.library.group.instance.added": {
+    "message": "Added"
+  },
+  "app.library.group.instances-modal.add": {
+    "message": "Add"
+  },
+  "app.library.group.instances-modal.added": {
+    "message": "Added"
+  },
+  "app.library.group.instances-modal.no-instances-found": {
+    "message": "No instances match your search"
+  },
+  "app.library.group.instances-modal.search-placeholder": {
+    "message": "Search instances"
+  },
+  "app.library.group.instances-modal.title": {
+    "message": "Add instances to \"{groupName}\""
+  },
+  "app.library.group.move-down": {
+    "message": "Move group down"
+  },
+  "app.library.group.move-up": {
+    "message": "Move group up"
+  },
+  "app.library.group.name": {
+    "message": "Group name"
+  },
+  "app.library.group.name-empty": {
+    "message": "Group name can't be empty."
+  },
+  "app.library.group.name-placeholder": {
+    "message": "Enter a group name"
+  },
+  "app.library.group.name-reserved": {
+    "message": "\"None\" is reserved and can't be used as a group name."
+  },
+  "app.library.group.name-too-long": {
+    "message": "Group names can't be longer than {maxLength} characters."
+  },
+  "app.library.group.new": {
+    "message": "New group"
+  },
+  "app.library.group.no-instances-found": {
+    "message": "No instances found"
+  },
+  "app.library.group.rename-failed": {
+    "message": "Couldn't rename group"
+  },
+  "app.library.group.search-instance": {
+    "message": "Search instances"
+  },
+  "app.library.group.ungrouped": {
+    "message": "Ungrouped"
+  },
+  "app.library.group.unknown": {
+    "message": "Unknown group"
+  },
+  "app.library.instance.action.add-content": {
+    "message": "Add content"
+  },
+  "app.library.instance.action.add-to-favorites": {
+    "message": "Add to favorites"
+  },
+  "app.library.instance.action.copy-path": {
+    "message": "Copy path"
+  },
+  "app.library.instance.action.delete": {
+    "message": "Delete"
+  },
+  "app.library.instance.action.duplicate": {
+    "message": "Duplicate instance"
+  },
+  "app.library.instance.action.open-folder": {
+    "message": "Open folder"
+  },
+  "app.library.instance.action.play": {
+    "message": "Play"
+  },
+  "app.library.instance.action.remove-from-favorites": {
+    "message": "Remove from favorites"
+  },
+  "app.library.instance.action.remove-from-group": {
+    "message": "Remove from group"
+  },
+  "app.library.instance.action.stop": {
+    "message": "Stop"
+  },
+  "app.library.instance.action.view-instance": {
+    "message": "View instance"
+  },
+  "app.library.instance.actions.label": {
+    "message": "Instance actions"
+  },
+  "app.library.instance.deselect": {
+    "message": "Deselect instance"
+  },
+  "app.library.instance.deselect-with-name": {
+    "message": "Deselect {name}"
+  },
+  "app.library.instance.installing": {
+    "message": "Installing…"
+  },
+  "app.library.instance.loading": {
+    "message": "Loading instance…"
+  },
+  "app.library.instance.new": {
+    "message": "Create instance"
+  },
+  "app.library.instance.open-with-name": {
+    "message": "Open {name}"
+  },
+  "app.library.instance.play": {
+    "message": "Play"
+  },
+  "app.library.instance.repair": {
+    "message": "Repair"
+  },
+  "app.library.instance.select": {
+    "message": "Select instance"
+  },
+  "app.library.instance.select-with-name": {
+    "message": "Select {name}"
+  },
+  "app.library.instance.stop": {
+    "message": "Stop"
+  },
+  "app.library.search.no-results.title": {
+    "message": "No instances match your search."
+  },
+  "app.library.search.placeholder": {
+    "message": "Search"
+  },
+  "app.library.selection.aria-label": {
+    "message": "Selected instances"
+  },
+  "app.library.selection.deleting": {
+    "message": "Delete selected instances"
+  },
+  "app.library.selection.new-group": {
+    "message": "New group"
+  },
+  "app.library.selection.remove-from-group": {
+    "message": "Remove from group"
+  },
+  "app.library.selection.selected-count": {
+    "message": "{count} selected"
+  },
+  "app.library.sort.date-created": {
+    "message": "Date created"
+  },
+  "app.library.sort.date-modified": {
+    "message": "Date modified"
+  },
+  "app.library.sort.game-version": {
+    "message": "Game version"
+  },
+  "app.library.sort.hours-played": {
+    "message": "Hours played"
+  },
+  "app.library.sort.label": {
+    "message": "Sort by"
+  },
+  "app.library.sort.last-played": {
+    "message": "Last played"
+  },
+  "app.library.sort.loader": {
+    "message": "Loader"
+  },
+  "app.library.sort.name": {
+    "message": "Name"
+  },
+  "app.library.title": {
+    "message": "Library"
+  },
+  "app.modal.install-to-play.additional-context": {
+    "message": "Additional context"
+  },
+  "app.modal.install-to-play.additional-context-placeholder": {
+    "message": "Include links and images if needed"
+  },
+  "app.modal.install-to-play.block-user": {
+    "message": "Block this user"
+  },
+  "app.modal.install-to-play.content-you-are-reporting": {
+    "message": "Instance you're reporting"
+  },
+  "app.modal.install-to-play.delete-instance": {
+    "message": "Delete instance"
+  },
+  "app.modal.install-to-play.external-files-dont-install": {
+    "message": "Don't install"
+  },
+  "app.modal.install-to-play.header": {
+    "message": "Install to play"
+  },
+  "app.modal.install-to-play.install-anyway": {
+    "message": "Install anyway"
+  },
+  "app.modal.install-to-play.install-button": {
+    "message": "Install"
+  },
+  "app.modal.install-to-play.invite-warning": {
+    "message": "This invite was created by another Modrinth user, not by Modrinth. Only accept invites from people you trust."
+  },
+  "app.modal.install-to-play.invite-warning-with-creator": {
+    "message": "This invite was created by <creator>{username}</creator>, not by Modrinth. Only accept invites from people you trust."
+  },
+  "app.modal.install-to-play.managed-content.modpack-header": {
+    "message": "Modpack content"
+  },
+  "app.modal.install-to-play.mod-count": {
+    "message": "{count, plural, one {# mod} other {# mods}}"
+  },
+  "app.modal.install-to-play.report-description": {
+    "message": "Use this form to report instances that break our <rules-link>rules</rules-link> or <terms-link>terms of use</terms-link>."
+  },
+  "app.modal.install-to-play.report-image-invalid-type": {
+    "message": "Unsupported image format"
+  },
+  "app.modal.install-to-play.report-image-too-large": {
+    "message": "File is larger than the 1 MiB limit"
+  },
+  "app.modal.install-to-play.report-legal-claims": {
+    "message": "For DMCA notices or other legal claims, see our <copyright-link>copyright policy</copyright-link>."
+  },
+  "app.modal.install-to-play.report-reason": {
+    "message": "Which rule does this instance break?"
+  },
+  "app.modal.install-to-play.report-shared-instance-header": {
+    "message": "Report shared instance"
+  },
+  "app.modal.install-to-play.report-submitted": {
+    "message": "Report submitted"
+  },
+  "app.modal.install-to-play.report-support-and-bugs": {
+    "message": "For help, contact our <support-link>support team</support-link>. To report a bug, open a <github-link>bug report on GitHub</github-link>."
+  },
+  "app.modal.install-to-play.reviewed-files": {
+    "message": "Files not published on Modrinth haven't been reviewed."
+  },
+  "app.modal.install-to-play.shared-instance": {
+    "message": "Shared instance"
+  },
+  "app.modal.install-to-play.shared-instance-content": {
+    "message": "Shared instance content"
+  },
+  "app.modal.install-to-play.shared-instance-unknown-files-description": {
+    "message": "This instance contains files that aren't on Modrinth. We strongly recommend only installing files from sources you trust."
+  },
+  "app.modal.install-to-play.unavailable-description": {
+    "message": "The modpack version this server uses can't be downloaded right now. It may have been unpublished or be under review. Try again later or contact the server owner."
+  },
+  "app.modal.install-to-play.unavailable-header": {
+    "message": "Server modpack unavailable"
+  },
+  "app.modal.install-to-play.unknown-files-description": {
+    "message": "This modpack contains files that aren't published on Modrinth. We strongly recommend only installing files from sources you trust."
+  },
+  "app.modal.install-to-play.unknown-files-warning": {
+    "message": "Unknown files warning"
+  },
+  "app.modal.install-to-play.unrecognized-files": {
+    "message": "Unrecognized files"
+  },
+  "app.modal.install-to-play.user-blocked": {
+    "message": "User blocked"
+  },
+  "app.modal.install-to-play.view-contents": {
+    "message": "View contents"
+  },
+  "app.modal.update-to-play.header": {
+    "message": "Update to play"
+  },
+  "app.modal.update-to-play.removed": {
+    "message": "Removed"
+  },
+  "app.modal.update-to-play.server-modpack-unknown-files-description": {
+    "message": "Some of this server's mods aren't on Modrinth. We strongly recommend only installing files from sources you trust."
+  },
+  "app.modal.update-to-play.shared-instance-added-label": {
+    "message": "Added"
+  },
+  "app.modal.update-to-play.shared-instance-removed-label": {
+    "message": "Removed"
+  },
+  "app.modal.update-to-play.shared-instance-unknown-files-description": {
+    "message": "This shared instance contains files that aren't on Modrinth. We strongly recommend only installing files from sources you trust."
+  },
+  "app.modal.update-to-play.update-required": {
+    "message": "Update required"
+  },
+  "app.modal.update-to-play.update-required-description": {
+    "message": "{name} needs an update before you can play. Update to the latest version, then launch the game."
+  },
+  "app.nav.add-account": {
+    "message": "Add account"
+  },
+  "app.nav.create-new-instance": {
+    "message": "Create instance"
+  },
+  "app.nav.home": {
+    "message": "Home"
+  },
+  "app.nav.loading-profile": {
+    "message": "Loading profile…"
+  },
+  "app.nav.remove-account": {
+    "message": "Remove account"
+  },
+  "app.nav.screenshots": {
+    "message": "Screenshots"
+  },
+  "app.nav.switch-account": {
+    "message": "Switch account"
+  },
+  "app.nav.view-profile": {
+    "message": "View profile"
+  },
+  "app.navigation.go-back": {
+    "message": "Go back"
+  },
+  "app.navigation.go-forward": {
+    "message": "Go forward"
+  },
+  "app.navigation.home": {
+    "message": "Home"
+  },
+  "app.navigation.next-image": {
+    "message": "Next image"
+  },
+  "app.notification.warning": {
+    "message": "Warning"
+  },
+  "app.project.actions.label": {
+    "message": "Project actions"
+  },
+  "app.project.coming-soon": {
+    "message": "Coming soon"
+  },
+  "app.project.install-button.already-installed": {
+    "message": "This project is already installed"
+  },
+  "app.project.install-button.switch-version": {
+    "message": "Switch version"
+  },
+  "app.project.install-context.back-to-browse": {
+    "message": "Back to browse"
+  },
+  "app.project.install-context.back-to-instance": {
+    "message": "Back to instance"
+  },
+  "app.project.load-error": {
+    "message": "Couldn't load this project's data."
+  },
+  "app.project.more-options": {
+    "message": "More options"
+  },
+  "app.project.tab.description": {
+    "message": "Description"
+  },
+  "app.project.tab.gallery": {
+    "message": "Gallery"
+  },
+  "app.project.tab.versions": {
+    "message": "Versions"
+  },
+  "app.project.version.all-versions": {
+    "message": "All versions"
+  },
+  "app.project.version.download-in-browser": {
+    "message": "Download in browser"
+  },
+  "app.project.version.installing": {
+    "message": "Installing"
+  },
+  "app.project.versions.already-installed": {
+    "message": "Installed"
+  },
+  "app.quick-instance-switcher.actions.label": {
+    "message": "Instance actions"
+  },
+  "app.quick-instance-switcher.drag-show-tooltip": {
+    "message": "Drag to show recent instances"
+  },
+  "app.quick-instance-switcher.drag-tooltip": {
+    "message": "Drag to resize"
+  },
+  "app.quick-instance-switcher.instance-locked": {
+    "message": "This instance is locked"
+  },
+  "app.quick-instance-switcher.title": {
+    "message": "Recent instances"
+  },
+  "app.quick-instance-switcher.view-instance": {
+    "message": "View instance"
+  },
+  "app.restarting": {
+    "message": "Restarting…"
+  },
+  "app.screenshots.copied": {
+    "message": "Copied"
+  },
+  "app.screenshots.copy": {
+    "message": "Copy image"
+  },
+  "app.screenshots.delete-description": {
+    "message": "Are you sure you want to permanently delete {name}? This can't be undone."
+  },
+  "app.screenshots.delete-success": {
+    "message": "Screenshot deleted"
+  },
+  "app.screenshots.delete-title": {
+    "message": "Delete screenshot"
+  },
+  "app.screenshots.deselect": {
+    "message": "Deselect {name}"
+  },
+  "app.screenshots.edit": {
+    "message": "Edit screenshot"
+  },
+  "app.screenshots.empty-description": {
+    "message": "Screenshots you take in game will show up here."
+  },
+  "app.screenshots.empty-heading": {
+    "message": "No screenshots yet"
+  },
+  "app.screenshots.error-heading": {
+    "message": "Couldn't load screenshots"
+  },
+  "app.screenshots.go-to-instance": {
+    "message": "Go to instance"
+  },
+  "app.screenshots.group-by": {
+    "message": "Group by"
+  },
+  "app.screenshots.group.all-screenshots": {
+    "message": "All screenshots"
+  },
+  "app.screenshots.group.collapse": {
+    "message": "Collapse group"
+  },
+  "app.screenshots.group.custom": {
+    "message": "Custom groups"
+  },
+  "app.screenshots.group.date": {
+    "message": "Date"
+  },
+  "app.screenshots.group.delete": {
+    "message": "Delete group"
+  },
+  "app.screenshots.group.delete-description": {
+    "message": "Screenshots in this group will be ungrouped."
+  },
+  "app.screenshots.group.edit": {
+    "message": "Edit group name"
+  },
+  "app.screenshots.group.empty": {
+    "message": "Drop files here to add screenshots."
+  },
+  "app.screenshots.group.expand": {
+    "message": "Expand group"
+  },
+  "app.screenshots.group.instance": {
+    "message": "Instance"
+  },
+  "app.screenshots.group.new": {
+    "message": "New group"
+  },
+  "app.screenshots.group.none": {
+    "message": "None"
+  },
+  "app.screenshots.group.this-month": {
+    "message": "This month"
+  },
+  "app.screenshots.group.this-week": {
+    "message": "This week"
+  },
+  "app.screenshots.group.today": {
+    "message": "Today"
+  },
+  "app.screenshots.group.ungrouped": {
+    "message": "Ungrouped"
+  },
+  "app.screenshots.group.yesterday": {
+    "message": "Yesterday"
+  },
+  "app.screenshots.heading": {
+    "message": "Screenshots"
+  },
+  "app.screenshots.more-actions": {
+    "message": "More actions"
+  },
+  "app.screenshots.no-results-description": {
+    "message": "Try changing your search or filters."
+  },
+  "app.screenshots.no-results-heading": {
+    "message": "No matching screenshots"
+  },
+  "app.screenshots.preview.instance-and-date": {
+    "message": "{instance} · {date}"
+  },
+  "app.screenshots.search": {
+    "message": "Search"
+  },
+  "app.screenshots.select": {
+    "message": "Select {name}"
+  },
+  "app.screenshots.selection.aria-label": {
+    "message": "Selected screenshots"
+  },
+  "app.screenshots.selection.delete-description": {
+    "message": "Are you sure you want to delete {count, plural, one {# screenshot} other {# screenshots}}? This can't be undone."
+  },
+  "app.screenshots.selection.delete-success": {
+    "message": "Deleted {count, plural, one {# screenshot} other {# screenshots}}"
+  },
+  "app.screenshots.selection.delete-title": {
+    "message": "Delete screenshots"
+  },
+  "app.screenshots.selection.export-zip": {
+    "message": "Export as ZIP"
+  },
+  "app.screenshots.selection.global-export-filename": {
+    "message": "Modrinth screenshots.zip"
+  },
+  "app.screenshots.selection.instance-export-filename": {
+    "message": "{instance} screenshots.zip"
+  },
+  "app.screenshots.selection.remove-from-group": {
+    "message": "Remove from group"
+  },
+  "app.screenshots.selection.selected-count": {
+    "message": "{count} selected"
+  },
+  "app.screenshots.selection.zip-archive": {
+    "message": "ZIP archive"
+  },
+  "app.screenshots.show-in-folder": {
+    "message": "Show in folder"
+  },
+  "app.screenshots.sort-by": {
+    "message": "Sort by"
+  },
+  "app.screenshots.sort.name": {
+    "message": "Name"
+  },
+  "app.screenshots.sort.newest": {
+    "message": "Newest"
+  },
+  "app.screenshots.sort.oldest": {
+    "message": "Oldest"
+  },
+  "app.settings.app-version": {
+    "message": "gecl {version}"
+  },
+  "app.settings.default-instance-options.environment-variables.description": {
+    "message": "Environment variables set when launching an instance."
+  },
+  "app.settings.default-instance-options.environment-variables.placeholder": {
+    "message": "Enter environment variables…"
+  },
+  "app.settings.default-instance-options.environment-variables.title": {
+    "message": "Environment variables"
+  },
+  "app.settings.default-instance-options.fullscreen.description": {
+    "message": "Launch instances in fullscreen by updating their options.txt file."
+  },
+  "app.settings.default-instance-options.fullscreen.title": {
+    "message": "Fullscreen"
+  },
+  "app.settings.default-instance-options.height.description": {
+    "message": "The height of the game window when launched."
+  },
+  "app.settings.default-instance-options.height.placeholder": {
+    "message": "Enter height…"
+  },
+  "app.settings.default-instance-options.height.title": {
+    "message": "Height"
+  },
+  "app.settings.default-instance-options.java-arguments.description": {
+    "message": "Arguments passed to Java when launching an instance."
+  },
+  "app.settings.default-instance-options.java-arguments.placeholder": {
+    "message": "Enter Java arguments…"
+  },
+  "app.settings.default-instance-options.java-arguments.title": {
+    "message": "Java arguments"
+  },
+  "app.settings.default-instance-options.memory-allocation.description": {
+    "message": "The maximum memory each instance can use."
+  },
+  "app.settings.default-instance-options.memory-allocation.title": {
+    "message": "Memory allocation"
+  },
+  "app.settings.default-instance-options.post-exit-hook.description": {
+    "message": "Runs after the game closes."
+  },
+  "app.settings.default-instance-options.post-exit-hook.placeholder": {
+    "message": "Enter post-exit command…"
+  },
+  "app.settings.default-instance-options.post-exit-hook.title": {
+    "message": "Post-exit command"
+  },
+  "app.settings.default-instance-options.pre-launch-hook.description": {
+    "message": "Runs before the instance launches."
+  },
+  "app.settings.default-instance-options.pre-launch-hook.placeholder": {
+    "message": "Enter pre-launch command…"
+  },
+  "app.settings.default-instance-options.pre-launch-hook.title": {
+    "message": "Pre-launch command"
+  },
+  "app.settings.default-instance-options.width.description": {
+    "message": "The width of the game window when launched."
+  },
+  "app.settings.default-instance-options.width.placeholder": {
+    "message": "Enter width…"
+  },
+  "app.settings.default-instance-options.width.title": {
+    "message": "Width"
+  },
+  "app.settings.default-instance-options.wrapper-hook.description": {
+    "message": "A command that wraps the Minecraft launch process."
+  },
+  "app.settings.default-instance-options.wrapper-hook.placeholder": {
+    "message": "Enter wrapper command…"
+  },
+  "app.settings.default-instance-options.wrapper-hook.title": {
+    "message": "Wrapper command"
+  },
+  "app.settings.developer-mode-button.label": {
+    "message": "Toggle developer mode"
+  },
+  "app.settings.developer-mode-enabled": {
+    "message": "Developer mode is on."
+  },
+  "app.settings.downloading": {
+    "message": "Downloading v{version}"
+  },
+  "app.settings.game-options.category.accessibility.description": {
+    "message": "Accessibility preferences"
+  },
+  "app.settings.game-options.category.accessibility.label": {
+    "message": "Accessibility"
+  },
+  "app.settings.game-options.category.chat.description": {
+    "message": "Chat visibility and appearance"
+  },
+  "app.settings.game-options.category.chat.label": {
+    "message": "Chat"
+  },
+  "app.settings.game-options.category.controls.description": {
+    "message": "Mouse, movement and key binds"
+  },
+  "app.settings.game-options.category.controls.label": {
+    "message": "Controls"
+  },
+  "app.settings.game-options.category.custom.description": {
+    "message": "Settings added by mods"
+  },
+  "app.settings.game-options.category.custom.label": {
+    "message": "Custom settings"
+  },
+  "app.settings.game-options.category.language.description": {
+    "message": "Game language"
+  },
+  "app.settings.game-options.category.language.label": {
+    "message": "Language"
+  },
+  "app.settings.game-options.category.music-and-sound.description": {
+    "message": "Volume and audio preferences"
+  },
+  "app.settings.game-options.category.music-and-sound.label": {
+    "message": "Music & sounds"
+  },
+  "app.settings.game-options.category.online.description": {
+    "message": "Online and Realms preferences"
+  },
+  "app.settings.game-options.category.online.label": {
+    "message": "Online"
+  },
+  "app.settings.game-options.category.skin-customization.description": {
+    "message": "Skin layers and main hand"
+  },
+  "app.settings.game-options.category.skin-customization.label": {
+    "message": "Skin customization"
+  },
+  "app.settings.game-options.category.video.description": {
+    "message": "Camera and display settings"
+  },
+  "app.settings.game-options.category.video.label": {
+    "message": "Video"
+  },
+  "app.settings.game-options.choice.all": {
+    "message": "All"
+  },
+  "app.settings.game-options.choice.balanced": {
+    "message": "Balanced"
+  },
+  "app.settings.game-options.choice.by-player": {
+    "message": "By player"
+  },
+  "app.settings.game-options.choice.chat": {
+    "message": "Chat"
+  },
+  "app.settings.game-options.choice.commands-only": {
+    "message": "Commands only"
+  },
+  "app.settings.game-options.choice.constant": {
+    "message": "Constant"
+  },
+  "app.settings.game-options.choice.crosshair": {
+    "message": "Crosshair"
+  },
+  "app.settings.game-options.choice.custom": {
+    "message": "Custom"
+  },
+  "app.settings.game-options.choice.decreased": {
+    "message": "Decreased"
+  },
+  "app.settings.game-options.choice.default": {
+    "message": "Default"
+  },
+  "app.settings.game-options.choice.fabulous": {
+    "message": "Fabulous!"
+  },
+  "app.settings.game-options.choice.fancy": {
+    "message": "Fancy"
+  },
+  "app.settings.game-options.choice.far": {
+    "message": "Far"
+  },
+  "app.settings.game-options.choice.fast": {
+    "message": "Fast"
+  },
+  "app.settings.game-options.choice.frequent": {
+    "message": "Frequent"
+  },
+  "app.settings.game-options.choice.hidden": {
+    "message": "Hidden"
+  },
+  "app.settings.game-options.choice.hotbar": {
+    "message": "Hotbar"
+  },
+  "app.settings.game-options.choice.left": {
+    "message": "Left"
+  },
+  "app.settings.game-options.choice.limited": {
+    "message": "Limited"
+  },
+  "app.settings.game-options.choice.max-fps": {
+    "message": "Max FPS"
+  },
+  "app.settings.game-options.choice.maximum": {
+    "message": "Maximum"
+  },
+  "app.settings.game-options.choice.minimal": {
+    "message": "Minimal"
+  },
+  "app.settings.game-options.choice.minimum": {
+    "message": "Minimum"
+  },
+  "app.settings.game-options.choice.nearby": {
+    "message": "Nearby"
+  },
+  "app.settings.game-options.choice.never": {
+    "message": "Never"
+  },
+  "app.settings.game-options.choice.none": {
+    "message": "None"
+  },
+  "app.settings.game-options.choice.normal": {
+    "message": "Normal"
+  },
+  "app.settings.game-options.choice.off": {
+    "message": "Off"
+  },
+  "app.settings.game-options.choice.on": {
+    "message": "On"
+  },
+  "app.settings.game-options.choice.opengl": {
+    "message": "OpenGL"
+  },
+  "app.settings.game-options.choice.pause": {
+    "message": "Pause screen"
+  },
+  "app.settings.game-options.choice.pause-and-toast": {
+    "message": "Pause menu and toasts"
+  },
+  "app.settings.game-options.choice.power-saver": {
+    "message": "Power saver"
+  },
+  "app.settings.game-options.choice.right": {
+    "message": "Right"
+  },
+  "app.settings.game-options.choice.short": {
+    "message": "Short"
+  },
+  "app.settings.game-options.choice.shown": {
+    "message": "Shown"
+  },
+  "app.settings.game-options.choice.system": {
+    "message": "System"
+  },
+  "app.settings.game-options.choice.tiny": {
+    "message": "Tiny"
+  },
+  "app.settings.game-options.choice.vulkan": {
+    "message": "Vulkan"
+  },
+  "app.settings.game-options.choice.when-minimized": {
+    "message": "When minimized"
+  },
+  "app.settings.game-options.choice.while-afk": {
+    "message": "While AFK"
+  },
+  "app.settings.game-options.compatibility.none": {
+    "message": "Some of your instances can't use this setting"
+  },
+  "app.settings.game-options.compatibility.reason.launcher-controlled": {
+    "message": "This option is managed by the launcher's launch settings."
+  },
+  "app.settings.game-options.custom-value.placeholder": {
+    "message": "Enter a value"
+  },
+  "app.settings.game-options.keybind.assigned-status": {
+    "message": "{setting} is now bound to {binding}."
+  },
+  "app.settings.game-options.keybind.cancelled-status": {
+    "message": "Key bind change canceled."
+  },
+  "app.settings.game-options.keybind.change": {
+    "message": "{setting}: {binding}. Activate to change the key bind."
+  },
+  "app.settings.game-options.keybind.choose": {
+    "message": "Choose a key"
+  },
+  "app.settings.game-options.keybind.conflict-description": {
+    "message": "This is already used by {settings}."
+  },
+  "app.settings.game-options.keybind.key.arrow-down": {
+    "message": "Down arrow"
+  },
+  "app.settings.game-options.keybind.key.arrow-left": {
+    "message": "Left arrow"
+  },
+  "app.settings.game-options.keybind.key.arrow-right": {
+    "message": "Right arrow"
+  },
+  "app.settings.game-options.keybind.key.arrow-up": {
+    "message": "Up arrow"
+  },
+  "app.settings.game-options.keybind.key.backspace": {
+    "message": "Backspace"
+  },
+  "app.settings.game-options.keybind.key.caps-lock": {
+    "message": "Caps Lock"
+  },
+  "app.settings.game-options.keybind.key.delete": {
+    "message": "Delete"
+  },
+  "app.settings.game-options.keybind.key.end": {
+    "message": "End"
+  },
+  "app.settings.game-options.keybind.key.enter": {
+    "message": "Enter"
+  },
+  "app.settings.game-options.keybind.key.escape": {
+    "message": "Escape"
+  },
+  "app.settings.game-options.keybind.key.home": {
+    "message": "Home"
+  },
+  "app.settings.game-options.keybind.key.insert": {
+    "message": "Insert"
+  },
+  "app.settings.game-options.keybind.key.keypad-key": {
+    "message": "Keypad {key}"
+  },
+  "app.settings.game-options.keybind.key.left-alt": {
+    "message": "Left Alt"
+  },
+  "app.settings.game-options.keybind.key.left-command": {
+    "message": "Left Command"
+  },
+  "app.settings.game-options.keybind.key.left-control": {
+    "message": "Left Ctrl"
+  },
+  "app.settings.game-options.keybind.key.left-shift": {
+    "message": "Left Shift"
+  },
+  "app.settings.game-options.keybind.key.left-super": {
+    "message": "Left Super"
+  },
+  "app.settings.game-options.keybind.key.menu": {
+    "message": "Menu"
+  },
+  "app.settings.game-options.keybind.key.num-lock": {
+    "message": "Num Lock"
+  },
+  "app.settings.game-options.keybind.key.page-down": {
+    "message": "Page Down"
+  },
+  "app.settings.game-options.keybind.key.page-up": {
+    "message": "Page Up"
+  },
+  "app.settings.game-options.keybind.key.pause": {
+    "message": "Pause"
+  },
+  "app.settings.game-options.keybind.key.print-screen": {
+    "message": "Print Screen"
+  },
+  "app.settings.game-options.keybind.key.right-alt": {
+    "message": "Right Alt"
+  },
+  "app.settings.game-options.keybind.key.right-command": {
+    "message": "Right Command"
+  },
+  "app.settings.game-options.keybind.key.right-control": {
+    "message": "Right Ctrl"
+  },
+  "app.settings.game-options.keybind.key.right-shift": {
+    "message": "Right Shift"
+  },
+  "app.settings.game-options.keybind.key.right-super": {
+    "message": "Right Super"
+  },
+  "app.settings.game-options.keybind.key.scroll-lock": {
+    "message": "Sscroll Lock"
+  },
+  "app.settings.game-options.keybind.key.space": {
+    "message": "Space"
+  },
+  "app.settings.game-options.keybind.key.tab": {
+    "message": "Tab"
+  },
+  "app.settings.game-options.keybind.key.unbound": {
+    "message": "Not bound"
+  },
+  "app.settings.game-options.keybind.key.unknown": {
+    "message": "Unknown key"
+  },
+  "app.settings.game-options.keybind.listen": {
+    "message": "Choose a key…"
+  },
+  "app.settings.game-options.keybind.listening-status": {
+    "message": "Listening for a key or mouse button. Press Esc to unbind."
+  },
+  "app.settings.game-options.keybind.mixed": {
+    "message": "Varies by instance"
+  },
+  "app.settings.game-options.keybind.modifier.alt": {
+    "message": "Alt"
+  },
+  "app.settings.game-options.keybind.modifier.command": {
+    "message": "Command"
+  },
+  "app.settings.game-options.keybind.modifier.control": {
+    "message": "Ctrl"
+  },
+  "app.settings.game-options.keybind.modifier.shift": {
+    "message": "Shift"
+  },
+  "app.settings.game-options.keybind.modifier.super": {
+    "message": "Super"
+  },
+  "app.settings.game-options.keybind.mouse.button": {
+    "message": "Mouse {button}"
+  },
+  "app.settings.game-options.keybind.mouse.left": {
+    "message": "Left mouse button"
+  },
+  "app.settings.game-options.keybind.mouse.middle": {
+    "message": "Middle mouse button"
+  },
+  "app.settings.game-options.keybind.mouse.right": {
+    "message": "Right mouse button"
+  },
+  "app.settings.game-options.keybind.recording-label": {
+    "message": "{setting}: listening for a key or mouse button. Press Esc to unbind."
+  },
+  "app.settings.game-options.keybind.scancode": {
+    "message": "Scancode {code}"
+  },
+  "app.settings.game-options.keybind.unsupported-status": {
+    "message": "Minecraft can't use this input. Press a different key."
+  },
+  "app.settings.game-options.setting.advanced-opengl.label": {
+    "message": "Advanced OpenGL"
+  },
+  "app.settings.game-options.setting.allow-cursor-changes.label": {
+    "message": "Allow cursor changes"
+  },
+  "app.settings.game-options.setting.allow-server-listing.description": {
+    "message": "Allow your name to appear in servers' player lists."
+  },
+  "app.settings.game-options.setting.allow-server-listing.label": {
+    "message": "Server listing"
+  },
+  "app.settings.game-options.setting.alternate-blocks.label": {
+    "message": "Alternate blocks"
+  },
+  "app.settings.game-options.setting.ambient-occlusion.label": {
+    "message": "Smooth lighting"
+  },
+  "app.settings.game-options.setting.ambient-volume.label": {
+    "message": "Ambient/Environment"
+  },
+  "app.settings.game-options.setting.anaglyph-3d.label": {
+    "message": "3D anaglyph"
+  },
+  "app.settings.game-options.setting.anisotropic-filtering.label": {
+    "message": "Anisotropic filtering"
+  },
+  "app.settings.game-options.setting.anisotropy.label": {
+    "message": "Anisotropy"
+  },
+  "app.settings.game-options.setting.attack-indicator.label": {
+    "message": "Attack indicator"
+  },
+  "app.settings.game-options.setting.auto-jump.description": {
+    "message": "Automatically jump up single-block obstacles."
+  },
+  "app.settings.game-options.setting.auto-jump.label": {
+    "message": "Auto-jump"
+  },
+  "app.settings.game-options.setting.auto-suggestions.label": {
+    "message": "Command suggestions"
+  },
+  "app.settings.game-options.setting.autosave-indicator.label": {
+    "message": "Autosave indicator"
+  },
+  "app.settings.game-options.setting.biome-blend-radius.description": {
+    "message": "How far biome colors blend."
+  },
+  "app.settings.game-options.setting.biome-blend-radius.label": {
+    "message": "Biome blend"
+  },
+  "app.settings.game-options.setting.blocks-volume.label": {
+    "message": "Blocks"
+  },
+  "app.settings.game-options.setting.brightness.label": {
+    "message": "Brightness"
+  },
+  "app.settings.game-options.setting.cape.description": {
+    "message": "Show player capes, including their elytra texture."
+  },
+  "app.settings.game-options.setting.cape.label": {
+    "message": "Cape"
+  },
+  "app.settings.game-options.setting.chat-background-only.label": {
+    "message": "Chat background only"
+  },
+  "app.settings.game-options.setting.chat-colors.label": {
+    "message": "Chat colors"
+  },
+  "app.settings.game-options.setting.chat-delay.label": {
+    "message": "Chat delay"
+  },
+  "app.settings.game-options.setting.chat-line-spacing.label": {
+    "message": "Chat line spacing"
+  },
+  "app.settings.game-options.setting.chat-links-prompt.description": {
+    "message": "Ask before opening chat links."
+  },
+  "app.settings.game-options.setting.chat-links-prompt.label": {
+    "message": "Prompt on links"
+  },
+  "app.settings.game-options.setting.chat-links.description": {
+    "message": "Allow opening web links in chat."
+  },
+  "app.settings.game-options.setting.chat-links.label": {
+    "message": "Web links"
+  },
+  "app.settings.game-options.setting.chat-opacity.description": {
+    "message": "Opacity of chat text."
+  },
+  "app.settings.game-options.setting.chat-opacity.label": {
+    "message": "Chat text opacity"
+  },
+  "app.settings.game-options.setting.chat-preview.label": {
+    "message": "Chat preview"
+  },
+  "app.settings.game-options.setting.chat-scale.label": {
+    "message": "Chat text size"
+  },
+  "app.settings.game-options.setting.chat-visibility.label": {
+    "message": "Chat visibility"
+  },
+  "app.settings.game-options.setting.chat-width.label": {
+    "message": "Chat width"
+  },
+  "app.settings.game-options.setting.chunk-fade-time.label": {
+    "message": "Chunk fade-in time"
+  },
+  "app.settings.game-options.setting.cloud-range.label": {
+    "message": "Cloud distance"
+  },
+  "app.settings.game-options.setting.clouds.label": {
+    "message": "Clouds"
+  },
+  "app.settings.game-options.setting.ctrl-click-right-click.label": {
+    "message": "Ctrl + click = right click"
+  },
+  "app.settings.game-options.setting.cutout-leaves.label": {
+    "message": "Cutout leaves"
+  },
+  "app.settings.game-options.setting.damage-tilt.label": {
+    "message": "Damage tilt"
+  },
+  "app.settings.game-options.setting.dark-splash.description": {
+    "message": "Make the Mojang Studios loading screen background black."
+  },
+  "app.settings.game-options.setting.dark-splash.label": {
+    "message": "Monochrome logo"
+  },
+  "app.settings.game-options.setting.darkness-pulsing.label": {
+    "message": "Darkness pulsing"
+  },
+  "app.settings.game-options.setting.debug-gui-scale.label": {
+    "message": "Debug screen size"
+  },
+  "app.settings.game-options.setting.directional-audio.label": {
+    "message": "Directional audio"
+  },
+  "app.settings.game-options.setting.discrete-mouse-scroll.description": {
+    "message": "Treat each mouse wheel input as a single scroll."
+  },
+  "app.settings.game-options.setting.discrete-mouse-scroll.label": {
+    "message": "Discrete scrolling"
+  },
+  "app.settings.game-options.setting.entity-distance.label": {
+    "message": "Entity distance"
+  },
+  "app.settings.game-options.setting.entity-shadows.label": {
+    "message": "Entity shadows"
+  },
+  "app.settings.game-options.setting.exclusive-fullscreen.label": {
+    "message": "Exclusive fullscreen"
+  },
+  "app.settings.game-options.setting.extra-telemetry.label": {
+    "message": "Data collection"
+  },
+  "app.settings.game-options.setting.focused-chat-height.label": {
+    "message": "Focused chat height"
+  },
+  "app.settings.game-options.setting.force-unicode-font.label": {
+    "message": "Force Unicode font"
+  },
+  "app.settings.game-options.setting.fov-effects.label": {
+    "message": "FOV effects"
+  },
+  "app.settings.game-options.setting.fov.label": {
+    "message": "FOV"
+  },
+  "app.settings.game-options.setting.fullscreen.label": {
+    "message": "Fullscreen"
+  },
+  "app.settings.game-options.setting.glint-speed.label": {
+    "message": "Glint speed"
+  },
+  "app.settings.game-options.setting.glint-strength.label": {
+    "message": "Glint strength"
+  },
+  "app.settings.game-options.setting.graphics-backend.label": {
+    "message": "Graphics API"
+  },
+  "app.settings.game-options.setting.graphics.description": {
+    "message": "Controls visual quality and performance."
+  },
+  "app.settings.game-options.setting.graphics.label": {
+    "message": "Graphics"
+  },
+  "app.settings.game-options.setting.gui-scale.description": {
+    "message": "Size of the game interface and HUD."
+  },
+  "app.settings.game-options.setting.gui-scale.label": {
+    "message": "GUI scale"
+  },
+  "app.settings.game-options.setting.hat.description": {
+    "message": "Show the hat layer of your skin."
+  },
+  "app.settings.game-options.setting.hat.label": {
+    "message": "Hat"
+  },
+  "app.settings.game-options.setting.held-item-tooltips.label": {
+    "message": "Held item tooltips"
+  },
+  "app.settings.game-options.setting.hide-lightning-flashes.label": {
+    "message": "Hide lightning flashes"
+  },
+  "app.settings.game-options.setting.hide-matched-names.label": {
+    "message": "Hide matched names"
+  },
+  "app.settings.game-options.setting.hide-server-address.label": {
+    "message": "Hide server address"
+  },
+  "app.settings.game-options.setting.hide-splash-texts.label": {
+    "message": "Hide splash texts"
+  },
+  "app.settings.game-options.setting.high-contrast-outline.label": {
+    "message": "High contrast block outline"
+  },
+  "app.settings.game-options.setting.high-contrast.description": {
+    "message": "Increase the contrast of interactive elements."
+  },
+  "app.settings.game-options.setting.high-contrast.label": {
+    "message": "High contrast"
+  },
+  "app.settings.game-options.setting.hostile-volume.label": {
+    "message": "Hostile creatures"
+  },
+  "app.settings.game-options.setting.improved-transparency.label": {
+    "message": "Improved transparency"
+  },
+  "app.settings.game-options.setting.in-game-notifications.label": {
+    "message": "In-game notifications"
+  },
+  "app.settings.game-options.setting.inactivity-framerate-limit.label": {
+    "message": "Reduce FPS when inactive"
+  },
+  "app.settings.game-options.setting.invert-horizontal-mouse.label": {
+    "message": "Invert mouse X"
+  },
+  "app.settings.game-options.setting.invert-mouse.description": {
+    "message": "Invert vertical mouse movement."
+  },
+  "app.settings.game-options.setting.invert-mouse.label": {
+    "message": "Invert mouse"
+  },
+  "app.settings.game-options.setting.jacket.description": {
+    "message": "Show the jacket layer of your skin."
+  },
+  "app.settings.game-options.setting.jacket.label": {
+    "message": "Jacket"
+  },
+  "app.settings.game-options.setting.japanese-glyph-variants.label": {
+    "message": "Japanese glyph variants"
+  },
+  "app.settings.game-options.setting.key-advancements.label": {
+    "message": "Advancements"
+  },
+  "app.settings.game-options.setting.key-attack.label": {
+    "message": "Attack/Destroy"
+  },
+  "app.settings.game-options.setting.key-back.label": {
+    "message": "Walk backwards"
+  },
+  "app.settings.game-options.setting.key-chat.label": {
+    "message": "Open chat"
+  },
+  "app.settings.game-options.setting.key-command.label": {
+    "message": "Open command"
+  },
+  "app.settings.game-options.setting.key-debug-advanced-tooltips.label": {
+    "message": "Show advanced tooltips"
+  },
+  "app.settings.game-options.setting.key-debug-chunk-borders.label": {
+    "message": "Show chunk borders"
+  },
+  "app.settings.game-options.setting.key-debug-clear-chat.label": {
+    "message": "Clear chat"
+  },
+  "app.settings.game-options.setting.key-debug-copy-location.label": {
+    "message": "Copy location"
+  },
+  "app.settings.game-options.setting.key-debug-copy-recreate-command.label": {
+    "message": "Copy recreate command"
+  },
+  "app.settings.game-options.setting.key-debug-crash.label": {
+    "message": "Trigger debug crash"
+  },
+  "app.settings.game-options.setting.key-debug-dump-dynamic-textures.label": {
+    "message": "Dump dynamic textures"
+  },
+  "app.settings.game-options.setting.key-debug-dump-version.label": {
+    "message": "Dump version info"
+  },
+  "app.settings.game-options.setting.key-debug-focus-pause.label": {
+    "message": "Pause on lost focus"
+  },
+  "app.settings.game-options.setting.key-debug-fps-charts.label": {
+    "message": "FPS charts"
+  },
+  "app.settings.game-options.setting.key-debug-hitboxes.label": {
+    "message": "Show hitboxes"
+  },
+  "app.settings.game-options.setting.key-debug-improved-transparency.label": {
+    "message": "Improved transparency debug view"
+  },
+  "app.settings.game-options.setting.key-debug-lightmap-texture.label": {
+    "message": "Lightmap texture"
+  },
+  "app.settings.game-options.setting.key-debug-modifier.label": {
+    "message": "Debug modifier"
+  },
+  "app.settings.game-options.setting.key-debug-network-charts.label": {
+    "message": "Network charts"
+  },
+  "app.settings.game-options.setting.key-debug-options.label": {
+    "message": "Debug options"
+  },
+  "app.settings.game-options.setting.key-debug-overlay.label": {
+    "message": "Debug overlay"
+  },
+  "app.settings.game-options.setting.key-debug-profiling-chart.label": {
+    "message": "Profiling chart"
+  },
+  "app.settings.game-options.setting.key-debug-profiling.label": {
+    "message": "Start profiling"
+  },
+  "app.settings.game-options.setting.key-debug-reload-chunks.label": {
+    "message": "Reload chunks"
+  },
+  "app.settings.game-options.setting.key-debug-reload-resource-packs.label": {
+    "message": "Reload resource packs"
+  },
+  "app.settings.game-options.setting.key-debug-spectate.label": {
+    "message": "Spectate entity"
+  },
+  "app.settings.game-options.setting.key-debug-switch-game-mode.label": {
+    "message": "Switch game mode"
+  },
+  "app.settings.game-options.setting.key-drop.label": {
+    "message": "Drop selected item"
+  },
+  "app.settings.game-options.setting.key-forward.label": {
+    "message": "Walk forwards"
+  },
+  "app.settings.game-options.setting.key-friends.label": {
+    "message": "Friends"
+  },
+  "app.settings.game-options.setting.key-fullscreen.label": {
+    "message": "Toggle fullscreen"
+  },
+  "app.settings.game-options.setting.key-hotbar-1.label": {
+    "message": "Hotbar slot 1"
+  },
+  "app.settings.game-options.setting.key-hotbar-2.label": {
+    "message": "Hotbar slot 2"
+  },
+  "app.settings.game-options.setting.key-hotbar-3.label": {
+    "message": "Hotbar slot 3"
+  },
+  "app.settings.game-options.setting.key-hotbar-4.label": {
+    "message": "Hotbar slot 4"
+  },
+  "app.settings.game-options.setting.key-hotbar-5.label": {
+    "message": "Hotbar slot 5"
+  },
+  "app.settings.game-options.setting.key-hotbar-6.label": {
+    "message": "Hotbar slot 6"
+  },
+  "app.settings.game-options.setting.key-hotbar-7.label": {
+    "message": "Hotbar slot 7"
+  },
+  "app.settings.game-options.setting.key-hotbar-8.label": {
+    "message": "Hotbar slot 8"
+  },
+  "app.settings.game-options.setting.key-hotbar-9.label": {
+    "message": "Hotbar slot 9"
+  },
+  "app.settings.game-options.setting.key-inventory.label": {
+    "message": "Open/close inventory"
+  },
+  "app.settings.game-options.setting.key-jump.label": {
+    "message": "Jump"
+  },
+  "app.settings.game-options.setting.key-left.label": {
+    "message": "Strafe left"
+  },
+  "app.settings.game-options.setting.key-load-toolbar.label": {
+    "message": "Load hotbar activator"
+  },
+  "app.settings.game-options.setting.key-perspective.label": {
+    "message": "Toggle perspective"
+  },
+  "app.settings.game-options.setting.key-pick-item.label": {
+    "message": "Pick block"
+  },
+  "app.settings.game-options.setting.key-player-list.label": {
+    "message": "List players"
+  },
+  "app.settings.game-options.setting.key-quick-actions.label": {
+    "message": "Quick actions"
+  },
+  "app.settings.game-options.setting.key-right.label": {
+    "message": "Strafe right"
+  },
+  "app.settings.game-options.setting.key-save-toolbar.label": {
+    "message": "Save hotbar activator"
+  },
+  "app.settings.game-options.setting.key-screenshot.label": {
+    "message": "Take screenshot"
+  },
+  "app.settings.game-options.setting.key-smooth-camera.label": {
+    "message": "Toggle cinematic camera"
+  },
+  "app.settings.game-options.setting.key-sneak.label": {
+    "message": "Sneak"
+  },
+  "app.settings.game-options.setting.key-social-interactions.label": {
+    "message": "Social interactions"
+  },
+  "app.settings.game-options.setting.key-spectator-hotbar.label": {
+    "message": "Spectator hotbar"
+  },
+  "app.settings.game-options.setting.key-spectator-outlines.label": {
+    "message": "Highlight players (spectators)"
+  },
+  "app.settings.game-options.setting.key-sprint.label": {
+    "message": "Sprint"
+  },
+  "app.settings.game-options.setting.key-swap-offhand.label": {
+    "message": "Swap item with offhand"
+  },
+  "app.settings.game-options.setting.key-toggle-gui.label": {
+    "message": "Toggle HUD"
+  },
+  "app.settings.game-options.setting.key-toggle-spectator-shader.label": {
+    "message": "Toggle spectator shader"
+  },
+  "app.settings.game-options.setting.key-use.label": {
+    "message": "Use item/Place block"
+  },
+  "app.settings.game-options.setting.language.label": {
+    "message": "Language"
+  },
+  "app.settings.game-options.setting.left-pants-leg.label": {
+    "message": "Left pants leg"
+  },
+  "app.settings.game-options.setting.left-sleeve.label": {
+    "message": "Left sleeve"
+  },
+  "app.settings.game-options.setting.legacy-framerate-limit.label": {
+    "message": "Framerate limit"
+  },
+  "app.settings.game-options.setting.legacy-view-distance.label": {
+    "message": "Render distance"
+  },
+  "app.settings.game-options.setting.mac-fullscreen-menu.label": {
+    "message": "Show macOS menu in fullscreen"
+  },
+  "app.settings.game-options.setting.main-hand.description": {
+    "message": "Choose whether your main hand is left or right."
+  },
+  "app.settings.game-options.setting.main-hand.label": {
+    "message": "Main hand"
+  },
+  "app.settings.game-options.setting.master-volume.label": {
+    "message": "Master volume"
+  },
+  "app.settings.game-options.setting.max-framerate.label": {
+    "message": "Max framerate"
+  },
+  "app.settings.game-options.setting.menu-background-blur.label": {
+    "message": "Menu background blur"
+  },
+  "app.settings.game-options.setting.mipmap-levels.description": {
+    "message": "Smooths out distant textures."
+  },
+  "app.settings.game-options.setting.mipmap-levels.label": {
+    "message": "Mipmap levels"
+  },
+  "app.settings.game-options.setting.mouse-wheel-sensitivity.label": {
+    "message": "Scroll sensitivity"
+  },
+  "app.settings.game-options.setting.music-frequency.label": {
+    "message": "Music frequency"
+  },
+  "app.settings.game-options.setting.music-toast.description": {
+    "message": "Choose whether the music title appears in the pause menu and toasts."
+  },
+  "app.settings.game-options.setting.music-toast.label": {
+    "message": "Music toast"
+  },
+  "app.settings.game-options.setting.music-volume.label": {
+    "message": "Music"
+  },
+  "app.settings.game-options.setting.narrator-hotkey.label": {
+    "message": "Narrator hotkey"
+  },
+  "app.settings.game-options.setting.narrator.description": {
+    "message": "Choose what the narrator reads."
+  },
+  "app.settings.game-options.setting.narrator.label": {
+    "message": "Narrator"
+  },
+  "app.settings.game-options.setting.neutral-volume.label": {
+    "message": "Friendly creatures"
+  },
+  "app.settings.game-options.setting.notification-time.description": {
+    "message": "How long notifications stay visible."
+  },
+  "app.settings.game-options.setting.notification-time.label": {
+    "message": "Notification time"
+  },
+  "app.settings.game-options.setting.operator-items-tab.label": {
+    "message": "Operator items tab"
+  },
+  "app.settings.game-options.setting.panorama-speed.label": {
+    "message": "Panorama scroll speed"
+  },
+  "app.settings.game-options.setting.particles.label": {
+    "message": "Particles"
+  },
+  "app.settings.game-options.setting.players-volume.label": {
+    "message": "Players"
+  },
+  "app.settings.game-options.setting.prioritize-chunk-updates.label": {
+    "message": "Prioritize chunk updates"
+  },
+  "app.settings.game-options.setting.quit-shortcuts.label": {
+    "message": "Quit shortcuts"
+  },
+  "app.settings.game-options.setting.raw-mouse-input.label": {
+    "message": "Raw mouse input"
+  },
+  "app.settings.game-options.setting.realms-notifications.label": {
+    "message": "Realms notifications"
+  },
+  "app.settings.game-options.setting.record-volume.label": {
+    "message": "Jukebox/Note blocks"
+  },
+  "app.settings.game-options.setting.reduced-debug-info.label": {
+    "message": "Reduced debug info"
+  },
+  "app.settings.game-options.setting.render-distance.label": {
+    "message": "Render distance"
+  },
+  "app.settings.game-options.setting.right-pants-leg.label": {
+    "message": "Right pants leg"
+  },
+  "app.settings.game-options.setting.right-sleeve.label": {
+    "message": "Right sleeve"
+  },
+  "app.settings.game-options.setting.rotate-with-minecart.label": {
+    "message": "Rotate with minecarts"
+  },
+  "app.settings.game-options.setting.save-chat-drafts.label": {
+    "message": "Save chat drafts"
+  },
+  "app.settings.game-options.setting.screen-effects.label": {
+    "message": "Screen effects"
+  },
+  "app.settings.game-options.setting.secure-chat-only.label": {
+    "message": "Only show secure chat"
+  },
+  "app.settings.game-options.setting.sensitivity.label": {
+    "message": "Mouse sensitivity"
+  },
+  "app.settings.game-options.setting.server-textures.label": {
+    "message": "Server textures"
+  },
+  "app.settings.game-options.setting.share-presence.label": {
+    "message": "Share presence"
+  },
+  "app.settings.game-options.setting.simulation-distance.description": {
+    "message": "How far away entities update, and blocks and fluids get ticked."
+  },
+  "app.settings.game-options.setting.simulation-distance.label": {
+    "message": "Simulation distance"
+  },
+  "app.settings.game-options.setting.snooper.label": {
+    "message": "Data collection"
+  },
+  "app.settings.game-options.setting.sprint-window.label": {
+    "message": "Sprint window"
+  },
+  "app.settings.game-options.setting.subtitles.description": {
+    "message": "Show subtitles for sounds playing in game."
+  },
+  "app.settings.game-options.setting.subtitles.label": {
+    "message": "Subtitles"
+  },
+  "app.settings.game-options.setting.text-background-opacity.label": {
+    "message": "Text background opacity"
+  },
+  "app.settings.game-options.setting.texture-filtering.label": {
+    "message": "Texture filtering"
+  },
+  "app.settings.game-options.setting.toggle-attack.label": {
+    "message": "Toggle attack"
+  },
+  "app.settings.game-options.setting.toggle-crouch.description": {
+    "message": "Press once to stay crouched."
+  },
+  "app.settings.game-options.setting.toggle-crouch.label": {
+    "message": "Toggle crouch"
+  },
+  "app.settings.game-options.setting.toggle-sprint.description": {
+    "message": "Press once to keep sprinting."
+  },
+  "app.settings.game-options.setting.toggle-sprint.label": {
+    "message": "Toggle sprint"
+  },
+  "app.settings.game-options.setting.toggle-use.label": {
+    "message": "Toggle use"
+  },
+  "app.settings.game-options.setting.touchscreen.label": {
+    "message": "Touchscreen mode"
+  },
+  "app.settings.game-options.setting.ui-volume.label": {
+    "message": "UI"
+  },
+  "app.settings.game-options.setting.unfocused-chat-height.label": {
+    "message": "Unfocused chat height"
+  },
+  "app.settings.game-options.setting.use-vbo.label": {
+    "message": "Use VBOs"
+  },
+  "app.settings.game-options.setting.view-bobbing.description": {
+    "message": "Adds camera bobbing while walking."
+  },
+  "app.settings.game-options.setting.view-bobbing.label": {
+    "message": "View bobbing"
+  },
+  "app.settings.game-options.setting.vignette.label": {
+    "message": "Vignette"
+  },
+  "app.settings.game-options.setting.voice-volume.label": {
+    "message": "Voice/Speech"
+  },
+  "app.settings.game-options.setting.vsync.description": {
+    "message": "Limits the framerate to your monitor's refresh rate to prevent screen tearing."
+  },
+  "app.settings.game-options.setting.vsync.label": {
+    "message": "VSync"
+  },
+  "app.settings.game-options.setting.weather-radius.label": {
+    "message": "Weather radius"
+  },
+  "app.settings.game-options.setting.weather-volume.label": {
+    "message": "Weather"
+  },
+  "app.settings.game-options.validation.changed-since-opened": {
+    "message": "This setting was changed elsewhere. Check it and try again."
+  },
+  "app.settings.game-options.validation.invalid-value": {
+    "message": "Choose a valid value."
+  },
+  "app.settings.game-options.validation.missing-value": {
+    "message": "Choose a value first."
+  },
+  "app.settings.game-options.validation.no-compatible-instances": {
+    "message": "Some of your instances can't use this setting"
+  },
+  "app.settings.java-installations.location.title": {
+    "message": "Java {version, number} location"
+  },
+  "app.settings.operating-system.macos": {
+    "message": "macOS"
+  },
+  "app.settings.resource-management.always-show-copy-details.description": {
+    "message": "Show the \"Copy details\" option while installs are queued or running. It's always available for failed or interrupted installs."
+  },
+  "app.settings.resource-management.always-show-copy-details.title": {
+    "message": "Always show copy details"
+  },
+  "app.settings.resource-management.app-cache.confirm.description": {
+    "message": "The app may load more slowly until the cache is rebuilt."
+  },
+  "app.settings.resource-management.app-cache.description": {
+    "message": "The cache is re-downloaded as needed after clearing, so the first load may be a little slower."
+  },
+  "app.settings.resource-management.app-cache.title": {
+    "message": "App cache"
+  },
+  "app.settings.resource-management.app-database-backups.description": {
+    "message": "Backups of important app data are kept here in case you ever need to restore them."
+  },
+  "app.settings.resource-management.app-database-backups.open-folder": {
+    "message": "Open backups folder"
+  },
+  "app.settings.resource-management.app-database-backups.title": {
+    "message": "App database backups"
+  },
+  "app.settings.resource-management.app-directory.browse": {
+    "message": "Browse app directory"
+  },
+  "app.settings.resource-management.app-directory.description": {
+    "message": "Where gecl stores instances and other files. Changes take effect after restarting the app."
+  },
+  "app.settings.resource-management.app-directory.select": {
+    "message": "Select a new app directory"
+  },
+  "app.settings.resource-management.app-directory.title": {
+    "message": "App directory"
+  },
+  "app.settings.resource-management.debug-info.description": {
+    "message": "Export launcher logs and diagnostics as a ZIP file to help troubleshoot problems."
+  },
+  "app.settings.resource-management.debug-info.export": {
+    "message": "Export debug info"
+  },
+  "app.settings.resource-management.debug-info.title": {
+    "message": "Debug info"
+  },
+  "app.settings.resource-management.maximum-concurrent-downloads.description": {
+    "message": "How many files the app can download at once. Lower this if your connection is unreliable. Requires an app restart."
+  },
+  "app.settings.resource-management.maximum-concurrent-downloads.title": {
+    "message": "Maximum concurrent downloads"
+  },
+  "app.settings.resource-management.maximum-concurrent-writes.description": {
+    "message": "How many files the app can write to disk at once. Lower this if you often see I/O errors. Requires an app restart."
+  },
+  "app.settings.resource-management.maximum-concurrent-writes.title": {
+    "message": "Maximum concurrent writes"
+  },
+  "app.settings.resource-management.store.attention": {
+    "message": "Some files still need attention"
+  },
+  "app.settings.resource-management.store.cache-limit.description": {
+    "message": "Keep this much unused content for future installs.\nKeeping more saves download time."
+  },
+  "app.settings.resource-management.store.cache-limit.label": {
+    "message": "Keep unused downloads"
+  },
+  "app.settings.resource-management.store.cache-limit.unit": {
+    "message": "GiB"
+  },
+  "app.settings.resource-management.store.calculating": {
+    "message": "Calculating"
+  },
+  "app.settings.resource-management.store.clear": {
+    "message": "Clear unused"
+  },
+  "app.settings.resource-management.store.clear.description": {
+    "message": "Delete unused downloads"
+  },
+  "app.settings.resource-management.store.cleared": {
+    "message": "Freed {size} of disk space."
+  },
+  "app.settings.resource-management.store.clearing": {
+    "message": "Clearing…"
+  },
+  "app.settings.resource-management.store.description": {
+    "message": "Save space by reusing game installs, mods and packs across instances."
+  },
+  "app.settings.resource-management.store.issues": {
+    "message": "View {count, plural, one {# issue} other {# issues}}"
+  },
+  "app.settings.resource-management.store.nothing-to-clear": {
+    "message": "There's no unused content to clear."
+  },
+  "app.settings.resource-management.store.repair": {
+    "message": "Verify and repair"
+  },
+  "app.settings.resource-management.store.repair.running-description": {
+    "message": "This will close all running instances."
+  },
+  "app.settings.resource-management.store.repair.verify-description": {
+    "message": "Check for missing or corrupted files and repair them."
+  },
+  "app.settings.resource-management.store.repairing": {
+    "message": "Verifying and repairing…"
+  },
+  "app.settings.resource-management.store.shared.label": {
+    "message": "Shared"
+  },
+  "app.settings.resource-management.store.title": {
+    "message": "Content store"
+  },
+  "app.settings.resource-management.store.total": {
+    "message": "{size} stored"
+  },
+  "app.settings.resource-management.store.unique.label": {
+    "message": "Unique to instances"
+  },
+  "app.settings.resource-management.store.unused.label": {
+    "message": "Unused"
+  },
+  "app.settings.resource-management.store.verification-result": {
+    "message": "Checked {checked, plural, one {# file} other {# files}} and made {repaired, plural, one {# repair} other {# repairs}}."
+  },
+  "app.settings.resource-management.store.verified": {
+    "message": "Verification complete"
+  },
+  "app.settings.sidebar.label.instance-defaults": {
+    "message": "Instance defaults"
+  },
+  "app.settings.sidebar.label.system": {
+    "message": "System"
+  },
+  "app.settings.synced-options.choose-sync-source.command-history-description": {
+    "message": "Choose which instance to copy your command history from. It's only used for the first sync, and you can edit it from any instance afterwards."
+  },
+  "app.settings.synced-options.choose-sync-source.command-history-title": {
+    "message": "Choose command history source"
+  },
+  "app.settings.synced-options.choose-sync-source.creative-hotbars-description": {
+    "message": "Choose which instance to copy your saved creative hotbars from. They're only used for the first sync, and you can edit them from any instance afterwards."
+  },
+  "app.settings.synced-options.choose-sync-source.creative-hotbars-title": {
+    "message": "Choose creative hotbars source"
+  },
+  "app.settings.synced-options.choose-sync-source.data-packs-title": {
+    "message": "Choose data packs source"
+  },
+  "app.settings.synced-options.choose-sync-source.game-settings-description": {
+    "message": "Choose which instance to copy your game settings from. They're only used for the first sync, and you can edit them from any instance afterwards."
+  },
+  "app.settings.synced-options.choose-sync-source.game-settings-title": {
+    "message": "Choose game settings source"
+  },
+  "app.settings.synced-options.choose-sync-source.ineligible": {
+    "message": "You can't use this instance as a sync source"
+  },
+  "app.settings.synced-options.choose-sync-source.load-error": {
+    "message": "Couldn't load sync sources. Try again later."
+  },
+  "app.settings.synced-options.choose-sync-source.multiplayer-servers-description": {
+    "message": "Choose which instance to copy your multiplayer server list from. It's only used for the first sync, and you can edit it from any instance afterwards."
+  },
+  "app.settings.synced-options.choose-sync-source.multiplayer-servers-title": {
+    "message": "Choose multiplayer servers source"
+  },
+  "app.settings.synced-options.choose-sync-source.no-instances-found": {
+    "message": "No instances found"
+  },
+  "app.settings.synced-options.choose-sync-source.resource-packs-title": {
+    "message": "Choose resource packs source"
+  },
+  "app.settings.synced-options.choose-sync-source.retry": {
+    "message": "Retry"
+  },
+  "app.settings.synced-options.choose-sync-source.search-placeholder": {
+    "message": "Search instances"
+  },
+  "app.settings.synced-options.choose-sync-source.sync": {
+    "message": "Sync"
+  },
+  "app.settings.synced-options.command-history": {
+    "message": "Sync command history"
+  },
+  "app.settings.synced-options.command-history.editor-title": {
+    "message": "Edit command history"
+  },
+  "app.settings.synced-options.data-packs": {
+    "message": "Sync data packs"
+  },
+  "app.settings.synced-options.edit.no-synced-data": {
+    "message": "Choose a sync source before editing this."
+  },
+  "app.settings.synced-options.game-settings": {
+    "message": "Sync game settings"
+  },
+  "app.settings.synced-options.game-settings.button": {
+    "message": "Edit game settings"
+  },
+  "app.settings.synced-options.game-settings.conflict-text": {
+    "message": "We loaded the latest settings. Check your changes, then save again."
+  },
+  "app.settings.synced-options.game-settings.conflict-title": {
+    "message": "These settings were changed elsewhere"
+  },
+  "app.settings.synced-options.game-settings.custom-empty": {
+    "message": "Settings added by mods will show up here after an instance is read."
+  },
+  "app.settings.synced-options.game-settings.disable-all": {
+    "message": "Unsync all"
+  },
+  "app.settings.synced-options.game-settings.empty": {
+    "message": "No settings match your search or filters."
+  },
+  "app.settings.synced-options.game-settings.enable-all": {
+    "message": "Sync all"
+  },
+  "app.settings.synced-options.game-settings.load-failed": {
+    "message": "We couldn't load your game settings."
+  },
+  "app.settings.synced-options.game-settings.loading": {
+    "message": "Loading settings…"
+  },
+  "app.settings.synced-options.game-settings.no-options-to-edit": {
+    "message": "You don't have any options to edit yet"
+  },
+  "app.settings.synced-options.game-settings.not-being-synced": {
+    "message": "Not synced"
+  },
+  "app.settings.synced-options.game-settings.retry": {
+    "message": "Retry"
+  },
+  "app.settings.synced-options.game-settings.save": {
+    "message": "Save settings"
+  },
+  "app.settings.synced-options.game-settings.search": {
+    "message": "Search settings…"
+  },
+  "app.settings.synced-options.game-settings.sync-description": {
+    "message": "Synced options apply to every instance and override values included in modpacks."
+  },
+  "app.settings.synced-options.game-settings.sync-setting": {
+    "message": "Sync {setting} across instances"
+  },
+  "app.settings.synced-options.game-settings.sync-title": {
+    "message": "Sync game settings"
+  },
+  "app.settings.synced-options.game-settings.synced-across-instances": {
+    "message": "Synced across instances"
+  },
+  "app.settings.synced-options.game-settings.title": {
+    "message": "Game settings"
+  },
+  "app.settings.synced-options.game-settings.unsaved-changes": {
+    "message": "You have unsaved changes."
+  },
+  "app.settings.synced-options.game-settings.unsync-setting": {
+    "message": "Stop syncing {setting} across instances"
+  },
+  "app.settings.synced-options.game-settings.value-mixed": {
+    "message": "Varies by instance"
+  },
+  "app.settings.synced-options.game-settings.value-off": {
+    "message": "Off"
+  },
+  "app.settings.synced-options.game-settings.value-on": {
+    "message": "On"
+  },
+  "app.settings.synced-options.game-settings.value-unset": {
+    "message": "Choose a value"
+  },
+  "app.settings.synced-options.multiplayer-servers": {
+    "message": "Sync multiplayer server list"
+  },
+  "app.settings.synced-options.multiplayer-servers.address": {
+    "message": "Server address"
+  },
+  "app.settings.synced-options.multiplayer-servers.copy-address": {
+    "message": "Copy address"
+  },
+  "app.settings.synced-options.multiplayer-servers.count": {
+    "message": "{count, plural, one {# server} other {# servers}}"
+  },
+  "app.settings.synced-options.multiplayer-servers.editor-title": {
+    "message": "Edit synced servers"
+  },
+  "app.settings.synced-options.multiplayer-servers.empty": {
+    "message": "No user-added servers are synced right now."
+  },
+  "app.settings.synced-options.multiplayer-servers.filter-offline": {
+    "message": "Offline"
+  },
+  "app.settings.synced-options.multiplayer-servers.filter-online": {
+    "message": "Online"
+  },
+  "app.settings.synced-options.multiplayer-servers.more-options": {
+    "message": "More server options"
+  },
+  "app.settings.synced-options.multiplayer-servers.name": {
+    "message": "Server name"
+  },
+  "app.settings.synced-options.multiplayer-servers.no-results": {
+    "message": "No servers match your search or filters."
+  },
+  "app.settings.synced-options.multiplayer-servers.none-synced-yet": {
+    "message": "You haven't synced any servers yet"
+  },
+  "app.settings.synced-options.multiplayer-servers.players-online": {
+    "message": "{count, number} online"
+  },
+  "app.settings.synced-options.multiplayer-servers.search": {
+    "message": "Search {count, number} synced {count, plural, one {server} other {servers}}…"
+  },
+  "app.settings.synced-options.multiplayer-servers.status": {
+    "message": "Players online"
+  },
+  "app.settings.synced-options.resource-packs": {
+    "message": "Sync resource packs"
+  },
+  "app.settings.tabs.appearance": {
+    "message": "Appearance"
+  },
+  "app.settings.tabs.behavior": {
+    "message": "Behavior"
+  },
+  "app.settings.tabs.java-and-memory": {
+    "message": "Java and memory"
+  },
+  "app.settings.tabs.java-installations": {
+    "message": "Java installations"
+  },
+  "app.settings.tabs.launch-hooks": {
+    "message": "Launch hooks"
+  },
+  "app.settings.tabs.resources": {
+    "message": "Resource management"
+  },
+  "app.settings.tabs.troubleshooting": {
+    "message": "Troubleshooting"
+  },
+  "app.settings.tabs.window": {
+    "message": "Window"
+  },
+  "app.settings.troubleshooting.clear-cache": {
+    "message": "Clear cache"
+  },
+  "app.settings.troubleshooting.clear-cache.confirm.title": {
+    "message": "Clear app cache?"
+  },
+  "app.skins.add-button": {
+    "message": "Add skin"
+  },
+  "app.skins.add-button.drag-and-drop": {
+    "message": "Drag and drop"
+  },
+  "app.skins.apply-button": {
+    "message": "Apply"
+  },
+  "app.skins.delete-button": {
+    "message": "Delete skin"
+  },
+  "app.skins.delete-modal.description": {
+    "message": "This will permanently delete the selected skin. This can't be undone."
+  },
+  "app.skins.delete-modal.title": {
+    "message": "Are you sure you want to delete this skin?"
+  },
+  "app.skins.demo.apply-tooltip": {
+    "message": "Sign in to use skins."
+  },
+  "app.skins.demo.description": {
+    "message": "Sign in to your Minecraft account to save and apply skins!"
+  },
+  "app.skins.demo.title": {
+    "message": "Editing with a demo account"
+  },
+  "app.skins.dropped-file-error.text": {
+    "message": "Couldn't read the dropped file."
+  },
+  "app.skins.dropped-file-error.title": {
+    "message": "Error processing file"
+  },
+  "app.skins.ears-feature-notice": {
+    "message": "This skin uses features from the {ears} mod"
+  },
+  "app.skins.edit-button": {
+    "message": "Edit skin"
+  },
+  "app.skins.modal.add-skin-button": {
+    "message": "Add skin"
+  },
+  "app.skins.modal.add-title": {
+    "message": "Adding a skin"
+  },
+  "app.skins.modal.arm-style-section": {
+    "message": "Arm style"
+  },
+  "app.skins.modal.arm-style-slim": {
+    "message": "Slim"
+  },
+  "app.skins.modal.arm-style-wide": {
+    "message": "Wide"
+  },
+  "app.skins.modal.cape-fallback-name": {
+    "message": "Cape"
+  },
+  "app.skins.modal.cape-section": {
+    "message": "Cape"
+  },
+  "app.skins.modal.demo-save-tooltip": {
+    "message": "Sign in to save skins."
+  },
+  "app.skins.modal.edit-title": {
+    "message": "Editing skin"
+  },
+  "app.skins.modal.make-edit-first-tooltip": {
+    "message": "Make an edit to the skin first!"
+  },
+  "app.skins.modal.no-cape-tooltip": {
+    "message": "No cape"
+  },
+  "app.skins.modal.none-cape-option": {
+    "message": "None"
+  },
+  "app.skins.modal.replace-texture-button": {
+    "message": "Replace texture"
+  },
+  "app.skins.modal.save-skin-button": {
+    "message": "Save skin"
+  },
+  "app.skins.modal.saving-tooltip": {
+    "message": "Saving…"
+  },
+  "app.skins.modal.texture-section": {
+    "message": "Texture"
+  },
+  "app.skins.modal.upload-skin-first-tooltip": {
+    "message": "Upload a skin first!"
+  },
+  "app.skins.preview.edit-button": {
+    "message": "Edit skin"
+  },
+  "app.skins.previewing-badge": {
+    "message": "Previewing"
+  },
+  "app.skins.rate-limit.text": {
+    "message": "You're changing your skin too often. Mojang's servers have temporarily blocked further requests. Wait a moment and try again."
+  },
+  "app.skins.rate-limit.title": {
+    "message": "Slow down!"
+  },
+  "app.skins.reorder-error.text": {
+    "message": "Couldn't save the skin order."
+  },
+  "app.skins.reorder-error.title": {
+    "message": "Skin reorder failed"
+  },
+  "app.skins.section.builders-and-biomes": {
+    "message": "Builders & Biomes"
+  },
+  "app.skins.section.chaos-cubed": {
+    "message": "Chaos Cubed"
+  },
+  "app.skins.section.chase-the-skies": {
+    "message": "Chase the Skies"
+  },
+  "app.skins.section.default-skins": {
+    "message": "Default skins"
+  },
+  "app.skins.section.dungeons-hero": {
+    "message": "Dungeons Hero"
+  },
+  "app.skins.section.dungeons-ii-hero": {
+    "message": "Dungeons II Hero"
+  },
+  "app.skins.section.minecon-earth-2017": {
+    "message": "MINECON Earth 2017"
+  },
+  "app.skins.section.modrinth": {
+    "message": "Modrinth"
+  },
+  "app.skins.section.modrinth-pride": {
+    "message": "Modrinth Pride"
+  },
+  "app.skins.section.modrinth-pride.tooltip": {
+    "message": "You received these skins for donating to Modrinth's Pride fundraiser during Pride Month."
+  },
+  "app.skins.section.mounts-of-mayhem": {
+    "message": "Mounts of Mayhem"
+  },
+  "app.skins.section.saved-skins": {
+    "message": "Saved skins"
+  },
+  "app.skins.section.striding-hero": {
+    "message": "Striding Hero"
+  },
+  "app.skins.section.the-copper-age": {
+    "message": "The Copper Age"
+  },
+  "app.skins.section.the-garden-awakens": {
+    "message": "The Garden Awakens"
+  },
+  "app.skins.section.tiny-takeover": {
+    "message": "Tiny Takeover"
+  },
+  "app.skins.section.wilderness-bound": {
+    "message": "Wilderness Bound"
+  },
+  "app.skins.sign-in.button": {
+    "message": "Sign in to Minecraft"
+  },
+  "app.skins.title": {
+    "message": "Skin selector"
+  },
+  "app.skins.toggle-ears-features-off": {
+    "message": "Toggle off"
+  },
+  "app.skins.toggle-ears-features-on": {
+    "message": "Toggle on"
+  },
+  "app.sync-instances-update.badge": {
+    "message": "New in this update"
+  },
+  "app.sync-instances-update.choose-source.all": {
+    "message": "Choose which instance to copy your game settings, resource packs, command history, creative hotbars and multiplayer server list from. They're only used for the first sync, and you can edit them from any instance afterwards."
+  },
+  "app.sync-instances-update.choose-source.all-title": {
+    "message": "Choose sync source"
+  },
+  "app.sync-instances-update.choose-source.data-packs": {
+    "message": "Choose which instance to copy your data packs from. They're only used for the first sync, and you can edit them from any instance afterwards."
+  },
+  "app.sync-instances-update.choose-source.resource-packs": {
+    "message": "Choose which instance to copy your resource packs from. They're only used for the first sync, and you can edit them from any instance afterwards."
+  },
+  "app.sync-instances-update.creative-hotbars": {
+    "message": "Sync creative hotbars"
+  },
+  "app.sync-instances-update.description": {
+    "message": "You can now sync game settings, servers, resource packs and more across instances, so everything stays the same every time you play!"
+  },
+  "app.sync-instances-update.load-error": {
+    "message": "Couldn't load sync settings. Try again later."
+  },
+  "app.sync-instances-update.manage-later": {
+    "message": "Turn on syncing now and manage it later in the app settings."
+  },
+  "app.sync-instances-update.notification.description": {
+    "message": "Keep game settings, servers, resource packs and more in sync across your instances."
+  },
+  "app.sync-instances-update.notification.dismiss": {
+    "message": "Dismiss"
+  },
+  "app.sync-instances-update.notification.title": {
+    "message": "Sync your instances"
+  },
+  "app.sync-instances-update.notification.view-update": {
+    "message": "View update"
+  },
+  "app.sync-instances-update.retry": {
+    "message": "Retry"
+  },
+  "app.sync-instances-update.skip": {
+    "message": "Skip"
+  },
+  "app.sync-instances-update.sync-all": {
+    "message": "Sync all"
+  },
+  "app.sync-instances-update.title": {
+    "message": "Sync your instances"
+  },
+  "app.synced-content.change.disable-description": {
+    "message": "Disable this content in every synced instance, or only in this one. Disabling it only here enables an override for this instance."
+  },
+  "app.synced-content.change.disable-everywhere": {
+    "message": "Disable everywhere"
+  },
+  "app.synced-content.change.disable-everywhere-description": {
+    "message": "Disable this content in every synced instance."
+  },
+  "app.synced-content.change.disable-here": {
+    "message": "Disable here"
+  },
+  "app.synced-content.change.disable-title": {
+    "message": "Disable content?"
+  },
+  "app.synced-content.change.enable-description": {
+    "message": "Enable this content in every synced instance, or only in this one. Enabling it only here enables an override for this instance."
+  },
+  "app.synced-content.change.enable-everywhere": {
+    "message": "Enable everywhere"
+  },
+  "app.synced-content.change.enable-everywhere-description": {
+    "message": "Enable this content in every synced instance."
+  },
+  "app.synced-content.change.enable-here": {
+    "message": "Enable here"
+  },
+  "app.synced-content.change.enable-title": {
+    "message": "Enable content?"
+  },
+  "app.synced-content.delete.delete-everywhere": {
+    "message": "Delete everywhere"
+  },
+  "app.synced-content.delete.delete-here": {
+    "message": "Delete here"
+  },
+  "app.synced-content.delete.description": {
+    "message": "Deleting this content removes it from every synced instance."
+  },
+  "app.synced-content.delete.mixed": {
+    "message": "Selected content that isn't synced will only be removed from this instance."
+  },
+  "app.synced-content.delete.override-description": {
+    "message": "You can remove it from this instance or from every synced instance. Removing it only here enables an override, and this instance will stop receiving synced changes for this type of content."
+  },
+  "app.synced-content.delete.resource-pack-description": {
+    "message": "You can remove {count, plural, one {it} other {them}} from this instance or from every synced instance. Removing {count, plural, one {it} other {them}} only here enables an override, and this instance will stop receiving synced resource pack changes."
+  },
+  "app.synced-content.delete.resource-pack-header": {
+    "message": "{count, plural, one {This resource pack is synced} other {These resource packs are synced}}"
+  },
+  "app.synced-content.desync.description": {
+    "message": "This instance will keep its own copy. Do you want to keep it synced elsewhere, or remove it from the other instances?"
+  },
+  "app.synced-content.desync.keep": {
+    "message": "Keep"
+  },
+  "app.synced-content.desync.remove": {
+    "message": "Remove"
+  },
+  "app.synced-content.desync.title": {
+    "message": "Unsync content"
+  },
+  "app.synced-content.warning.title": {
+    "message": "This content is synced"
+  },
+  "app.synced-packs.data-packs.title": {
+    "message": "Synced data packs"
+  },
+  "app.synced-packs.empty": {
+    "message": "Add packs from an instance's content page to start syncing."
+  },
+  "app.synced-packs.load-failed": {
+    "message": "Couldn't load packs. Try refreshing."
+  },
+  "app.synced-packs.resource-packs.title": {
+    "message": "Synced resource packs"
+  },
+  "app.update-popup.body.download-complete": {
+    "message": "gecl v{version} has finished downloading! Restart now to update, or it will install automatically when you quit."
+  },
+  "app.update-popup.body.linux": {
+    "message": "gecl v{version} is out. Update with your package manager to get the latest features and fixes!"
+  },
+  "app.update-popup.body.metered": {
+    "message": "gecl v{version} is out! It wasn't downloaded automatically because you're on a metered connection."
+  },
+  "app.update-popup.changelog": {
+    "message": "Changelog"
+  },
+  "app.update-popup.download": {
+    "message": "Download ({size})"
+  },
+  "app.update-popup.download-complete": {
+    "message": "Download complete"
+  },
+  "app.update-popup.reload": {
+    "message": "Reload to update"
+  },
+  "app.update-popup.title": {
+    "message": "Update available"
+  },
+  "app.update.complete-toast.text": {
+    "message": "Click here to view the changelog."
+  },
+  "app.update.complete-toast.title": {
+    "message": "Version {version} was installed successfully!"
+  },
+  "app.update.download-error.missing-version": {
+    "message": "Couldn't download the update: no version available"
+  },
+  "app.world.server-modal.placeholder-address": {
+    "message": "example.modrinth.gg"
+  },
+  "app.world.server-modal.select-an-option": {
+    "message": "Select an option"
+  },
+  "app.world.world-item.incompatible-version": {
+    "message": "Incompatible version {version}"
+  },
+  "app.world.world-item.not-played-yet": {
+    "message": "Not played yet"
+  },
+  "app.world.world-item.offline": {
+    "message": "Offline"
+  },
+  "app.world.world-item.players-online": {
+    "message": "{count} online"
+  },
+  "content.shared-instance.change-version-body": {
+    "message": "Changing the version only affects your local copy. Future shared instance updates may revert or change it again."
+  },
+  "content.shared-instance.delete-bulk-body": {
+    "message": "Some selected projects are part of a shared instance. Deleting them only affects your local copy, and future shared instance updates may restore or change them again."
+  },
+  "content.shared-instance.delete-button": {
+    "message": "Delete anyway"
+  },
+  "content.shared-instance.delete-many-button": {
+    "message": "Delete {count, number} projects anyway"
+  },
+  "content.shared-instance.delete-single-body": {
+    "message": "Deleting it only affects your local copy. Future shared instance updates may restore or change it again."
+  },
+  "content.shared-instance.disable-bulk-body": {
+    "message": "Some selected projects are part of a shared instance. Disabling them only affects your local copy, and future shared instance updates may re-enable, restore or change them."
+  },
+  "content.shared-instance.disable-button": {
+    "message": "Disable anyway"
+  },
+  "content.shared-instance.disable-many-button": {
+    "message": "Disable {count, number} projects anyway"
+  },
+  "content.shared-instance.disable-single-body": {
+    "message": "Disabling it only affects your local copy. Future shared instance updates may re-enable, restore or change it."
+  },
+  "content.shared-instance.unlink-body": {
+    "message": "Unlinking only affects your local copy. Future shared instance updates may restore or change it again."
+  },
+  "content.shared-instance.warning-header": {
+    "message": "This is part of a shared instance"
+  },
+  "friends.action.add-friend": {
+    "message": "Add friend"
+  },
+  "gecl.accounts.add-and-select": {
+    "message": "Add and select"
+  },
+  "gecl.accounts.add-offline-account": {
+    "message": "Add offline account"
+  },
+  "gecl.accounts.cancel-sign-in": {
+    "message": "Cancel sign-in"
+  },
+  "gecl.accounts.code-expired": {
+    "message": "The sign-in code has expired. Please sign in again."
+  },
+  "gecl.accounts.enter-code": {
+    "message": "Enter this code on the Microsoft sign-in page:"
+  },
+  "gecl.accounts.invalid-username": {
+    "message": "Usernames must be 3–16 letters, numbers or underscores"
+  },
+  "gecl.accounts.microsoft-account": {
+    "message": "Microsoft account"
+  },
+  "gecl.accounts.microsoft-sign-in": {
+    "message": "Sign in with Microsoft"
+  },
+  "gecl.accounts.offline-account": {
+    "message": "Offline account"
+  },
+  "gecl.accounts.offline-hint": {
+    "message": "3–16 letters, numbers or underscores. Offline accounts are for singleplayer and servers that allow offline connections, and don't prove you own the game."
+  },
+  "gecl.accounts.offline-name": {
+    "message": "{name} (offline)"
+  },
+  "gecl.accounts.offline-username": {
+    "message": "Offline username"
+  },
+  "gecl.accounts.open-sign-in-page": {
+    "message": "Open Microsoft sign-in page"
+  },
+  "gecl.accounts.save-failed": {
+    "message": "Couldn't save the offline account. Check the data folder's permissions and try again."
+  },
+  "gecl.accounts.saving": {
+    "message": "Saving…"
+  },
+  "gecl.appearance.accent-code": {
+    "message": "Accent color code"
+  },
+  "gecl.appearance.accent-heading": {
+    "message": "Accent color"
+  },
+  "gecl.appearance.accent-presets": {
+    "message": "Preset accent colors"
+  },
+  "gecl.appearance.accent.amber": {
+    "message": "Amber"
+  },
+  "gecl.appearance.accent.coral": {
+    "message": "Coral"
+  },
+  "gecl.appearance.accent.forest": {
+    "message": "Forest"
+  },
+  "gecl.appearance.accent.graphite": {
+    "message": "Graphite"
+  },
+  "gecl.appearance.accent.indigo": {
+    "message": "Indigo"
+  },
+  "gecl.appearance.accent.ocean": {
+    "message": "Ocean"
+  },
+  "gecl.appearance.accent.rose": {
+    "message": "Rose"
+  },
+  "gecl.appearance.accent.teal": {
+    "message": "Teal"
+  },
+  "gecl.appearance.background-heading": {
+    "message": "Background image"
+  },
+  "gecl.appearance.background-preview": {
+    "message": "Background preview"
+  },
+  "gecl.appearance.background-unavailable": {
+    "message": "Image unavailable. Please choose another one."
+  },
+  "gecl.appearance.blur": {
+    "message": "Background blur"
+  },
+  "gecl.appearance.change-image": {
+    "message": "Change image"
+  },
+  "gecl.appearance.choose-image": {
+    "message": "Choose image"
+  },
+  "gecl.appearance.custom-accent": {
+    "message": "Custom"
+  },
+  "gecl.appearance.image-filter": {
+    "message": "Images"
+  },
+  "gecl.appearance.import-failed": {
+    "message": "Couldn't import the image. Please choose another one."
+  },
+  "gecl.appearance.invalid-color": {
+    "message": "Enter a six-digit hex color, such as #176fb0"
+  },
+  "gecl.appearance.load-failed": {
+    "message": "Couldn't read appearance settings. Please try again."
+  },
+  "gecl.appearance.mode-heading": {
+    "message": "Theme"
+  },
+  "gecl.appearance.mode.dark": {
+    "message": "Dark"
+  },
+  "gecl.appearance.mode.light": {
+    "message": "Light"
+  },
+  "gecl.appearance.mode.oled": {
+    "message": "OLED"
+  },
+  "gecl.appearance.mode.retro": {
+    "message": "Retro"
+  },
+  "gecl.appearance.mode.system": {
+    "message": "Sync with system"
+  },
+  "gecl.appearance.native-decorations": {
+    "message": "Native title bar"
+  },
+  "gecl.appearance.no-background": {
+    "message": "No background set"
+  },
+  "gecl.appearance.other-options": {
+    "message": "Other appearance options"
+  },
+  "gecl.appearance.overlay": {
+    "message": "Background overlay"
+  },
+  "gecl.appearance.position": {
+    "message": "Image alignment"
+  },
+  "gecl.appearance.position-bottom": {
+    "message": "Bottom"
+  },
+  "gecl.appearance.position-center": {
+    "message": "Center"
+  },
+  "gecl.appearance.position-top": {
+    "message": "Top"
+  },
+  "gecl.appearance.preview-instance": {
+    "message": "Instance"
+  },
+  "gecl.appearance.preview-play": {
+    "message": "Play"
+  },
+  "gecl.appearance.processing": {
+    "message": "Processing…"
+  },
+  "gecl.appearance.remove": {
+    "message": "Remove"
+  },
+  "gecl.appearance.restart-required": {
+    "message": "Takes effect after restart"
+  },
+  "gecl.appearance.restore-defaults": {
+    "message": "Restore default appearance"
+  },
+  "gecl.appearance.retry": {
+    "message": "Retry"
+  },
+  "gecl.appearance.save-failed": {
+    "message": "Couldn't save appearance. Please try again."
+  },
+  "gecl.appearance.shadows": {
+    "message": "Interface shadows"
+  },
+  "gecl.appearance.show-background": {
+    "message": "Show background image"
+  },
+  "gecl.appearance.surface-opacity": {
+    "message": "Panel opacity"
+  },
+  "gecl.artwork.choose": {
+    "message": "Choose icon"
+  },
+  "gecl.artwork.icon": {
+    "message": "Modpack icon"
+  },
+  "gecl.artwork.images": {
+    "message": "Images"
+  },
+  "gecl.artwork.processing": {
+    "message": "Processing…"
+  },
+  "gecl.auth-error-modal.cause": {
+    "message": "Possible cause"
+  },
+  "gecl.auth-error-modal.copy-diagnostics": {
+    "message": "Copy diagnostics"
+  },
+  "gecl.auth-error-modal.diagnostics": {
+    "message": "Diagnostics"
+  },
+  "gecl.auth-error-modal.fix": {
+    "message": "How to fix"
+  },
+  "gecl.auth-error-modal.header": {
+    "message": "Sign-in failed"
+  },
+  "gecl.auth-error-modal.no-details": {
+    "message": "No error details were provided."
+  },
+  "gecl.auth-error-modal.sign-in-again": {
+    "message": "Sign in again"
+  },
+  "gecl.auth-error-modal.support": {
+    "message": "View support page"
+  },
+  "gecl.auth-error-modal.unknown-action": {
+    "message": "Try signing in on the <link>Minecraft sign-in page</link> and follow its prompts to fix any account issues. Include the diagnostics when reporting the problem."
+  },
+  "gecl.auth-error-modal.unknown-body": {
+    "message": "The exact cause of this error can't be determined right now."
+  },
+  "gecl.auth-error-modal.unknown-heading": {
+    "message": "Unknown error"
+  },
+  "gecl.auth-error-modal.warning": {
+    "message": "Couldn't sign in to your Microsoft account. It may be restricted by account permissions or region."
+  },
+  "gecl.auth-error.adult.step-1": {
+    "message": "Sign in to the <link>Xbox website</link>"
+  },
+  "gecl.auth-error.adult.step-2": {
+    "message": "Sign in again after verifying your identity"
+  },
+  "gecl.auth-error.adult.what": {
+    "message": "This account needs to complete the adult verification required in South Korea."
+  },
+  "gecl.auth-error.age.step-1": {
+    "message": "Sign in on the <link>Minecraft sign-in page</link>"
+  },
+  "gecl.auth-error.age.step-2": {
+    "message": "Complete age verification as prompted, then try again"
+  },
+  "gecl.auth-error.age.what": {
+    "message": "The account needs to complete the age verification required in its region."
+  },
+  "gecl.auth-error.banned.step-1": {
+    "message": "See the enforcement details at <link>Xbox Support</link>"
+  },
+  "gecl.auth-error.banned.step-2": {
+    "message": "If an appeal option is offered, follow its instructions to appeal"
+  },
+  "gecl.auth-error.banned.what": {
+    "message": "This account has been suspended for violating the Xbox Community Standards."
+  },
+  "gecl.auth-error.clock.step-1": {
+    "message": "Open your system's date and time settings"
+  },
+  "gecl.auth-error.clock.step-2": {
+    "message": "Turn on automatic time and time zone, then sync the time now"
+  },
+  "gecl.auth-error.clock.step-3": {
+    "message": "Restart gecl and sign in again"
+  },
+  "gecl.auth-error.clock.what": {
+    "message": "Xbox rejected the sign-in response. An incorrect system time or time zone can cause this."
+  },
+  "gecl.auth-error.network.step-1": {
+    "message": "Check your internet connection and sign in again"
+  },
+  "gecl.auth-error.network.step-2": {
+    "message": "Check whether your firewall, security software, proxy, VPN or hosts rules are blocking these services"
+  },
+  "gecl.auth-error.network.step-3": {
+    "message": "Try another network, or temporarily turn off your proxy or VPN and try again"
+  },
+  "gecl.auth-error.network.what": {
+    "message": "Couldn't reach the Microsoft, Xbox or Minecraft services needed to sign in. Check your network, DNS, proxy, firewall, hosts file and security software."
+  },
+  "gecl.auth-error.no-profile.step-1": {
+    "message": "Sign in to the <link>official Minecraft Launcher</link> and run Java Edition once"
+  },
+  "gecl.auth-error.no-profile.step-2": {
+    "message": "If you just bought the game or created a profile, wait for it to sync"
+  },
+  "gecl.auth-error.no-profile.step-3": {
+    "message": "Make sure you're using the Microsoft account that owns the game, then sign in to gecl again"
+  },
+  "gecl.auth-error.no-profile.what": {
+    "message": "Couldn't get a Java Edition profile for this account. You may have just bought the game, not created a profile yet, or signed in with another account."
+  },
+  "gecl.auth-error.no-xbox.step-1": {
+    "message": "Make sure this account owns Minecraft"
+  },
+  "gecl.auth-error.no-xbox.step-2": {
+    "message": "Sign in to the Minecraft website and finish setting up your Xbox profile as prompted"
+  },
+  "gecl.auth-error.no-xbox.step-3": {
+    "message": "Sign in again when you're done"
+  },
+  "gecl.auth-error.no-xbox.what": {
+    "message": "This account doesn't have an Xbox profile yet, or doesn't own Minecraft."
+  },
+  "gecl.auth-error.rate-limited.step-1": {
+    "message": "Stop retrying and sign in again later"
+  },
+  "gecl.auth-error.rate-limited.step-2": {
+    "message": "If you're still limited, wait longer"
+  },
+  "gecl.auth-error.rate-limited.what": {
+    "message": "Too many sign-in requests were made recently, so Microsoft or Minecraft has temporarily limited them."
+  },
+  "gecl.auth-error.region.step-1": {
+    "message": "Check the <link>list of Xbox regions</link> to see where it's supported"
+  },
+  "gecl.auth-error.region.what": {
+    "message": "Xbox Live isn't available in this account's region, so sign-in was blocked."
+  },
+  "gecl.auth-error.restricted.step-1": {
+    "message": "Ask a parent or guardian to sign in to <link>Microsoft Family</link>"
+  },
+  "gecl.auth-error.restricted.step-2": {
+    "message": "Check the online play permissions, adjust them, then sign in again"
+  },
+  "gecl.auth-error.restricted.what": {
+    "message": "This account is restricted and doesn't have permission to play online."
+  },
+  "gecl.auth-error.terms.step-1": {
+    "message": "Sign in to the <link>Xbox website</link>"
+  },
+  "gecl.auth-error.terms.step-2": {
+    "message": "Accept the terms as prompted, then try again"
+  },
+  "gecl.auth-error.terms.what": {
+    "message": "This account hasn't accepted the Xbox terms of service yet."
+  },
+  "gecl.auth-error.token-expired.step-1": {
+    "message": "Remove the affected Microsoft account"
+  },
+  "gecl.auth-error.token-expired.step-2": {
+    "message": "Add the account again and sign in"
+  },
+  "gecl.auth-error.token-expired.step-3": {
+    "message": "Launch the game again after signing in"
+  },
+  "gecl.auth-error.token-expired.what": {
+    "message": "The saved Microsoft sign-in has expired or been revoked, so the Minecraft session can't be refreshed."
+  },
+  "gecl.auth-error.unavailable.step-1": {
+    "message": "Wait a few minutes and try again"
+  },
+  "gecl.auth-error.unavailable.step-2": {
+    "message": "Check the <link>Xbox status page</link>"
+  },
+  "gecl.auth-error.unavailable.step-3": {
+    "message": "Try signing in with the official Minecraft Launcher to see if the service is down for everyone"
+  },
+  "gecl.auth-error.unavailable.what": {
+    "message": "The Minecraft authentication service returned a server error, so sign-in can't be completed right now."
+  },
+  "gecl.auth-error.underage.step-1": {
+    "message": "Ask a parent or guardian to see the <link>family setup guide</link>"
+  },
+  "gecl.auth-error.underage.step-2": {
+    "message": "Join or create a family group as required, then try again"
+  },
+  "gecl.auth-error.underage.what": {
+    "message": "This account belongs to a minor and hasn't joined a Microsoft family group."
+  },
+  "gecl.auth-error.xsts.step-1": {
+    "message": "Sign in with the official Minecraft Launcher and complete any Microsoft, Xbox or Minecraft prompts"
+  },
+  "gecl.auth-error.xsts.step-2": {
+    "message": "Come back to gecl and sign in again"
+  },
+  "gecl.auth-error.xsts.step-3": {
+    "message": "If the official launcher also fails, follow its error message or contact Xbox Support"
+  },
+  "gecl.auth-error.xsts.what": {
+    "message": "Xbox rejected the Minecraft authorization request without returning a recognizable account restriction."
+  },
+  "gecl.browse.all-sources": {
+    "message": "All sources"
+  },
+  "gecl.browse.chinese-no-match": {
+    "message": "No Modrinth project matches this Chinese name yet. Try the English name."
+  },
+  "gecl.browse.chinese-unavailable": {
+    "message": "Chinese name lookup is unavailable right now. Try again later or use the English name."
+  },
+  "gecl.browse.one-filter": {
+    "message": "Select one game version and one loader at a time."
+  },
+  "gecl.browse.open-in-curseforge": {
+    "message": "Open on CurseForge"
+  },
+  "gecl.browse.search-source": {
+    "message": "Search source"
+  },
+  "gecl.content-install.instance-not-found": {
+    "message": "Instance not found"
+  },
+  "gecl.content-install.no-compatible-file": {
+    "message": "There's no mod file for this game version and loader."
+  },
+  "gecl.creation.modpack-filter": {
+    "message": "Modpacks"
+  },
+  "gecl.curseforge.install.no-file": {
+    "message": "There's no mod version for {gameVersion} / {loader}."
+  },
+  "gecl.curseforge.project.actions": {
+    "message": "Actions"
+  },
+  "gecl.curseforge.project.add-to-instance": {
+    "message": "Add to instance"
+  },
+  "gecl.curseforge.project.all-loaders": {
+    "message": "All"
+  },
+  "gecl.curseforge.project.all-versions": {
+    "message": "All versions"
+  },
+  "gecl.curseforge.project.alpha": {
+    "message": "Alpha"
+  },
+  "gecl.curseforge.project.authors": {
+    "message": "Authors"
+  },
+  "gecl.curseforge.project.back": {
+    "message": "Back"
+  },
+  "gecl.curseforge.project.beta": {
+    "message": "Beta"
+  },
+  "gecl.curseforge.project.browse-only": {
+    "message": "Browse versions only"
+  },
+  "gecl.curseforge.project.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.curseforge.project.cancelled": {
+    "message": "Canceled"
+  },
+  "gecl.curseforge.project.cancelling": {
+    "message": "Canceling and reverting…"
+  },
+  "gecl.curseforge.project.description-empty": {
+    "message": "No description yet"
+  },
+  "gecl.curseforge.project.description-failed": {
+    "message": "Couldn't load the description"
+  },
+  "gecl.curseforge.project.description-region": {
+    "message": "Mod description"
+  },
+  "gecl.curseforge.project.download-count": {
+    "message": "Downloads"
+  },
+  "gecl.curseforge.project.downloads": {
+    "message": "{count} downloads"
+  },
+  "gecl.curseforge.project.file-version": {
+    "message": "File version"
+  },
+  "gecl.curseforge.project.filter-game-version": {
+    "message": "Filter game versions"
+  },
+  "gecl.curseforge.project.gallery-empty": {
+    "message": "The author hasn't uploaded any images yet."
+  },
+  "gecl.curseforge.project.gallery-region": {
+    "message": "Project images"
+  },
+  "gecl.curseforge.project.game-version": {
+    "message": "Game version"
+  },
+  "gecl.curseforge.project.install": {
+    "message": "Install"
+  },
+  "gecl.curseforge.project.install-to": {
+    "message": "Install to"
+  },
+  "gecl.curseforge.project.instances-failed": {
+    "message": "Couldn't load the instance list. "
+  },
+  "gecl.curseforge.project.list-separator": {
+    "message": ", "
+  },
+  "gecl.curseforge.project.load-failed": {
+    "message": "Couldn't load the CurseForge project: {error}"
+  },
+  "gecl.curseforge.project.loader": {
+    "message": "Loader"
+  },
+  "gecl.curseforge.project.mcmod": {
+    "message": "MC百科"
+  },
+  "gecl.curseforge.project.mcmod-not-found": {
+    "message": "No matching MC百科 entry found"
+  },
+  "gecl.curseforge.project.mcmod-searching": {
+    "message": "Searching…"
+  },
+  "gecl.curseforge.project.no-files": {
+    "message": "No files match the current game version and loader."
+  },
+  "gecl.curseforge.project.open-website": {
+    "message": "Open website"
+  },
+  "gecl.curseforge.project.page-navigation": {
+    "message": "CurseForge project page"
+  },
+  "gecl.curseforge.project.release": {
+    "message": "Release"
+  },
+  "gecl.curseforge.project.retry": {
+    "message": "Retry"
+  },
+  "gecl.curseforge.project.source-code": {
+    "message": "Source code"
+  },
+  "gecl.curseforge.project.supported-versions": {
+    "message": "Supported versions"
+  },
+  "gecl.curseforge.project.tab-description": {
+    "message": "Description"
+  },
+  "gecl.curseforge.project.tab-gallery": {
+    "message": "Gallery"
+  },
+  "gecl.curseforge.project.tab-versions": {
+    "message": "Versions"
+  },
+  "gecl.curseforge.project.updated": {
+    "message": "Updated {date}"
+  },
+  "gecl.curseforge.project.versions-region": {
+    "message": "CurseForge version list"
+  },
+  "gecl.curseforge.project.view-installed": {
+    "message": "View installed content"
+  },
+  "gecl.curseforge.project.website": {
+    "message": "Website"
+  },
+  "gecl.curseforge.project.wiki": {
+    "message": "Wiki"
+  },
+  "gecl.curseforge.task.already-running": {
+    "message": "A CurseForge install is already running for this instance. Wait for it to finish."
+  },
+  "gecl.curseforge.task.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.curseforge.task.canceled": {
+    "message": "Canceled"
+  },
+  "gecl.curseforge.task.canceling": {
+    "message": "Canceling and reverting…"
+  },
+  "gecl.curseforge.task.close": {
+    "message": "Close"
+  },
+  "gecl.curseforge.task.failed": {
+    "message": "Install failed"
+  },
+  "gecl.curseforge.task.phase.downloading": {
+    "message": "Downloading mods"
+  },
+  "gecl.curseforge.task.phase.finished": {
+    "message": "Installed"
+  },
+  "gecl.curseforge.task.phase.installing": {
+    "message": "Installing mods"
+  },
+  "gecl.curseforge.task.phase.resolving": {
+    "message": "Resolving dependencies"
+  },
+  "gecl.curseforge.task.retry": {
+    "message": "Retry"
+  },
+  "gecl.download-manager.downloading-file": {
+    "message": "Downloading files"
+  },
+  "gecl.download-source.invalid-thresholds": {
+    "message": "The threshold must be 16–8192 KiB/s and the observation time 3–60 seconds."
+  },
+  "gecl.download-source.mirror-note": {
+    "message": "The China mirror is provided by <link>BMCLAPI</link> and covers Minecraft, game assets and some loaders. Mod files are still downloaded from their original source."
+  },
+  "gecl.download-source.mirror-only": {
+    "message": "China mirror only (supported files)"
+  },
+  "gecl.download-source.mirror-preferred": {
+    "message": "Prefer China mirror, fall back to official on failure"
+  },
+  "gecl.download-source.observation": {
+    "message": "Observation time (seconds)"
+  },
+  "gecl.download-source.official-only": {
+    "message": "Official only"
+  },
+  "gecl.download-source.official-preferred": {
+    "message": "Prefer official, switch to mirror when slow or failing"
+  },
+  "gecl.download-source.policy": {
+    "message": "Download policy"
+  },
+  "gecl.download-source.save-failed": {
+    "message": "Couldn't save. Please try again."
+  },
+  "gecl.download-source.slow-threshold": {
+    "message": "Slow threshold (KiB/s)"
+  },
+  "gecl.download-source.switch-note": {
+    "message": "Switches to the backup source when speed stays below the threshold or a download fails. Applies from the next download."
+  },
+  "gecl.error.cancel-move": {
+    "message": "Cancel move"
+  },
+  "gecl.error.close": {
+    "message": "Close"
+  },
+  "gecl.error.copy-diagnostics": {
+    "message": "Copy diagnostics"
+  },
+  "gecl.error.diagnostics": {
+    "message": "Diagnostics"
+  },
+  "gecl.error.game-pass.body": {
+    "message": "Sign in to the <link>official Minecraft Launcher</link> first and finish setting up your account, then sign in to gecl."
+  },
+  "gecl.error.game-pass.heading": {
+    "message": "Using PC Game Pass, coming from Bedrock, or just bought the game?"
+  },
+  "gecl.error.move-failed.body": {
+    "message": "Couldn't move the data to the selected folder. Keep the diagnostics for troubleshooting, or cancel the change."
+  },
+  "gecl.error.network.body": {
+    "message": "gecl couldn't reach Microsoft's servers. Check your network and try again. If it still fails, see the <link>upstream troubleshooting docs</link>."
+  },
+  "gecl.error.network.heading": {
+    "message": "Network problem"
+  },
+  "gecl.error.no-details": {
+    "message": "No error details were provided."
+  },
+  "gecl.error.no-loader.action": {
+    "message": "Click the button below to repair the instance."
+  },
+  "gecl.error.no-loader.body": {
+    "message": "No loader version was found for this instance."
+  },
+  "gecl.error.other-account.body": {
+    "message": "Check whether this account owns Minecraft. You may have bought the game with a different Microsoft account."
+  },
+  "gecl.error.other-account.heading": {
+    "message": "Try another Microsoft account"
+  },
+  "gecl.error.permission.body": {
+    "message": "gecl can't write to the selected folder. Adjust its permissions and try again, or cancel the change."
+  },
+  "gecl.error.permission.heading": {
+    "message": "Check folder permissions"
+  },
+  "gecl.error.refused.body": {
+    "message": "The connection to Microsoft, Xbox or Minecraft services was refused. Check your firewall, proxy and hosts file, or see the <link>upstream troubleshooting docs</link> for steps."
+  },
+  "gecl.error.repair-instance": {
+    "message": "Repair instance"
+  },
+  "gecl.error.retry-move": {
+    "message": "Retry move"
+  },
+  "gecl.error.sign-in-again": {
+    "message": "Sign in again"
+  },
+  "gecl.error.space.body": {
+    "message": "The drive for the selected folder is out of space. Free up space and try again, or cancel the change."
+  },
+  "gecl.error.space.heading": {
+    "message": "Not enough disk space"
+  },
+  "gecl.error.state-init.body": {
+    "message": "gecl failed to load. Some files may be corrupted or missing."
+  },
+  "gecl.error.state-init.network": {
+    "message": "Check your internet connection, then restart the app."
+  },
+  "gecl.error.state-init.reinstall": {
+    "message": "Download the app again."
+  },
+  "gecl.error.state-init.steps": {
+    "message": "You can try the following:"
+  },
+  "gecl.error.support-note": {
+    "message": "If the problem continues, see the <link>upstream support page</link>. gecl is an independent fork; when reporting a problem, mention your version and include the diagnostics below."
+  },
+  "gecl.error.switch-account": {
+    "message": "Switch account"
+  },
+  "gecl.error.title.directory-move": {
+    "message": "Couldn't change the app directory"
+  },
+  "gecl.error.title.generic": {
+    "message": "An error occurred"
+  },
+  "gecl.error.title.minecraft-auth": {
+    "message": "Couldn't sign in to Minecraft"
+  },
+  "gecl.error.title.no-loader": {
+    "message": "No loader selected"
+  },
+  "gecl.error.title.state-init": {
+    "message": "gecl failed to start"
+  },
+  "gecl.error.upstream-help": {
+    "message": "View upstream help"
+  },
+  "gecl.export.modrinth-modpack": {
+    "message": "Modrinth modpack"
+  },
+  "gecl.first-run.exit": {
+    "message": "Exit"
+  },
+  "gecl.first-run.finish": {
+    "message": "Finish setup"
+  },
+  "gecl.first-run.heading": {
+    "message": "Add a play account"
+  },
+  "gecl.first-run.loading": {
+    "message": "Loading accounts…"
+  },
+  "gecl.folder-import.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.folder-import.cancel-import": {
+    "message": "Cancel import"
+  },
+  "gecl.folder-import.choose-folder": {
+    "message": "Choose folder"
+  },
+  "gecl.folder-import.choose-title": {
+    "message": "Choose an installed game folder"
+  },
+  "gecl.folder-import.close": {
+    "message": "Close"
+  },
+  "gecl.folder-import.copying": {
+    "message": "Copying and registering the game… {done} / {total} MB"
+  },
+  "gecl.folder-import.description": {
+    "message": "Choose a single instance folder, or a .minecraft folder that contains versions."
+  },
+  "gecl.folder-import.detecting": {
+    "message": "Detecting…"
+  },
+  "gecl.folder-import.done": {
+    "message": "Done"
+  },
+  "gecl.folder-import.help": {
+    "message": "Quit the game before importing. Versions already in profiles are registered in place; other folders are copied into the game data folder. Source files are never moved. Missing runtime files are filled in when installing."
+  },
+  "gecl.folder-import.import-selected": {
+    "message": "Import selected"
+  },
+  "gecl.folder-import.imported": {
+    "message": "Imported {name}. Repair its runtime before the first launch."
+  },
+  "gecl.folder-import.mod-files": {
+    "message": "Mod files"
+  },
+  "gecl.folder-import.mods": {
+    "message": "Mods"
+  },
+  "gecl.folder-import.resource-pack-files": {
+    "message": "Resource pack files"
+  },
+  "gecl.folder-import.resource-packs": {
+    "message": "Resource packs"
+  },
+  "gecl.folder-import.shader-files": {
+    "message": "Shader files"
+  },
+  "gecl.folder-import.shaders": {
+    "message": "Shaders"
+  },
+  "gecl.folder-import.title": {
+    "message": "Import game from folder"
+  },
+  "gecl.folder-import.vanilla": {
+    "message": "Vanilla"
+  },
+  "gecl.folder-import.worlds": {
+    "message": "Worlds"
+  },
+  "gecl.gallery.image": {
+    "message": "Gallery image"
+  },
+  "gecl.gallery.open-in-new-tab": {
+    "message": "Open image in new tab"
+  },
+  "gecl.home.loading": {
+    "message": "Loading instances…"
+  },
+  "gecl.install.unknown-error": {
+    "message": "Unknown error"
+  },
+  "gecl.instance-item.repair-runtime": {
+    "message": "Repair runtime"
+  },
+  "gecl.instance.content.add-failed": {
+    "message": "Couldn't add {name}"
+  },
+  "gecl.instance.content.adding": {
+    "message": "Adding {done} / {total}: {name}"
+  },
+  "gecl.instance.content.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.instance.content.drop-to-add": {
+    "message": "Drop to add files"
+  },
+  "gecl.instance.content.modpack-file": {
+    "message": "Add modpacks with \"Import modpack\"; they can't be installed as a single mod."
+  },
+  "gecl.instance.content.source-mismatch": {
+    "message": "Mod version source mismatch"
+  },
+  "gecl.instance.content.stopping": {
+    "message": "Stopping…"
+  },
+  "gecl.instance.header.loader-tooltip": {
+    "message": "Loader and Minecraft version"
+  },
+  "gecl.instance.header.locked": {
+    "message": "Locked"
+  },
+  "gecl.instance.header.locked-info": {
+    "message": "Instance lock info"
+  },
+  "gecl.instance.header.playtime-tooltip": {
+    "message": "Total play time"
+  },
+  "gecl.instance.header.shared": {
+    "message": "Shared"
+  },
+  "gecl.instance.header.shared-info": {
+    "message": "Shared instance info"
+  },
+  "gecl.instance.java.browse": {
+    "message": "Browse"
+  },
+  "gecl.instance.java.detect": {
+    "message": "Detect"
+  },
+  "gecl.launch.dismiss": {
+    "message": "Dismiss launch progress"
+  },
+  "gecl.launch.dismiss-notice": {
+    "message": "Dismiss"
+  },
+  "gecl.launch.failed": {
+    "message": "Launch didn't finish. Check the logs."
+  },
+  "gecl.launch.minutes": {
+    "message": "{minutes} min {seconds} s"
+  },
+  "gecl.launch.read-failed": {
+    "message": "Couldn't read launch progress"
+  },
+  "gecl.launch.region": {
+    "message": "Game launch progress"
+  },
+  "gecl.launch.seconds": {
+    "message": "{seconds} s"
+  },
+  "gecl.launch.stage-progress": {
+    "message": "Launch stage: {percent}%"
+  },
+  "gecl.launch.stage.checking-files": {
+    "message": "Checking game files"
+  },
+  "gecl.launch.stage.checking-java": {
+    "message": "Checking Java"
+  },
+  "gecl.launch.stage.loading-mods": {
+    "message": "Loading mods"
+  },
+  "gecl.launch.stage.loading-resources": {
+    "message": "Loading game resources"
+  },
+  "gecl.launch.stage.preparing": {
+    "message": "Preparing to launch"
+  },
+  "gecl.launch.stage.starting-java": {
+    "message": "Starting Java"
+  },
+  "gecl.launch.stage.window-ready": {
+    "message": "Game window is up"
+  },
+  "gecl.launch.took": {
+    "message": "Took {time}"
+  },
+  "gecl.launch.view-logs": {
+    "message": "View logs"
+  },
+  "gecl.launch.waited": {
+    "message": "Waiting for {time}"
+  },
+  "gecl.library.group-drag.already-in-group": {
+    "message": "Already in this group"
+  },
+  "gecl.library.group-drag.copy-many": {
+    "message": "Copy {count} instances to group"
+  },
+  "gecl.library.group-drag.copy-one": {
+    "message": "Copy to group"
+  },
+  "gecl.library.instance-type.custom": {
+    "message": "Custom"
+  },
+  "gecl.library.instance-type.modpack": {
+    "message": "Modpacks"
+  },
+  "gecl.library.instance-type.server": {
+    "message": "Servers"
+  },
+  "gecl.logs.delete-disabled": {
+    "message": "latest.log can't be deleted while the instance is running"
+  },
+  "gecl.logs.live": {
+    "message": "Live log"
+  },
+  "gecl.mcmod.chinese-search-unavailable": {
+    "message": "Chinese name lookup is unavailable right now. Try again later or use the English name."
+  },
+  "gecl.mcmod.throttled": {
+    "message": "Too many MC百科 searches. Try again later."
+  },
+  "gecl.mcmod.unavailable": {
+    "message": "Couldn't reach MC百科 right now. Please try again."
+  },
+  "gecl.minecraft-required.body": {
+    "message": "Choose an account before launching. You can use a Microsoft account or an offline account."
+  },
+  "gecl.minecraft-required.header": {
+    "message": "Choose a play account"
+  },
+  "gecl.nav.skins": {
+    "message": "Skins"
+  },
+  "gecl.pack-import.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.pack-import.header": {
+    "message": "Import modpack"
+  },
+  "gecl.pack-import.import": {
+    "message": "Import"
+  },
+  "gecl.pack-import.name": {
+    "message": "Name"
+  },
+  "gecl.project.load-failed": {
+    "message": "Couldn't load the project"
+  },
+  "gecl.settings.credit.mcmod": {
+    "message": "MC百科"
+  },
+  "gecl.settings.credit.name-data": {
+    "message": "Chinese name data: "
+  },
+  "gecl.settings.downloads": {
+    "message": "Downloads"
+  },
+  "gecl.settings.language.heading": {
+    "message": "Interface language"
+  },
+  "gecl.settings.language.save-failed": {
+    "message": "The language was changed but couldn't be saved."
+  },
+  "gecl.settings.tabs.language": {
+    "message": "Language"
+  },
+  "gecl.settings.updates": {
+    "message": "Updates"
+  },
+  "gecl.sidebar.accounts": {
+    "message": "Play accounts"
+  },
+  "gecl.sidebar.downloads": {
+    "message": "Downloads"
+  },
+  "gecl.sidebar.load-failed": {
+    "message": "Couldn't load instances"
+  },
+  "gecl.sidebar.recently-played": {
+    "message": "Recently played"
+  },
+  "gecl.sidebar.retry": {
+    "message": "Retry"
+  },
+  "gecl.sidebar.vanilla": {
+    "message": "Vanilla"
+  },
+  "gecl.skins.ears-mod": {
+    "message": "Ears"
+  },
+  "gecl.skins.selector": {
+    "message": "Skin selector"
+  },
+  "gecl.update-settings.auto-check": {
+    "message": "Check for updates on startup"
+  },
+  "gecl.update-settings.check": {
+    "message": "Check for updates"
+  },
+  "gecl.update-settings.check-failed": {
+    "message": "Check failed: {error}"
+  },
+  "gecl.update-settings.checking": {
+    "message": "Checking…"
+  },
+  "gecl.update-settings.found-skipped": {
+    "message": "Version {version} available (startup reminder skipped)"
+  },
+  "gecl.update-settings.found-version": {
+    "message": "Version {version} available"
+  },
+  "gecl.update-settings.last-checked": {
+    "message": "Last checked {time}"
+  },
+  "gecl.update-settings.new-version": {
+    "message": "New version"
+  },
+  "gecl.update-settings.release-page": {
+    "message": "Release page"
+  },
+  "gecl.update-settings.up-to-date": {
+    "message": "You're up to date"
+  },
+  "gecl.update.available": {
+    "message": "gecl {version} is available (you have {current})"
+  },
+  "gecl.update.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.update.cancelling": {
+    "message": "Canceling…"
+  },
+  "gecl.update.downloading": {
+    "message": "Downloading {done} / {total} MB"
+  },
+  "gecl.update.found": {
+    "message": "Update available"
+  },
+  "gecl.update.game-running": {
+    "message": "Close the running game first"
+  },
+  "gecl.update.installing": {
+    "message": "Installing; gecl will restart when it's done"
+  },
+  "gecl.update.later": {
+    "message": "Later"
+  },
+  "gecl.update.retry": {
+    "message": "Retry"
+  },
+  "gecl.update.skip": {
+    "message": "Skip this version"
+  },
+  "gecl.update.update": {
+    "message": "Update"
+  },
+  "gecl.welcome.add-instance": {
+    "message": "Add an instance"
+  },
+  "gecl.welcome.create": {
+    "message": "Create instance"
+  },
+  "gecl.welcome.empty": {
+    "message": "No instances yet"
+  },
+  "gecl.welcome.import-folder": {
+    "message": "Import existing game"
+  },
+  "gecl.welcome.import-launcher": {
+    "message": "Import from another launcher"
+  },
+  "gecl.welcome.import-modpack": {
+    "message": "Import modpack"
+  },
+  "gecl.welcome.offline": {
+    "message": "You're offline. Downloading new versions requires an internet connection."
+  },
+  "gecl.window.close": {
+    "message": "Close window"
+  },
+  "gecl.window.maximize": {
+    "message": "Maximize or restore window"
+  },
+  "gecl.window.minimize": {
+    "message": "Minimize window"
+  },
+  "gecl.world-backup.backing-up": {
+    "message": "Backing up"
+  },
+  "gecl.world-backup.backup": {
+    "message": "Back up"
+  },
+  "gecl.world-backup.backup-done": {
+    "message": "Backup complete: {path}"
+  },
+  "gecl.world-backup.backup-header": {
+    "message": "Back up world"
+  },
+  "gecl.world-backup.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.world-backup.cancelling": {
+    "message": "Canceling…"
+  },
+  "gecl.world-backup.choose-file": {
+    "message": "Choose a backup file"
+  },
+  "gecl.world-backup.choose-location": {
+    "message": "Choose a backup location"
+  },
+  "gecl.world-backup.close": {
+    "message": "Close"
+  },
+  "gecl.world-backup.filter": {
+    "message": "World backup"
+  },
+  "gecl.world-backup.overwrite-warning": {
+    "message": "The selected world will be overwritten. A copy of the current world is saved first."
+  },
+  "gecl.world-backup.pick-file": {
+    "message": "Choose file"
+  },
+  "gecl.world-backup.pick-folder": {
+    "message": "Choose folder"
+  },
+  "gecl.world-backup.recovery": {
+    "message": "Pre-restore copy: {path}"
+  },
+  "gecl.world-backup.restore-and-overwrite": {
+    "message": "Restore and overwrite"
+  },
+  "gecl.world-backup.restore-done": {
+    "message": "Restore complete"
+  },
+  "gecl.world-backup.restore-header": {
+    "message": "Restore world"
+  },
+  "gecl.world-backup.restoring": {
+    "message": "Restoring"
+  },
+  "gecl.world-backup.world": {
+    "message": "World"
+  },
+  "installation-settings.shared-instance.linked-title": {
+    "message": "Linked shared instance"
+  },
+  "installation-settings.shared-instance.title": {
+    "message": "Unpublish instance"
+  },
+  "installation-settings.shared-instance.unlink-button": {
+    "message": "Unlink shared instance"
+  },
+  "installation-settings.shared-instance.unlink-description": {
+    "message": "Disconnect this local instance from future shared updates."
+  },
+  "installation-settings.shared-instance.unlinking-button": {
+    "message": "Unlinking…"
+  },
+  "installation-settings.shared-instance.unpublish-button": {
+    "message": "Unpublish shared instance"
+  },
+  "installation-settings.shared-instance.unpublish-description": {
+    "message": "Remove this shared instance from Modrinth and stop sending new updates to people using it. Your local instance won't be affected."
+  },
+  "installation-settings.shared-instance.unpublishing-button": {
+    "message": "Unpublishing…"
+  },
+  "installation-settings.unlink-shared-instance.modal.admonition-body": {
+    "message": "This only affects your local instance. Content you've installed stays on your device, and the shared instance others use won't be affected."
+  },
+  "installation-settings.unlink-shared-instance.modal.admonition-header": {
+    "message": "Unlink shared instance"
+  },
+  "installation-settings.unlink-shared-instance.modal.header": {
+    "message": "Unlink shared instance"
+  },
+  "installation-settings.unpublish-shared-instance.modal.admonition-body": {
+    "message": "This deletes the shared instance from Modrinth's servers. People using it in gecl will stop receiving updates, but your local instance and its content will stay on this device."
+  },
+  "installation-settings.unpublish-shared-instance.modal.admonition-header": {
+    "message": "Unpublish shared instance"
+  },
+  "installation-settings.unpublish-shared-instance.modal.header": {
+    "message": "Unpublish shared instance"
+  },
+  "instance.action.create-shortcut": {
+    "message": "Create shortcut"
+  },
+  "instance.action.export-modpack": {
+    "message": "Export modpack"
+  },
+  "instance.action.launch-instance": {
+    "message": "Launch instance"
+  },
+  "instance.action.more-actions": {
+    "message": "More actions"
+  },
+  "instance.action.open-folder": {
+    "message": "Open folder"
+  },
+  "instance.action.repair": {
+    "message": "Repair"
+  },
+  "instance.action.settings": {
+    "message": "Instance settings"
+  },
+  "instance.action.starting": {
+    "message": "Starting…"
+  },
+  "instance.action.stopping": {
+    "message": "Stopping…"
+  },
+  "instance.add-server.add-and-play": {
+    "message": "Add and play"
+  },
+  "instance.add-server.add-server": {
+    "message": "Add server"
+  },
+  "instance.add-server.resource-pack.disabled": {
+    "message": "Disabled"
+  },
+  "instance.add-server.resource-pack.enabled": {
+    "message": "Enabled"
+  },
+  "instance.add-server.resource-pack.prompt": {
+    "message": "Prompt"
+  },
+  "instance.add-server.title": {
+    "message": "Add server"
+  },
+  "instance.edit-server.title": {
+    "message": "Edit server"
+  },
+  "instance.edit-world.hide-from-home": {
+    "message": "Hide from Home"
+  },
+  "instance.edit-world.name": {
+    "message": "Name"
+  },
+  "instance.edit-world.placeholder-name": {
+    "message": "Minecraft World"
+  },
+  "instance.edit-world.reset-icon": {
+    "message": "Reset icon"
+  },
+  "instance.edit-world.title": {
+    "message": "Edit world"
+  },
+  "instance.files.adding-files": {
+    "message": "Adding files ({completed}/{total})"
+  },
+  "instance.files.managed-content-read-only": {
+    "message": "Manage installed content from the Content tab"
+  },
+  "instance.files.save-as": {
+    "message": "Save as…"
+  },
+  "instance.icon-editor.background": {
+    "message": "Background"
+  },
+  "instance.icon-editor.background.blue": {
+    "message": "Blue"
+  },
+  "instance.icon-editor.background.dark-gray": {
+    "message": "Dark gray"
+  },
+  "instance.icon-editor.background.dark-green": {
+    "message": "Dark green"
+  },
+  "instance.icon-editor.background.gray": {
+    "message": "Gray"
+  },
+  "instance.icon-editor.background.green": {
+    "message": "Green"
+  },
+  "instance.icon-editor.background.indigo": {
+    "message": "Indigo"
+  },
+  "instance.icon-editor.background.lavender": {
+    "message": "Lavender"
+  },
+  "instance.icon-editor.background.light-gray": {
+    "message": "Light gray"
+  },
+  "instance.icon-editor.background.lime": {
+    "message": "Lime"
+  },
+  "instance.icon-editor.background.orange": {
+    "message": "Orange"
+  },
+  "instance.icon-editor.background.pink": {
+    "message": "Pink"
+  },
+  "instance.icon-editor.background.purple": {
+    "message": "Purple"
+  },
+  "instance.icon-editor.background.red": {
+    "message": "Red"
+  },
+  "instance.icon-editor.background.rose": {
+    "message": "Rose"
+  },
+  "instance.icon-editor.background.yellow": {
+    "message": "Yellow"
+  },
+  "instance.icon-editor.description": {
+    "message": "Mix and match elements to create a personalized icon."
+  },
+  "instance.icon-editor.recents": {
+    "message": "Recent"
+  },
+  "instance.icon-editor.save": {
+    "message": "Save icon"
+  },
+  "instance.icon-editor.surprise-me": {
+    "message": "Surprise me"
+  },
+  "instance.icon-editor.symbol": {
+    "message": "Symbol"
+  },
+  "instance.icon-editor.symbol.backpack": {
+    "message": "Backpack"
+  },
+  "instance.icon-editor.symbol.beacon": {
+    "message": "Beacon"
+  },
+  "instance.icon-editor.symbol.blue-shark": {
+    "message": "Blue shark"
+  },
+  "instance.icon-editor.symbol.bookshelf": {
+    "message": "Bookshelf"
+  },
+  "instance.icon-editor.symbol.brown-bear": {
+    "message": "Brown bear"
+  },
+  "instance.icon-editor.symbol.cake": {
+    "message": "Cake"
+  },
+  "instance.icon-editor.symbol.campfire": {
+    "message": "Campfire"
+  },
+  "instance.icon-editor.symbol.chest": {
+    "message": "Chest"
+  },
+  "instance.icon-editor.symbol.cogwheel": {
+    "message": "Cogwheel"
+  },
+  "instance.icon-editor.symbol.command-block": {
+    "message": "Command block"
+  },
+  "instance.icon-editor.symbol.cooking-pot": {
+    "message": "Cooking pot"
+  },
+  "instance.icon-editor.symbol.couch": {
+    "message": "Couch"
+  },
+  "instance.icon-editor.symbol.crafting-table": {
+    "message": "Crafting table"
+  },
+  "instance.icon-editor.symbol.create-wrench": {
+    "message": "Wrench"
+  },
+  "instance.icon-editor.symbol.creeper": {
+    "message": "Creeper"
+  },
+  "instance.icon-editor.symbol.enchanting-table": {
+    "message": "Enchanting table"
+  },
+  "instance.icon-editor.symbol.ender-chest": {
+    "message": "Ender chest"
+  },
+  "instance.icon-editor.symbol.ender-dragon": {
+    "message": "Ender dragon"
+  },
+  "instance.icon-editor.symbol.engine": {
+    "message": "Portable engine"
+  },
+  "instance.icon-editor.symbol.fabric": {
+    "message": "Fabric"
+  },
+  "instance.icon-editor.symbol.forge": {
+    "message": "Forge"
+  },
+  "instance.icon-editor.symbol.furnace": {
+    "message": "Furnace"
+  },
+  "instance.icon-editor.symbol.gizmo": {
+    "message": "Gizmo"
+  },
+  "instance.icon-editor.symbol.globe": {
+    "message": "Globe"
+  },
+  "instance.icon-editor.symbol.grass-block": {
+    "message": "Grass block"
+  },
+  "instance.icon-editor.symbol.lantern": {
+    "message": "Lantern"
+  },
+  "instance.icon-editor.symbol.moobloom": {
+    "message": "Moobloom"
+  },
+  "instance.icon-editor.symbol.mr-pack": {
+    "message": "Mr. Pack"
+  },
+  "instance.icon-editor.symbol.neoforge": {
+    "message": "NeoForge"
+  },
+  "instance.icon-editor.symbol.orb": {
+    "message": "Orb of Origin"
+  },
+  "instance.icon-editor.symbol.oxygen-distributor": {
+    "message": "Oxygen distributor"
+  },
+  "instance.icon-editor.symbol.pancakes": {
+    "message": "Pancakes"
+  },
+  "instance.icon-editor.symbol.pickaxe": {
+    "message": "Pickaxe"
+  },
+  "instance.icon-editor.symbol.poke-ball": {
+    "message": "Poké Ball"
+  },
+  "instance.icon-editor.symbol.quilt": {
+    "message": "Quilt"
+  },
+  "instance.icon-editor.symbol.redstone-block": {
+    "message": "Redstone block"
+  },
+  "instance.icon-editor.symbol.sculk-sensor": {
+    "message": "Sculk sensor"
+  },
+  "instance.icon-editor.symbol.skeleton": {
+    "message": "Skeleton"
+  },
+  "instance.icon-editor.symbol.skillet": {
+    "message": "Skillet"
+  },
+  "instance.icon-editor.symbol.slime-block": {
+    "message": "Slime block"
+  },
+  "instance.icon-editor.symbol.space-helmet": {
+    "message": "Space helmet"
+  },
+  "instance.icon-editor.symbol.sticky-piston": {
+    "message": "Sticky piston"
+  },
+  "instance.icon-editor.symbol.sword": {
+    "message": "Sword"
+  },
+  "instance.icon-editor.symbol.terminal": {
+    "message": "Terminal"
+  },
+  "instance.icon-editor.symbol.tiny-potato": {
+    "message": "Tiny potato"
+  },
+  "instance.icon-editor.symbol.tire": {
+    "message": "Tire"
+  },
+  "instance.icon-editor.symbol.tnt": {
+    "message": "TNT"
+  },
+  "instance.icon-editor.symbol.wrenth-rinth": {
+    "message": "Modrinth wrench"
+  },
+  "instance.icon-editor.symbol.zombie": {
+    "message": "Zombie"
+  },
+  "instance.icon-editor.title": {
+    "message": "Icon editor"
+  },
+  "instance.last-played": {
+    "message": "Last played"
+  },
+  "instance.locked.delete-button": {
+    "message": "Delete instance"
+  },
+  "instance.locked.play-tooltip": {
+    "message": "This instance is locked"
+  },
+  "instance.playtime.never-played": {
+    "message": "Never played"
+  },
+  "instance.server-modal.address": {
+    "message": "Address"
+  },
+  "instance.server-modal.name": {
+    "message": "Name"
+  },
+  "instance.server-modal.placeholder-name": {
+    "message": "Minecraft Server"
+  },
+  "instance.server-modal.resource-pack": {
+    "message": "Resource pack"
+  },
+  "instance.settings.defaults.open-app-settings": {
+    "message": "Manage default settings"
+  },
+  "instance.settings.sharing.active-invites.actions": {
+    "message": "Actions"
+  },
+  "instance.settings.sharing.active-invites.code": {
+    "message": "Invite link"
+  },
+  "instance.settings.sharing.active-invites.description": {
+    "message": "Anyone with the invite link can join while it's active."
+  },
+  "instance.settings.sharing.active-invites.empty": {
+    "message": "No active invites."
+  },
+  "instance.settings.sharing.active-invites.expires": {
+    "message": "Expires"
+  },
+  "instance.settings.sharing.active-invites.revoke": {
+    "message": "Revoke invite"
+  },
+  "instance.settings.sharing.active-invites.revoke-with-code": {
+    "message": "Revoke invite {code}"
+  },
+  "instance.settings.sharing.active-invites.title": {
+    "message": "Active invites"
+  },
+  "instance.settings.sharing.active-invites.uses": {
+    "message": "Uses"
+  },
+  "instance.settings.sharing.revoke-invite.admonition-body": {
+    "message": "The invite link <monospace>{code}</monospace> will stop working immediately. Members who already joined will keep access."
+  },
+  "instance.settings.sharing.revoke-invite.admonition-header": {
+    "message": "This can't be undone"
+  },
+  "instance.settings.sharing.revoke-invite.confirm": {
+    "message": "Revoke invite"
+  },
+  "instance.settings.sharing.revoke-invite.header": {
+    "message": "Revoke invite"
+  },
+  "instance.settings.sidebar.label.game": {
+    "message": "Game"
+  },
+  "instance.settings.sidebar.label.instance": {
+    "message": "Instance"
+  },
+  "instance.settings.synced-options.data-override": {
+    "message": "Turn off this override to edit synced data."
+  },
+  "instance.settings.synced-options.data-packs": {
+    "message": "Unsynced data packs"
+  },
+  "instance.settings.synced-options.data-packs.description": {
+    "message": "Keep this instance's data packs separate from synced packs."
+  },
+  "instance.settings.synced-options.data-packs.disabled": {
+    "message": "Data pack syncing is turned off in the app settings."
+  },
+  "instance.settings.synced-options.edit-packs": {
+    "message": "Edit synced packs"
+  },
+  "instance.settings.synced-options.packs-override": {
+    "message": "Turn off this override to edit synced packs. Separate packs can be managed in the Content tab."
+  },
+  "instance.settings.synced-options.resource-packs": {
+    "message": "Unsync resource packs"
+  },
+  "instance.settings.synced-options.resource-packs.description": {
+    "message": "Keep this instance's resource packs separate from synced packs."
+  },
+  "instance.settings.synced-options.resource-packs.disabled": {
+    "message": "Resource pack syncing is turned off in the app settings."
+  },
+  "instance.settings.tabs.general": {
+    "message": "General"
+  },
+  "instance.settings.tabs.general.delete": {
+    "message": "Delete instance"
+  },
+  "instance.settings.tabs.general.delete.button": {
+    "message": "Delete instance"
+  },
+  "instance.settings.tabs.general.delete.description": {
+    "message": "Permanently deletes this instance from your device, including all worlds, config files and installed content. This can't be undone, so proceed with caution."
+  },
+  "instance.settings.tabs.general.deleting.button": {
+    "message": "Deleting…"
+  },
+  "instance.settings.tabs.general.duplicate-button": {
+    "message": "Duplicate"
+  },
+  "instance.settings.tabs.general.duplicate-button.tooltip.installing": {
+    "message": "Can't duplicate while installing."
+  },
+  "instance.settings.tabs.general.duplicate-instance": {
+    "message": "Duplicate instance"
+  },
+  "instance.settings.tabs.general.duplicate-instance.description": {
+    "message": "Creates a copy of this instance, including worlds, configs, mods and everything else."
+  },
+  "instance.settings.tabs.general.edit-icon": {
+    "message": "Edit icon"
+  },
+  "instance.settings.tabs.general.edit-icon.create": {
+    "message": "Create an icon"
+  },
+  "instance.settings.tabs.general.edit-icon.edit-created": {
+    "message": "Edit icon"
+  },
+  "instance.settings.tabs.general.edit-icon.remove": {
+    "message": "Remove icon"
+  },
+  "instance.settings.tabs.general.edit-icon.replace": {
+    "message": "Replace icon"
+  },
+  "instance.settings.tabs.general.edit-icon.select": {
+    "message": "Select icon"
+  },
+  "instance.settings.tabs.general.icon": {
+    "message": "Icon"
+  },
+  "instance.settings.tabs.general.name": {
+    "message": "Name"
+  },
+  "instance.settings.tabs.general.update-channel": {
+    "message": "Update channel"
+  },
+  "instance.settings.tabs.general.update-channel.alpha": {
+    "message": "Alpha"
+  },
+  "instance.settings.tabs.general.update-channel.alpha.description": {
+    "message": "Release, beta and alpha versions will be shown as available updates."
+  },
+  "instance.settings.tabs.general.update-channel.beta": {
+    "message": "Beta"
+  },
+  "instance.settings.tabs.general.update-channel.beta.description": {
+    "message": "Release and beta versions will be shown as available updates."
+  },
+  "instance.settings.tabs.general.update-channel.release": {
+    "message": "Release"
+  },
+  "instance.settings.tabs.general.update-channel.release.description": {
+    "message": "Only release versions will be shown as available updates."
+  },
+  "instance.settings.tabs.general.update-channel.select": {
+    "message": "Select update channel"
+  },
+  "instance.settings.tabs.hooks.default-settings-description": {
+    "message": "Unless set individually, this instance uses the default launch commands."
+  },
+  "instance.settings.tabs.hooks.label": {
+    "message": "Launch commands"
+  },
+  "instance.settings.tabs.hooks.post-exit": {
+    "message": "Post-exit"
+  },
+  "instance.settings.tabs.hooks.post-exit.description": {
+    "message": "Runs after the game closes."
+  },
+  "instance.settings.tabs.hooks.post-exit.enter": {
+    "message": "Enter post-exit command…"
+  },
+  "instance.settings.tabs.hooks.pre-launch": {
+    "message": "Pre-launch"
+  },
+  "instance.settings.tabs.hooks.pre-launch.description": {
+    "message": "Runs before the instance launches."
+  },
+  "instance.settings.tabs.hooks.pre-launch.enter": {
+    "message": "Enter pre-launch command…"
+  },
+  "instance.settings.tabs.hooks.title": {
+    "message": "Custom launch hooks"
+  },
+  "instance.settings.tabs.hooks.variables.description": {
+    "message": "Hooks run in the instance's working directory and can use the following variables:"
+  },
+  "instance.settings.tabs.hooks.variables.inst-dir.description": {
+    "message": "$INST_DIR: absolute path to the instance folder"
+  },
+  "instance.settings.tabs.hooks.variables.inst-id.description": {
+    "message": "$INST_ID: name of the instance folder"
+  },
+  "instance.settings.tabs.hooks.variables.inst-java-args.description": {
+    "message": "$INST_JAVA_ARGS: JVM arguments passed to the game"
+  },
+  "instance.settings.tabs.hooks.variables.inst-java.description": {
+    "message": "$INST_JAVA: absolute path to the Java executable"
+  },
+  "instance.settings.tabs.hooks.variables.inst-mc-dir.description": {
+    "message": "$INST_MC_DIR: alias of $INST_DIR"
+  },
+  "instance.settings.tabs.hooks.variables.inst-name.description": {
+    "message": "$INST_NAME: instance name"
+  },
+  "instance.settings.tabs.hooks.wrapper": {
+    "message": "Wrapper command"
+  },
+  "instance.settings.tabs.hooks.wrapper.description": {
+    "message": "Wrapper command used to launch Minecraft."
+  },
+  "instance.settings.tabs.hooks.wrapper.enter": {
+    "message": "Enter wrapper command…"
+  },
+  "instance.settings.tabs.installation": {
+    "message": "Installation"
+  },
+  "instance.settings.tabs.installation.loader-version": {
+    "message": "{loader} version"
+  },
+  "instance.settings.tabs.installation.locked": {
+    "message": "Installation settings aren't available while the instance is locked."
+  },
+  "instance.settings.tabs.java.default-settings-description": {
+    "message": "Unless set individually, this instance uses the default Java and memory settings."
+  },
+  "instance.settings.tabs.java.enter-environment-variables": {
+    "message": "Enter environment variables…"
+  },
+  "instance.settings.tabs.java.enter-java-arguments": {
+    "message": "Enter Java arguments…"
+  },
+  "instance.settings.tabs.java.environment-variables": {
+    "message": "Custom environment variables"
+  },
+  "instance.settings.tabs.java.hooks": {
+    "message": "Hooks"
+  },
+  "instance.settings.tabs.java.java-arguments": {
+    "message": "Custom Java arguments"
+  },
+  "instance.settings.tabs.java.java-installation": {
+    "message": "Custom Java"
+  },
+  "instance.settings.tabs.java.java-memory": {
+    "message": "Custom memory allocation"
+  },
+  "instance.settings.tabs.java.java-path-placeholder": {
+    "message": "/path/to/java"
+  },
+  "instance.settings.tabs.java.label": {
+    "message": "Java and memory"
+  },
+  "instance.settings.tabs.sharing": {
+    "message": "Sharing"
+  },
+  "instance.settings.tabs.synced-options.command-history": {
+    "message": "Don't sync command history"
+  },
+  "instance.settings.tabs.synced-options.command-history.disabled-in-app": {
+    "message": "Command history syncing is turned off in the app settings."
+  },
+  "instance.settings.tabs.synced-options.command-history.override-description": {
+    "message": "Keep this instance's command history separate from the synced history."
+  },
+  "instance.settings.tabs.synced-options.creative-hotbars": {
+    "message": "Unsync saved creative hotbars"
+  },
+  "instance.settings.tabs.synced-options.creative-hotbars.disabled-in-app": {
+    "message": "Saved creative hotbar syncing is turned off in the app settings."
+  },
+  "instance.settings.tabs.synced-options.creative-hotbars.override-description": {
+    "message": "Keep this instance's saved creative hotbars separate from the synced hotbars."
+  },
+  "instance.settings.tabs.synced-options.game-settings": {
+    "message": "Unsynced game settings"
+  },
+  "instance.settings.tabs.synced-options.game-settings.description": {
+    "message": "Keep this instance's options.txt separate from the synced copy."
+  },
+  "instance.settings.tabs.synced-options.game-settings.disabled-in-app": {
+    "message": "Game settings syncing is turned off in the app settings."
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.backup-description": {
+    "message": "The version being replaced is backed up automatically before any changes are made."
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.description": {
+    "message": "{instance} and the synced version have different creative hotbars. Choose which version to use across your instances."
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.title": {
+    "message": "Choose creative hotbars"
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.use-instance": {
+    "message": "Overwrite data in other instances"
+  },
+  "instance.settings.tabs.synced-options.hotbars-conflict.use-synced": {
+    "message": "Use synced version"
+  },
+  "instance.settings.tabs.synced-options.multiplayer-servers": {
+    "message": "Unsync multiplayer servers"
+  },
+  "instance.settings.tabs.synced-options.multiplayer-servers.disabled-in-app": {
+    "message": "Multiplayer server syncing is turned off in the app settings."
+  },
+  "instance.settings.tabs.synced-options.multiplayer-servers.override-description": {
+    "message": "Keep this instance's multiplayer servers separate from the synced servers."
+  },
+  "instance.settings.tabs.synced-options.open-app-settings": {
+    "message": "Manage sync settings"
+  },
+  "instance.settings.tabs.synced-options.shared-settings.description": {
+    "message": "Turn on overrides to keep synced settings separate for this instance."
+  },
+  "instance.settings.tabs.syncing": {
+    "message": "Syncing"
+  },
+  "instance.settings.tabs.window": {
+    "message": "Custom window settings"
+  },
+  "instance.settings.tabs.window.default-settings-description": {
+    "message": "Unless set individually, this instance uses the default window settings."
+  },
+  "instance.settings.tabs.window.fullscreen": {
+    "message": "Fullscreen"
+  },
+  "instance.settings.tabs.window.fullscreen.description": {
+    "message": "Launch the game in fullscreen (uses options.txt)."
+  },
+  "instance.settings.tabs.window.height": {
+    "message": "Height"
+  },
+  "instance.settings.tabs.window.height.description": {
+    "message": "Window height when the game launches."
+  },
+  "instance.settings.tabs.window.height.enter": {
+    "message": "Enter height…"
+  },
+  "instance.settings.tabs.window.label": {
+    "message": "Window"
+  },
+  "instance.settings.tabs.window.width": {
+    "message": "Width"
+  },
+  "instance.settings.tabs.window.width.description": {
+    "message": "Window width when the game launches."
+  },
+  "instance.settings.tabs.window.width.enter": {
+    "message": "Enter width…"
+  },
+  "instance.shared-instance.error.title": {
+    "message": "Something went wrong"
+  },
+  "instance.shared-instance.network-error.text": {
+    "message": "Couldn't connect to the shared instance API"
+  },
+  "instance.shared-instance.network-error.title": {
+    "message": "Network error"
+  },
+  "instance.shared-instance.owner-tooltip": {
+    "message": "This instance's content is being shared with other users."
+  },
+  "instance.shared-instance.publish-review.added-label": {
+    "message": "Added"
+  },
+  "instance.shared-instance.publish-review.admonition-header": {
+    "message": "Push an update to players"
+  },
+  "instance.shared-instance.publish-review.config-title-v2": {
+    "message": "Preview content changes and choose which config files to include in this update"
+  },
+  "instance.shared-instance.publish-review.description": {
+    "message": "Review what content changed, and choose which config files to include in this update."
+  },
+  "instance.shared-instance.publish-review.header": {
+    "message": "Review changes"
+  },
+  "instance.shared-instance.publish-review.publish-button": {
+    "message": "Push update"
+  },
+  "instance.shared-instance.publish-review.removed-label": {
+    "message": "Removed"
+  },
+  "instance.shared-instance.tooltip": {
+    "message": "This instance's content is managed by someone else."
+  },
+  "instance.shared-instance.unavailable.access-revoked-text": {
+    "message": "Your access to this shared instance has been revoked. The instance still works, but it's been unlinked and won't receive further updates."
+  },
+  "instance.shared-instance.unavailable.deleted-text": {
+    "message": "The source instance has been deleted. This instance still works, but it's been unlinked and won't receive further updates."
+  },
+  "instance.shared-instance.unavailable.locked-text": {
+    "message": "This shared instance has been locked by the moderation team. It will no longer receive updates from the main instance and can't be played."
+  },
+  "instance.shared-instance.unavailable.locked-title": {
+    "message": "Instance locked"
+  },
+  "instance.shared-instance.unavailable.manager-fallback": {
+    "message": "the instance manager"
+  },
+  "instance.shared-instance.unavailable.text": {
+    "message": "Your local instance still works, but it's been unlinked and won't receive further updates."
+  },
+  "instance.shared-instance.unavailable.title": {
+    "message": "Shared instance no longer available"
+  },
+  "instance.worlds.a_minecraft_server": {
+    "message": "A Minecraft Server"
+  },
+  "instance.worlds.actions.label": {
+    "message": "World actions"
+  },
+  "instance.worlds.cant_connect": {
+    "message": "Can't connect to server"
+  },
+  "instance.worlds.copy_address": {
+    "message": "Copy address"
+  },
+  "instance.worlds.create_shortcut": {
+    "message": "Create shortcut"
+  },
+  "instance.worlds.desync-server.description": {
+    "message": "Do you want to keep this server in your other synced instances, or remove it from them too?"
+  },
+  "instance.worlds.desync-server.keep": {
+    "message": "Keep"
+  },
+  "instance.worlds.desync-server.remove": {
+    "message": "Remove"
+  },
+  "instance.worlds.desync-server.title": {
+    "message": "Unsync server"
+  },
+  "instance.worlds.desync_server": {
+    "message": "Unsync"
+  },
+  "instance.worlds.dont_show_on_home": {
+    "message": "Hide from Home"
+  },
+  "instance.worlds.game_already_open": {
+    "message": "Instance is already running"
+  },
+  "instance.worlds.hardcore": {
+    "message": "Hardcore mode"
+  },
+  "instance.worlds.incompatible_server": {
+    "message": "Incompatible server"
+  },
+  "instance.worlds.instance-locked": {
+    "message": "This instance is locked"
+  },
+  "instance.worlds.linked_server": {
+    "message": "Managed by the server project"
+  },
+  "instance.worlds.more-options": {
+    "message": "More options"
+  },
+  "instance.worlds.no_contact": {
+    "message": "Couldn't contact the server"
+  },
+  "instance.worlds.no_server_quick_play": {
+    "message": "Quick play for servers is only available on Minecraft Alpha 1.0.5 and later"
+  },
+  "instance.worlds.no_singleplayer_quick_play": {
+    "message": "Quick play for singleplayer worlds is only available on Minecraft 1.20 and later"
+  },
+  "instance.worlds.play_instance": {
+    "message": "Play instance"
+  },
+  "instance.worlds.play_world": {
+    "message": "Play world"
+  },
+  "instance.worlds.shortcut-created": {
+    "message": "Shortcut created"
+  },
+  "instance.worlds.shortcut-creation-failed": {
+    "message": "Couldn't create shortcut"
+  },
+  "instance.worlds.synced_server": {
+    "message": "Synced across instances"
+  },
+  "instance.worlds.view_instance": {
+    "message": "View instance"
+  },
+  "instance.worlds.world_in_use": {
+    "message": "World is in use"
+  },
+  "minecraft-account.add-account": {
+    "message": "Add Microsoft account"
+  },
+  "minecraft-account.label": {
+    "message": "Minecraft account"
+  },
+  "minecraft-account.not-signed-in": {
+    "message": "Not signed in"
+  },
+  "minecraft-account.remove-account": {
+    "message": "Remove account"
+  },
+  "minecraft-account.select-account": {
+    "message": "Select account"
+  },
+  "minecraft-account.sign-in": {
+    "message": "Sign in with Microsoft"
+  },
+  "search.filter.locked.instance": {
+    "message": "Provided by the instance"
+  },
+  "search.filter.locked.instance-game-version.title": {
+    "message": "Game version is set by the instance"
+  },
+  "search.filter.locked.instance-loader.title": {
+    "message": "Loader is set by the instance"
+  },
+  "search.filter.locked.instance.sync": {
+    "message": "Sync with instance"
+  },
+  "search.filter.locked.server-environment.title": {
+    "message": "Only client-side mods can be added to a server instance"
+  },
+  "settings.sidebar.label.account": {
+    "message": "Account"
+  },
+  "settings.sidebar.label.display": {
+    "message": "Display"
+  }
+}

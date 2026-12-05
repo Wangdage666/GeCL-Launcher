@@ -1,10 +1,16 @@
+import { defineMessage } from '@modrinth/ui'
 import type { ExternalContentInstall } from '@/providers/content-install'
+import { translate } from '@/helpers/translate'
 import { getInstanceIconUrl, list } from '@/helpers/instance'
 import { getFiles, getProject, getInstalledProjects, type File } from './api'
 import { projectKey } from './search'
 import { startDownload, waitForDownload } from './tasks'
 
 const loaders = ['forge', 'neoforge', 'fabric', 'quilt']
+const noFileMessage = defineMessage({
+	id: 'gecl.curseforge.install.no-file',
+	defaultMessage: '没有适用于 {gameVersion} / {loader} 的模组版本。',
+})
 function matches(file: File, game: { game_version: string; loader: string }) {
 	return (
 		file.isAvailable &&
@@ -90,7 +96,10 @@ export async function createCurseForgeInstall(
 		},
 		async install(game) {
 			const file = await matchingFile(projectId, game, pinned)
-			if (!file) throw new Error(`没有适用于 ${game.game_version} / ${game.loader} 的模组版本。`)
+			if (!file)
+				throw new Error(
+					translate(noFileMessage, { gameVersion: game.game_version, loader: game.loader }),
+				)
 			const task = startDownload({
 				instanceId: game.id,
 				projectId,

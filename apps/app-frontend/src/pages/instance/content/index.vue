@@ -2,13 +2,15 @@
 	<ReadyTransition :pending="loading">
 		<div ref="dropRegion" class="content-drop-region" :class="{ 'is-dragging': isDraggingContent }">
 			<div v-if="isAddingLocalFiles" class="local-install-status" role="status" aria-live="polite">
-				<span
-					>正在添加 {{ localInstallProgress }} / {{ localInstallTotal }}：{{
-						localInstallName
-					}}</span
-				>
+				<span>{{
+					formatMessage(localMessages.adding, {
+						done: localInstallProgress,
+						total: localInstallTotal,
+						name: localInstallName,
+					})
+				}}</span>
 				<Button :disabled="localInstallCanceled" @click="localInstallCanceled = true">
-					{{ localInstallCanceled ? '正在停止…' : '取消' }}
+					{{ formatMessage(localInstallCanceled ? localMessages.stopping : localMessages.cancel) }}
 				</Button>
 			</div>
 			<ContentPageLayout :highlighted-item-id="highlightedItemId">
@@ -103,7 +105,7 @@
 			</ContentPageLayout>
 			<div v-if="isDraggingContent" class="content-drop-hint" role="status">
 				<FolderOpenIcon aria-hidden="true" />
-				<strong>松开以添加文件</strong>
+				<strong>{{ formatMessage(localMessages.dropToAdd) }}</strong>
 			</div>
 		</div>
 	</ReadyTransition>
@@ -189,6 +191,24 @@ import { injectInstancePage } from '../instance-context'
 import { instanceContentQueryOptions, instanceKeys } from '../query-options'
 import { injectSharedInstance } from '../shared-instance-context'
 
+const localMessages = defineMessages({
+	adding: {
+		id: 'gecl.instance.content.adding',
+		defaultMessage: '正在添加 {done} / {total}：{name}',
+	},
+	stopping: { id: 'gecl.instance.content.stopping', defaultMessage: '正在停止…' },
+	cancel: { id: 'gecl.instance.content.cancel', defaultMessage: '取消' },
+	dropToAdd: { id: 'gecl.instance.content.drop-to-add', defaultMessage: '松开以添加文件' },
+	modpackFile: {
+		id: 'gecl.instance.content.modpack-file',
+		defaultMessage: '整合包请通过“导入整合包”添加，不能作为单个模组安装。',
+	},
+	addFailed: { id: 'gecl.instance.content.add-failed', defaultMessage: '未能添加：{name}' },
+	sourceMismatch: {
+		id: 'gecl.instance.content.source-mismatch',
+		defaultMessage: '模组版本来源不匹配',
+	},
+})
 const messages = defineMessages({
 	modpackContentHeader: {
 		id: 'app.instance.content.managed-content.modpack-header',
@@ -812,14 +832,14 @@ async function installLocalFiles(paths: string[]) {
 			localInstallName.value = filename
 			try {
 				if (filename.toLowerCase().endsWith('.mrpack')) {
-					throw new Error('整合包请通过“导入整合包”添加，不能作为单个模组安装。')
+					throw new Error(formatMessage(localMessages.modpackFile))
 				}
 				const installedPath = await add_project_from_path(targetInstanceId, path)
 				addedFiles.push({ filename, installedPath })
 			} catch (error) {
 				addNotification({
 					type: 'error',
-					title: `未能添加：${filename}`,
+					title: formatMessage(localMessages.addFailed, { name: filename }),
 					text:
 						error instanceof Error
 							? error.message
@@ -1107,7 +1127,8 @@ async function switchProjectVersion(mod: ContentItem, version: Labrinth.Versions
 
 	try {
 		if (mod.platform?.name === 'curseforge') {
-			if (!version.id.startsWith('curseforge:')) throw new Error('模组版本来源不匹配')
+			if (!version.id.startsWith('curseforge:'))
+				throw new Error(formatMessage(localMessages.sourceMismatch))
 			const task = startCurseforgeDownload({
 				instanceId: instance.value.id,
 				projectId: mod.platform.project_id,

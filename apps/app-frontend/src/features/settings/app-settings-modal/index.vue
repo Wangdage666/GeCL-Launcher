@@ -3,6 +3,7 @@ import {
 	CodeIcon,
 	CoffeeIcon,
 	GaugeIcon,
+	LanguagesIcon,
 	PaintbrushIcon,
 	RefreshCwIcon,
 	Settings2Icon,
@@ -28,6 +29,7 @@ import { computed, ref } from 'vue'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import AppearanceSettings from '@/features/settings/display/appearance-settings.vue'
 import BehaviorSettings from '@/features/settings/display/behavior-settings.vue'
+import LanguageSettings from '@/features/settings/display/language-settings.vue'
 import JavaAndMemorySettings from '@/features/settings/instance-defaults/java-and-memory-settings/index.vue'
 import LaunchHooksSettings from '@/features/settings/instance-defaults/launch-hooks-settings.vue'
 import WindowSettings from '@/features/settings/instance-defaults/window-settings.vue'
@@ -92,6 +94,12 @@ const tabs = [
 		category: tabCategories.display,
 		icon: Settings2Icon,
 		content: BehaviorSettings,
+	},
+	{
+		name: defineMessage({ id: 'gecl.settings.tabs.language', defaultMessage: '语言' }),
+		category: tabCategories.display,
+		icon: LanguagesIcon,
+		content: LanguageSettings,
 	},
 	{
 		name: defineMessage({
@@ -247,6 +255,8 @@ const { data: appInfo } = useQuery({
 })
 
 const messages = defineMessages({
+	nameDataCredit: { id: 'gecl.settings.credit.name-data', defaultMessage: '中文名数据：' },
+	mcmod: { id: 'gecl.settings.credit.mcmod', defaultMessage: 'MC百科' },
 	downloading: {
 		id: 'app.settings.downloading',
 		defaultMessage: 'Downloading v{version}',
@@ -316,12 +326,13 @@ const messages = defineMessages({
 					</div>
 				</div>
 				<p class="m-0 mt-2 text-xs">
-					中文名数据：<a
+					{{ formatMessage(messages.nameDataCredit)
+					}}<a
 						href="https://www.mcmod.cn/"
 						target="_blank"
 						rel="noopener noreferrer"
 						class="whitespace-nowrap text-secondary underline"
-						>MC百科</a
+						>{{ formatMessage(messages.mcmod) }}</a
 					>
 					·
 					<a

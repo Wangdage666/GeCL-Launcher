@@ -1,8 +1,14 @@
 import type { Labrinth } from '@modrinth/api-client'
+import { defineMessage } from '@modrinth/ui'
+import { translate } from '@/helpers/translate'
 import { cachedMcmodEntry, displayModName, rememberMcmod } from '@/features/mcmod'
 import type { LinkedMcmodEntry } from '@/features/mcmod/parser'
 import { mcmodProject, search, type Project, type Search } from './api'
 export const projects = new Map<string, Project>()
+const listSeparator = defineMessage({
+	id: 'gecl.curseforge.project.list-separator',
+	defaultMessage: '、',
+})
 export const projectKey = (id: number) => `curseforge:${id}`
 export const isCurseForge = (id: string) => id.startsWith('curseforge:')
 export function toSearchResult(project: Project): Labrinth.Search.v3.ResultSearchProject {
@@ -15,7 +21,7 @@ export function toSearchResult(project: Project): Labrinth.Search.v3.ResultSearc
 		slug: project.slug,
 		name: displayModName(project.name, cachedMcmodEntry(mcmodProject(project))),
 		summary: project.summary,
-		author: project.authors.map((author) => author.name).join('、'),
+		author: project.authors.map((author) => author.name).join(translate(listSeparator)),
 		author_id: null,
 		organization: null,
 		organization_id: null,

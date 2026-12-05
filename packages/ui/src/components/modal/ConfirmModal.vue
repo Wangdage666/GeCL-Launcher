@@ -20,18 +20,26 @@
 			</template>
 			<slot />
 			<label v-if="hasToType" for="confirmation">
-				<span> 要确认继续，请在下方输入 <span class="font-semibold text-contrast">{{ confirmationText }}</span> ： </span>
+				<IntlFormatted
+					:message-id="geclUiMessages.confirmPrompt"
+					:values="{ text: confirmationText }"
+				>
+					<template #b="{ children }"
+						><span class="font-semibold text-contrast"><component :is="() => children" /></span
+					></template>
+				</IntlFormatted>
 			</label>
 			<Input
 				v-if="hasToType"
 				id="confirmation"
 				v-model="confirmation_typed"
-				placeholder="在此输入…"
+				:placeholder="formatMessage(geclUiMessages.typeHere)"
 				wrapper-class="max-w-[20rem]"
 			/>
 			<div class="flex gap-2 justify-end">
 				<Button @click="hide()">
-					<XIcon /> 取消 </Button>
+					<XIcon /> {{ formatMessage(commonMessages.cancelButton) }}
+				</Button>
 				<Button
 					type="colored"
 					:color="danger ? 'red' : 'brand'"
@@ -52,10 +60,15 @@ import { renderString } from '@modrinth/utils'
 import { computed, ref } from 'vue'
 
 import { Button } from '#ui/components/base/buttons'
+import IntlFormatted from '#ui/components/base/IntlFormatted.vue'
+import { commonMessages } from '#ui/utils/common-messages'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 import Input from '../base/inputs/Input.vue'
 import NewModal from './NewModal.vue'
 
+const { formatMessage } = useVIntl()
 const props = defineProps({
 	confirmationText: {
 		type: String,
@@ -67,7 +80,7 @@ const props = defineProps({
 	},
 	title: {
 		type: String,
-		default: "未设置标题",
+		default: '未设置标题',
 		required: true,
 	},
 	description: {

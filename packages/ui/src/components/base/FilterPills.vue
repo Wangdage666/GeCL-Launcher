@@ -8,7 +8,7 @@
 				:aria-pressed="modelValue.length === 0"
 				@click="modelValue = []"
 			>
-				<slot name="all"> 全部 </slot>
+				<slot name="all"> {{ formatMessage(geclUiMessages.all) }} </slot>
 			</button>
 			<button
 				v-for="option in options"
@@ -26,6 +26,11 @@
 
 <script setup lang="ts">
 import { FilterIcon } from '@modrinth/assets'
+
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
+
+const { formatMessage } = useVIntl()
 
 export interface FilterPillOption {
 	id: string

@@ -1,7 +1,11 @@
+import { defineMessages } from '@modrinth/ui'
 import { fetch } from '@tauri-apps/plugin-http'
 import { bundledMcmodClass, bundledMcmodEntry, loadBundledMcmod } from './bundled'
+import { translate } from '@/helpers/translate'
+import { chineseInterface } from '@/i18n.config'
+
 import {
-	displayModName,
+	displayModName as chineseDisplayName,
 	linkedEntry,
 	linkedToProject,
 	mcmodUrl,
@@ -12,7 +16,11 @@ import {
 	type McmodEntry,
 	type McmodProject,
 } from './parser'
-export { displayModName, mcmodUrl }
+export { mcmodUrl }
+/** MC百科's Chinese name is shown only when the interface itself is Chinese. */
+export function displayModName(original: string, entry: McmodEntry | null): string {
+	return chineseInterface() ? chineseDisplayName(original, entry) : original
+}
 export { loadBundledMcmod }
 void loadBundledMcmod()
 export type { McmodEntry, McmodProject }
@@ -178,6 +186,10 @@ function createLane(spacing: number) {
 const searchLane = createLane(1000)
 const pageLane = createLane(250)
 const SEARCH_THROTTLED = '搜索太频繁'
+const mcmodMessages = defineMessages({
+	throttled: { id: 'gecl.mcmod.throttled', defaultMessage: 'MC百科搜索太频繁，请稍后重试' },
+	unavailable: { id: 'gecl.mcmod.unavailable', defaultMessage: '暂时无法查询 MC 百科，请重试。' },
+})
 export async function publicHtml(
 	url: string,
 	signal?: AbortSignal,
@@ -188,7 +200,7 @@ export async function publicHtml(
 		const text = await fetchPublicHtml(url, signal, priority, search)
 		if (!search || !text.includes(SEARCH_THROTTLED)) return text
 		// A throttled page is not a "no results" answer, so it must never be cached as a miss.
-		if (attempt >= 2) throw new Error('MC百科搜索太频繁，请稍后重试')
+		if (attempt >= 2) throw new Error(translate(mcmodMessages.throttled))
 		await new Promise((resolve) => setTimeout(resolve, 1500))
 		signal?.throwIfAborted()
 	}
@@ -329,7 +341,7 @@ export async function resolveMcmod(
 		const result = await work
 		if (signal?.aborted) return null
 		if (!result.entry && result.failed && options.throwOnError)
-			throw new Error('暂时无法查询 MC 百科，请重试。')
+			throw new Error(translate(mcmodMessages.unavailable))
 		return result.entry
 	} finally {
 		if (pending.get(key) === work) pending.delete(key)

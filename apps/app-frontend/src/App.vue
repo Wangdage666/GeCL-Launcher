@@ -421,6 +421,9 @@ onUnmounted(async () => {
 })
 
 const { formatMessage } = useVIntl()
+const navMessages = defineMessages({
+	skins: { id: 'gecl.nav.skins', defaultMessage: '皮肤' },
+})
 const formatBytes = useFormatBytes()
 
 const messages = defineMessages({
@@ -1579,9 +1582,14 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 					</NavButton>
 				</QuickInstanceSwitcher>
 			</suspense>
-			<NavButton aria-label="皮肤" v-tooltip.right="'皮肤'" to="/skins"><ShirtIcon /></NavButton>
 			<NavButton
-				aria-label="设置"
+				:aria-label="formatMessage(navMessages.skins)"
+				v-tooltip.right="formatMessage(navMessages.skins)"
+				to="/skins"
+				><ShirtIcon
+			/></NavButton>
+			<NavButton
+				:aria-label="formatMessage(commonMessages.settingsLabel)"
 				v-tooltip.right="formatMessage(commonMessages.settingsLabel)"
 				:to="settingsActions.openSettings"
 			>

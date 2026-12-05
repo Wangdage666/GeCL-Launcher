@@ -69,6 +69,14 @@ type InstallingProjectDisplay = {
 const LOADER_ORDER = ['vanilla', 'fabric', 'quilt', 'neoforge', 'forge']
 const SUPPORTED_LOADERS: Set<string> = new Set(['vanilla', 'forge', 'fabric', 'quilt', 'neoforge'])
 const VANILLA_COMPATIBLE_LOADERS: Set<string> = new Set(['minecraft', 'datapack'])
+const noCompatibleFileMessage = defineMessage({
+	id: 'gecl.content-install.no-compatible-file',
+	defaultMessage: '没有适用于这个游戏版本和加载器的模组文件。',
+})
+const instanceNotFoundMessage = defineMessage({
+	id: 'gecl.content-install.instance-not-found',
+	defaultMessage: '找不到游戏版本',
+})
 const noCompatibleVersionsMessage = defineMessage({
 	id: 'app.content-install.no-compatible-versions',
 	defaultMessage:
@@ -672,13 +680,13 @@ export function createContentInstall(opts: {
 			const row = instances.value.find((item) => item.id === instance.id)
 			if (row?.installing || row?.installed) return
 			if (row?.compatible === false) {
-				opts.handleError('没有适用于这个游戏版本和加载器的模组文件。')
+				opts.handleError(formatMessage(noCompatibleFileMessage))
 				return
 			}
 			if (row) row.installing = true
 			try {
 				const game = await get(instance.id)
-				if (!game) throw new Error('找不到游戏版本')
+				if (!game) throw new Error(formatMessage(instanceNotFoundMessage))
 				const result = await adapter.install(game)
 				await queryClient.invalidateQueries({ queryKey: ['instances'] })
 				if (row) row.installed = true
@@ -952,7 +960,7 @@ export function createContentInstall(opts: {
 			}
 			if (instanceId) {
 				const game = await get(instanceId)
-				if (!game) throw new Error('找不到游戏版本')
+				if (!game) throw new Error(formatMessage(instanceNotFoundMessage))
 				const result = await adapter.install(game)
 				await queryClient.invalidateQueries({ queryKey: ['instances'] })
 				callback(result.versionId, result.projectIds)

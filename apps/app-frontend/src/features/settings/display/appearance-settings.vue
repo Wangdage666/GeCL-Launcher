@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { CheckIcon, ImageIcon, RotateCounterClockwiseIcon, XIcon } from '@modrinth/assets'
-import { Button, Toggle, useSavable } from '@modrinth/ui'
+import { Button, defineMessages, Toggle, useSavable, useVIntl } from '@modrinth/ui'
 import { convertFileSrc } from '@tauri-apps/api/core'
 import { open } from '@tauri-apps/plugin-dialog'
 import { platform } from '@tauri-apps/plugin-os'
@@ -23,6 +23,54 @@ import {
 import { injectAppSettingsModal } from '@/features/settings/app-settings-modal/context'
 
 const theme = useTheme()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	modeLight: { id: 'gecl.appearance.mode.light', defaultMessage: '浅色' },
+	modeDark: { id: 'gecl.appearance.mode.dark', defaultMessage: '深色' },
+	modeOled: { id: 'gecl.appearance.mode.oled', defaultMessage: '纯黑' },
+	modeSystem: { id: 'gecl.appearance.mode.system', defaultMessage: '跟随系统' },
+	modeRetro: { id: 'gecl.appearance.mode.retro', defaultMessage: '复古' },
+	loadFailed: { id: 'gecl.appearance.load-failed', defaultMessage: '无法读取外观设置，请重试' },
+	imageFilter: { id: 'gecl.appearance.image-filter', defaultMessage: '图片' },
+	importFailed: { id: 'gecl.appearance.import-failed', defaultMessage: '无法导入图片，请更换图片' },
+	invalidColor: {
+		id: 'gecl.appearance.invalid-color',
+		defaultMessage: '请输入六位十六进制颜色，例如 #176fb0',
+	},
+	saveFailed: { id: 'gecl.appearance.save-failed', defaultMessage: '无法保存外观，请重试' },
+	retry: { id: 'gecl.appearance.retry', defaultMessage: '重试' },
+	modeHeading: { id: 'gecl.appearance.mode-heading', defaultMessage: '界面模式' },
+	accentHeading: { id: 'gecl.appearance.accent-heading', defaultMessage: '主题色' },
+	accentPresets: { id: 'gecl.appearance.accent-presets', defaultMessage: '预设主题色' },
+	customAccent: { id: 'gecl.appearance.custom-accent', defaultMessage: '自定义' },
+	accentCode: { id: 'gecl.appearance.accent-code', defaultMessage: '主题色代码' },
+	backgroundHeading: { id: 'gecl.appearance.background-heading', defaultMessage: '背景图片' },
+	showBackground: { id: 'gecl.appearance.show-background', defaultMessage: '显示背景图片' },
+	backgroundPreview: { id: 'gecl.appearance.background-preview', defaultMessage: '背景效果预览' },
+	previewInstance: { id: 'gecl.appearance.preview-instance', defaultMessage: '游戏版本' },
+	previewPlay: { id: 'gecl.appearance.preview-play', defaultMessage: '开始游戏' },
+	backgroundUnavailable: {
+		id: 'gecl.appearance.background-unavailable',
+		defaultMessage: '图片不可用，请重新选择',
+	},
+	noBackground: { id: 'gecl.appearance.no-background', defaultMessage: '未设置背景' },
+	processing: { id: 'gecl.appearance.processing', defaultMessage: '正在处理…' },
+	changeImage: { id: 'gecl.appearance.change-image', defaultMessage: '更换图片' },
+	chooseImage: { id: 'gecl.appearance.choose-image', defaultMessage: '选择图片' },
+	remove: { id: 'gecl.appearance.remove', defaultMessage: '移除' },
+	blur: { id: 'gecl.appearance.blur', defaultMessage: '背景模糊' },
+	overlay: { id: 'gecl.appearance.overlay', defaultMessage: '背景遮罩' },
+	surfaceOpacity: { id: 'gecl.appearance.surface-opacity', defaultMessage: '面板不透明度' },
+	position: { id: 'gecl.appearance.position', defaultMessage: '图片对齐' },
+	positionCenter: { id: 'gecl.appearance.position-center', defaultMessage: '居中' },
+	positionTop: { id: 'gecl.appearance.position-top', defaultMessage: '顶部' },
+	positionBottom: { id: 'gecl.appearance.position-bottom', defaultMessage: '底部' },
+	otherOptions: { id: 'gecl.appearance.other-options', defaultMessage: '其他外观选项' },
+	shadows: { id: 'gecl.appearance.shadows', defaultMessage: '界面阴影' },
+	restartRequired: { id: 'gecl.appearance.restart-required', defaultMessage: '重新启动后生效' },
+	nativeDecorations: { id: 'gecl.appearance.native-decorations', defaultMessage: '系统标题栏' },
+	restoreDefaults: { id: 'gecl.appearance.restore-defaults', defaultMessage: '恢复默认外观' },
+})
 const appSettings = useAppSettings()
 const settingsModal = injectAppSettingsModal()
 const error = ref('')
@@ -65,13 +113,17 @@ const { saved, current, changes, saving, hasChanges, reset, save } = useSavable(
 	},
 )
 
-const modes: { value: ColorTheme; label: string }[] = [
-	{ value: 'light', label: '浅色' },
-	{ value: 'dark', label: '深色' },
-	{ value: 'oled', label: '纯黑' },
-	{ value: 'system', label: '跟随系统' },
-]
-if (theme.preferred === 'retro') modes.push({ value: 'retro', label: '复古' })
+const modes = computed(() => {
+	const list: { value: ColorTheme; label: string }[] = [
+		{ value: 'light', label: formatMessage(messages.modeLight) },
+		{ value: 'dark', label: formatMessage(messages.modeDark) },
+		{ value: 'oled', label: formatMessage(messages.modeOled) },
+		{ value: 'system', label: formatMessage(messages.modeSystem) },
+	]
+	if (theme.preferred === 'retro')
+		list.push({ value: 'retro', label: formatMessage(messages.modeRetro) })
+	return list
+})
 
 const selectedBackground = computed(() => {
 	const id = current.value.visual.backgroundId
@@ -117,7 +169,7 @@ async function load(): Promise<void> {
 		reset()
 		ready.value = true
 	} catch {
-		error.value = '无法读取外观设置，请重试'
+		error.value = formatMessage(messages.loadFailed)
 	}
 }
 
@@ -128,7 +180,9 @@ async function chooseBackground(): Promise<void> {
 		const source = await open({
 			multiple: false,
 			directory: false,
-			filters: [{ name: '图片', extensions: ['jpg', 'jpeg', 'png', 'webp'] }],
+			filters: [
+				{ name: formatMessage(messages.imageFilter), extensions: ['jpg', 'jpeg', 'png', 'webp'] },
+			],
 		})
 		if (typeof source !== 'string') return
 		const background = await importBackground(source)
@@ -141,7 +195,7 @@ async function chooseBackground(): Promise<void> {
 		current.value.visual.backgroundId = background.id
 		current.value.visual.backgroundEnabled = true
 	} catch (value) {
-		error.value = errorMessage(value, '无法导入图片，请更换图片')
+		error.value = errorMessage(value, formatMessage(messages.importFailed))
 	} finally {
 		importing.value = false
 	}
@@ -154,7 +208,7 @@ function updateCustomColor(event: Event): void {
 		error.value = ''
 	} else {
 		input.value = current.value.visual.accentColor
-		error.value = '请输入六位十六进制颜色，例如 #176fb0'
+		error.value = formatMessage(messages.invalidColor)
 	}
 }
 
@@ -171,7 +225,7 @@ async function saveAppearance(): Promise<void> {
 		await save()
 		if (previousId) cleanupIds.add(previousId)
 	} catch (value) {
-		error.value = errorMessage(value, '无法保存外观，请重试')
+		error.value = errorMessage(value, formatMessage(messages.saveFailed))
 	}
 }
 
@@ -200,12 +254,14 @@ onBeforeUnmount(() => {
 	<div class="gecl-appearance-settings">
 		<div v-if="error" role="alert" class="appearance-error">
 			<span>{{ error }}</span
-			><button v-if="!ready" class="retry-button" @click="load">重试</button>
+			><button v-if="!ready" class="retry-button" @click="load">
+				{{ formatMessage(messages.retry) }}
+			</button>
 		</div>
 		<fieldset :disabled="!ready || saving || importing" :aria-busy="!ready || saving || importing">
 			<section aria-labelledby="appearance-mode-heading">
-				<h2 id="appearance-mode-heading">界面模式</h2>
-				<div class="mode-options" role="group" aria-label="界面模式">
+				<h2 id="appearance-mode-heading">{{ formatMessage(messages.modeHeading) }}</h2>
+				<div class="mode-options" role="group" :aria-label="formatMessage(messages.modeHeading)">
 					<button
 						v-for="mode in modes"
 						:key="mode.value"
@@ -218,14 +274,18 @@ onBeforeUnmount(() => {
 				</div>
 			</section>
 			<section aria-labelledby="appearance-accent-heading">
-				<h2 id="appearance-accent-heading">主题色</h2>
+				<h2 id="appearance-accent-heading">{{ formatMessage(messages.accentHeading) }}</h2>
 				<div class="accent-controls">
-					<div class="accent-swatches" role="group" aria-label="预设主题色">
+					<div
+						class="accent-swatches"
+						role="group"
+						:aria-label="formatMessage(messages.accentPresets)"
+					>
 						<button
 							v-for="preset in ACCENT_PRESETS"
 							:key="preset.color"
-							:aria-label="preset.name"
-							:title="preset.name"
+							:aria-label="formatMessage(preset.name)"
+							:title="formatMessage(preset.name)"
 							:aria-pressed="current.visual.accentColor === preset.color"
 							class="accent-swatch"
 							:style="{ '--swatch': preset.color }"
@@ -235,12 +295,12 @@ onBeforeUnmount(() => {
 						</button>
 					</div>
 					<div class="custom-accent">
-						<label for="appearance-color">自定义</label>
+						<label for="appearance-color">{{ formatMessage(messages.customAccent) }}</label>
 						<input id="appearance-color" v-model="current.visual.accentColor" type="color" />
 						<input
 							class="color-hex"
 							:value="current.visual.accentColor"
-							aria-label="主题色代码"
+							:aria-label="formatMessage(messages.accentCode)"
 							maxlength="7"
 							spellcheck="false"
 							@change="updateCustomColor"
@@ -253,18 +313,20 @@ onBeforeUnmount(() => {
 				:class="{ 'has-background': selectedBackground }"
 			>
 				<div class="section-title-row">
-					<h2 id="appearance-background-heading">背景图片</h2>
+					<h2 id="appearance-background-heading">
+						{{ formatMessage(messages.backgroundHeading) }}
+					</h2>
 					<Toggle
 						v-if="selectedBackground"
 						v-model="current.visual.backgroundEnabled"
-						aria-label="显示背景图片"
+						:aria-label="formatMessage(messages.showBackground)"
 					/>
 				</div>
 				<div
 					v-if="selectedBackground"
 					class="background-preview"
 					:class="{ 'background-disabled': !current.visual.backgroundEnabled }"
-					aria-label="背景效果预览"
+					:aria-label="formatMessage(messages.backgroundPreview)"
 				>
 					<div class="preview-photo" :style="photoStyle"></div>
 					<div class="preview-overlay"></div>
@@ -273,18 +335,27 @@ onBeforeUnmount(() => {
 							<span></span><span class="preview-nav-active"></span><span></span>
 						</div>
 						<div class="preview-content">
-							<strong>游戏版本</strong><span class="preview-detail">Minecraft · Forge</span
-							><span class="preview-action">开始游戏</span>
+							<strong>{{ formatMessage(messages.previewInstance) }}</strong
+							><span class="preview-detail">Minecraft · Forge</span
+							><span class="preview-action">{{ formatMessage(messages.previewPlay) }}</span>
 						</div>
 					</div>
 				</div>
 				<div class="background-actions">
 					<span v-if="!selectedBackground" class="background-status">{{
-						current.visual.backgroundId ? '图片不可用，请重新选择' : '未设置背景'
+						formatMessage(
+							current.visual.backgroundId ? messages.backgroundUnavailable : messages.noBackground,
+						)
 					}}</span>
 					<Button :loading="importing" @click="chooseBackground">
 						<ImageIcon />{{
-							importing ? '正在处理…' : selectedBackground ? '更换图片' : '选择图片'
+							formatMessage(
+								importing
+									? messages.processing
+									: selectedBackground
+										? messages.changeImage
+										: messages.chooseImage,
+							)
 						}}
 					</Button>
 					<Button
@@ -292,61 +363,66 @@ onBeforeUnmount(() => {
 						type="quiet"
 						@click="current.visual.backgroundId = null"
 					>
-						<XIcon />移除
+						<XIcon />{{ formatMessage(messages.remove) }}
 					</Button>
 				</div>
 				<div v-if="selectedBackground" class="background-controls">
 					<label class="range-control"
 						><span
-							>背景模糊 <output>{{ current.visual.blur }} px</output></span
+							>{{ formatMessage(messages.blur) }}
+							<output>{{ current.visual.blur }} px</output></span
 						><input
 							v-model.number="current.visual.blur"
 							type="range"
 							min="0"
 							max="24"
-							aria-label="背景模糊"
+							:aria-label="formatMessage(messages.blur)"
 					/></label>
 					<label class="range-control"
 						><span
-							>背景遮罩 <output>{{ current.visual.overlay }}%</output></span
+							>{{ formatMessage(messages.overlay) }}
+							<output>{{ current.visual.overlay }}%</output></span
 						><input
 							v-model.number="current.visual.overlay"
 							type="range"
 							min="0"
 							max="60"
-							aria-label="背景遮罩"
+							:aria-label="formatMessage(messages.overlay)"
 					/></label>
 					<label class="range-control"
 						><span
-							>面板不透明度 <output>{{ current.visual.surfaceOpacity }}%</output></span
+							>{{ formatMessage(messages.surfaceOpacity) }}
+							<output>{{ current.visual.surfaceOpacity }}%</output></span
 						><input
 							v-model.number="current.visual.surfaceOpacity"
 							type="range"
 							min="80"
 							max="100"
-							aria-label="面板不透明度"
+							:aria-label="formatMessage(messages.surfaceOpacity)"
 					/></label>
 					<div class="position-control">
-						<label for="appearance-position">图片对齐</label
+						<label for="appearance-position">{{ formatMessage(messages.position) }}</label
 						><select id="appearance-position" v-model="current.visual.position">
-							<option value="center">居中</option>
-							<option value="top">顶部</option>
-							<option value="bottom">底部</option>
+							<option value="center">{{ formatMessage(messages.positionCenter) }}</option>
+							<option value="top">{{ formatMessage(messages.positionTop) }}</option>
+							<option value="bottom">{{ formatMessage(messages.positionBottom) }}</option>
 						</select>
 					</div>
 				</div>
 			</section>
-			<section class="appearance-advanced" aria-label="其他外观选项">
+			<section class="appearance-advanced" :aria-label="formatMessage(messages.otherOptions)">
 				<div class="toggle-row">
-					<label for="appearance-shadows">界面阴影</label
+					<label for="appearance-shadows">{{ formatMessage(messages.shadows) }}</label
 					><Toggle id="appearance-shadows" v-model="current.advancedRendering" />
 				</div>
 				<div v-if="os !== 'macos'" class="toggle-row">
-					<label for="appearance-native" title="重新启动后生效">系统标题栏</label
+					<label for="appearance-native" :title="formatMessage(messages.restartRequired)">{{
+						formatMessage(messages.nativeDecorations)
+					}}</label
 					><Toggle id="appearance-native" v-model="current.nativeDecorations" />
 				</div>
 				<Button type="quiet" @click="restoreDefaults">
-					<RotateCounterClockwiseIcon />恢复默认外观
+					<RotateCounterClockwiseIcon />{{ formatMessage(messages.restoreDefaults) }}
 				</Button>
 			</section>
 		</fieldset>

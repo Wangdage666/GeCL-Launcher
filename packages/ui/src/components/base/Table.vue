@@ -72,7 +72,9 @@
 					<tr v-if="data.length === 0" key="empty" class="bg-surface-2">
 						<td :colspan="columnSpan" class="border-solid border-0 border-t border-surface-4 p-0">
 							<slot name="empty-state">
-								<div class="text-secondary flex h-64 items-center justify-center"> 暂无数据。 </div>
+								<div class="text-secondary flex h-64 items-center justify-center">
+									{{ formatMessage(geclUiMessages.noData) }}
+								</div>
 							</slot>
 						</td>
 					</tr>
@@ -130,7 +132,9 @@
 					<tr v-if="data.length === 0" class="bg-surface-2">
 						<td :colspan="columnSpan" class="border-solid border-0 border-t border-surface-4 p-0">
 							<slot name="empty-state">
-								<div class="text-secondary flex h-64 items-center justify-center"> 暂无数据。 </div>
+								<div class="text-secondary flex h-64 items-center justify-center">
+									{{ formatMessage(geclUiMessages.noData) }}
+								</div>
 							</slot>
 						</td>
 					</tr>
@@ -213,6 +217,8 @@ import { computed, ref, toRef, useSlots } from 'vue'
 
 import { useVirtualScroll } from '../../composables/virtual-scroll'
 import Checkbox from './Checkbox.vue'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 export type TableColumnAlign = 'left' | 'center' | 'right'
 export type SortDirection = 'asc' | 'desc'
@@ -237,6 +243,7 @@ export interface TableColumn<K extends string = string> {
 	cellClass?: string
 }
 
+const { formatMessage } = useVIntl()
 const props = withDefaults(
 	defineProps<{
 		columns: TableColumn<K>[]

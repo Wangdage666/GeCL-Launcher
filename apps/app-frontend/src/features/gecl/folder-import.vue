@@ -4,6 +4,7 @@ import { open } from '@tauri-apps/plugin-dialog'
 import { useQueryClient } from '@tanstack/vue-query'
 import { nextTick, onMounted, ref } from 'vue'
 import { XIcon } from '@modrinth/assets'
+import { defineMessages, useVIntl } from '@modrinth/ui'
 import { instanceKeys } from '@/pages/instance/query-options'
 
 type Game = {
@@ -19,6 +20,43 @@ type Game = {
 	worlds: string[]
 }
 const emit = defineEmits<{ close: [] }>()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	modFiles: { id: 'gecl.folder-import.mod-files', defaultMessage: '模组文件' },
+	shaderFiles: { id: 'gecl.folder-import.shader-files', defaultMessage: '光影文件' },
+	resourcePackFiles: { id: 'gecl.folder-import.resource-pack-files', defaultMessage: '资源包文件' },
+	vanilla: { id: 'gecl.folder-import.vanilla', defaultMessage: '原版' },
+	chooseTitle: { id: 'gecl.folder-import.choose-title', defaultMessage: '选择已安装的游戏文件夹' },
+	imported: {
+		id: 'gecl.folder-import.imported',
+		defaultMessage: '已导入 {name}。首次使用时请补全运行环境。',
+	},
+	title: { id: 'gecl.folder-import.title', defaultMessage: '从文件夹导入游戏' },
+	close: { id: 'gecl.folder-import.close', defaultMessage: '关闭' },
+	description: {
+		id: 'gecl.folder-import.description',
+		defaultMessage: '选择单个游戏版本文件夹，或包含 versions 的 .minecraft 目录。',
+	},
+	detecting: { id: 'gecl.folder-import.detecting', defaultMessage: '正在识别…' },
+	chooseFolder: { id: 'gecl.folder-import.choose-folder', defaultMessage: '选择文件夹' },
+	mods: { id: 'gecl.folder-import.mods', defaultMessage: '模组' },
+	shaders: { id: 'gecl.folder-import.shaders', defaultMessage: '光影包' },
+	resourcePacks: { id: 'gecl.folder-import.resource-packs', defaultMessage: '资源包' },
+	worlds: { id: 'gecl.folder-import.worlds', defaultMessage: '存档' },
+	help: {
+		id: 'gecl.folder-import.help',
+		defaultMessage:
+			'导入前请退出游戏。已在 profiles 中的版本直接登记，其他目录复制到游戏数据目录；不移动源文件。缺少的运行文件会在安装时补全。',
+	},
+	copying: {
+		id: 'gecl.folder-import.copying',
+		defaultMessage: '正在复制并登记游戏… {done} / {total} MB',
+	},
+	cancelImport: { id: 'gecl.folder-import.cancel-import', defaultMessage: '取消导入' },
+	done: { id: 'gecl.folder-import.done', defaultMessage: '完成' },
+	cancel: { id: 'gecl.folder-import.cancel', defaultMessage: '取消' },
+	importSelected: { id: 'gecl.folder-import.import-selected', defaultMessage: '导入所选版本' },
+})
 const dialog = ref<HTMLDialogElement>()
 const games = ref<Game[]>([])
 const selected = ref(0)
@@ -30,12 +68,12 @@ const progress = ref<[number, number]>([0, 0])
 const jobId = ref('')
 const queryClient = useQueryClient()
 const contentGroups = [
-	['mods', '模组文件'],
-	['shaderpacks', '光影文件'],
-	['resourcepacks', '资源包文件'],
+	['mods', messages.modFiles],
+	['shaderpacks', messages.shaderFiles],
+	['resourcepacks', messages.resourcePackFiles],
 ] as const
 const loaderNames: Record<string, string> = {
-	vanilla: '原版',
+	vanilla: formatMessage(messages.vanilla),
 	fabric: 'Fabric',
 	forge: 'Forge',
 	neoforge: 'NeoForge',
@@ -46,7 +84,11 @@ const message = (e: unknown) => (e as { message?: string })?.message ?? String(e
 async function choose() {
 	let directory: string | string[] | null
 	try {
-		directory = await open({ directory: true, multiple: false, title: '选择已安装的游戏文件夹' })
+		directory = await open({
+			directory: true,
+			multiple: false,
+			title: formatMessage(messages.chooseTitle),
+		})
 	} catch (e) {
 		error.value = message(e)
 		return
@@ -86,7 +128,7 @@ async function importGame() {
 			onProgress: channel,
 		})
 		await queryClient.invalidateQueries({ queryKey: instanceKeys.all })
-		success.value = `已导入 ${game.name}。首次使用时请补全运行环境。`
+		success.value = formatMessage(messages.imported, { name: game.name })
 		games.value = []
 	} catch (e) {
 		error.value = message(e)
@@ -119,12 +161,14 @@ onMounted(async () => {
 		@cancel.prevent="close"
 	>
 		<header>
-			<h1 id="folder-import-title">从文件夹导入游戏</h1>
-			<button :disabled="busy" aria-label="关闭" @click="close"><XIcon class="size-5" /></button>
+			<h1 id="folder-import-title">{{ formatMessage(messages.title) }}</h1>
+			<button :disabled="busy" :aria-label="formatMessage(messages.close)" @click="close">
+				<XIcon class="size-5" />
+			</button>
 		</header>
-		<p>选择单个游戏版本文件夹，或包含 versions 的 .minecraft 目录。</p>
+		<p>{{ formatMessage(messages.description) }}</p>
 		<button :disabled="busy" @click="choose">
-			{{ busy && !importing ? '正在识别…' : '选择文件夹' }}
+			{{ formatMessage(busy && !importing ? messages.detecting : messages.chooseFolder) }}
 		</button>
 		<p v-if="error" role="alert" class="error">{{ error }}</p>
 		<p v-if="success" role="status">{{ success }}</p>
@@ -140,38 +184,40 @@ onMounted(async () => {
 				>
 			</label>
 			<dl>
-				<dt>模组</dt>
+				<dt>{{ formatMessage(messages.mods) }}</dt>
 				<dd>{{ games[selected].mods.length }}</dd>
-				<dt>光影包</dt>
+				<dt>{{ formatMessage(messages.shaders) }}</dt>
 				<dd>{{ games[selected].shaderpacks.length }}</dd>
-				<dt>资源包</dt>
+				<dt>{{ formatMessage(messages.resourcePacks) }}</dt>
 				<dd>{{ games[selected].resourcepacks.length }}</dd>
-				<dt>存档</dt>
+				<dt>{{ formatMessage(messages.worlds) }}</dt>
 				<dd>{{ games[selected].worlds.length }}</dd>
 			</dl>
 			<details v-for="[key, label] in contentGroups" :key="key">
-				<summary>{{ label }}</summary>
+				<summary>{{ formatMessage(label) }}</summary>
 				<ul>
 					<li v-for="name in games[selected][key]" :key="name">{{ name }}</li>
 				</ul>
 			</details>
-			<p class="help">
-				导入前请退出游戏。已在 profiles
-				中的版本直接登记，其他目录复制到游戏数据目录；不移动源文件。缺少的运行文件会在安装时补全。
-			</p>
+			<p class="help">{{ formatMessage(messages.help) }}</p>
 		</div>
 		<div v-if="importing" role="status">
 			<p>
-				正在复制并登记游戏… {{ Math.floor(progress[0] / 1048576) }} /
-				{{ Math.floor(progress[1] / 1048576) }} MB
+				{{
+					formatMessage(messages.copying, {
+						done: Math.floor(progress[0] / 1048576),
+						total: Math.floor(progress[1] / 1048576),
+					})
+				}}
 			</p>
 			<progress :value="progress[0]" :max="progress[1] || 1" />
 		</div>
 		<footer>
-			<button v-if="importing" @click="cancel">取消导入</button
-			><button v-else @click="close">{{ success ? '完成' : '取消' }}</button
+			<button v-if="importing" @click="cancel">{{ formatMessage(messages.cancelImport) }}</button
+			><button v-else @click="close">
+				{{ formatMessage(success ? messages.done : messages.cancel) }}</button
 			><button v-if="games.length" class="primary" :disabled="busy" @click="importGame">
-				导入所选版本
+				{{ formatMessage(messages.importSelected) }}
 			</button>
 		</footer>
 	</dialog>

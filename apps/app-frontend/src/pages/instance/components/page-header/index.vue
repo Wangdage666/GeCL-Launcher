@@ -14,15 +14,19 @@
 			<PageHeaderBadgeItem
 				v-if="instance.quarantined"
 				:icon="LockIcon"
-				aria-label="游戏版本锁定信息"
+				:aria-label="formatMessage(messages.lockedInfo)"
 				class="!border-orange !bg-highlight-orange !text-orange"
-			> 已锁定 </PageHeaderBadgeItem>
+			>
+				{{ formatMessage(messages.locked) }}
+			</PageHeaderBadgeItem>
 			<PageHeaderBadgeItem
 				v-else
 				:tooltip="sharedInstanceTooltip"
-				aria-label="共享游戏版本信息"
+				:aria-label="formatMessage(messages.sharedInfo)"
 				class="!border-blue !bg-highlight-blue !text-blue"
-			> 已共享 <UnknownIcon class="block size-4 shrink-0 text-current" aria-hidden="true" />
+			>
+				{{ formatMessage(messages.shared) }}
+				<UnknownIcon class="block size-4 shrink-0 text-current" aria-hidden="true" />
 			</PageHeaderBadgeItem>
 		</template>
 
@@ -41,14 +45,14 @@
 				<PageHeaderMetadataItem
 					:icon="TagIcon"
 					:icon-props="{ tag: loaderDisplayName, enforceType: 'loader' }"
-					tooltip="加载器与 Minecraft 版本"
+					:tooltip="formatMessage(messages.loaderTooltip)"
 				>
 					{{ loaderLabel }}
 				</PageHeaderMetadataItem>
 				<PageHeaderMetadataItem
 					v-if="showInstancePlayTime && playtimeLabel"
 					:icon="TimerIcon"
-					tooltip="总游戏时长"
+					:tooltip="formatMessage(messages.playtimeTooltip)"
 				>
 					{{ playtimeLabel }}
 				</PageHeaderMetadataItem>
@@ -58,7 +62,11 @@
 					:date="instance.last_played"
 					:label="formatMessage(messages.lastPlayed)"
 				/>
-				<PageHeaderMetadataItem v-else :icon="ClockIcon" tooltip="上次游玩">
+				<PageHeaderMetadataItem
+					v-else
+					:icon="ClockIcon"
+					:tooltip="formatMessage(messages.lastPlayed)"
+				>
 					{{ formatMessage(messages.neverPlayed) }}
 				</PageHeaderMetadataItem>
 			</PageHeaderMetadata>
@@ -204,6 +212,15 @@ import type { GameInstance } from '@/helpers/types'
 import InstanceHeaderServerMetadata from './instance-page-header-server-metadata.vue'
 
 const messages = defineMessages({
+	lockedInfo: { id: 'gecl.instance.header.locked-info', defaultMessage: '游戏版本锁定信息' },
+	locked: { id: 'gecl.instance.header.locked', defaultMessage: '已锁定' },
+	sharedInfo: { id: 'gecl.instance.header.shared-info', defaultMessage: '共享游戏版本信息' },
+	shared: { id: 'gecl.instance.header.shared', defaultMessage: '已共享' },
+	loaderTooltip: {
+		id: 'gecl.instance.header.loader-tooltip',
+		defaultMessage: '加载器与 Minecraft 版本',
+	},
+	playtimeTooltip: { id: 'gecl.instance.header.playtime-tooltip', defaultMessage: '总游戏时长' },
 	createShortcut: {
 		id: 'instance.action.create-shortcut',
 		defaultMessage: 'Create shortcut',
@@ -230,7 +247,7 @@ const messages = defineMessages({
 	},
 	lastPlayed: {
 		id: 'instance.last-played',
-		defaultMessage: "上次游玩",
+		defaultMessage: '上次游玩',
 	},
 	openFolder: {
 		id: 'instance.action.open-folder',

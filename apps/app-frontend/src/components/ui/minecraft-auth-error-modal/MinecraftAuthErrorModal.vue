@@ -7,7 +7,17 @@ import {
 	MessagesSquareIcon,
 	WrenchIcon,
 } from '@modrinth/assets'
-import { Admonition, Button, ButtonLink, Collapsible, IconButton, NewModal } from '@modrinth/ui'
+import {
+	Admonition,
+	Button,
+	ButtonLink,
+	Collapsible,
+	defineMessages,
+	IconButton,
+	IntlFormatted,
+	NewModal,
+	useVIntl,
+} from '@modrinth/ui'
 import { computed, ref } from 'vue'
 
 import { handleSevereError } from '@/composables/use-error.js'
@@ -15,6 +25,31 @@ import { injectMinecraftAccounts } from '@/features/minecraft-accounts/context'
 
 import { type MinecraftAuthError, minecraftAuthErrors } from './minecraft-auth-errors'
 
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	header: { id: 'gecl.auth-error-modal.header', defaultMessage: '登录失败' },
+	warning: {
+		id: 'gecl.auth-error-modal.warning',
+		defaultMessage: '无法登录微软账户，可能受到帐户权限或地区限制。',
+	},
+	cause: { id: 'gecl.auth-error-modal.cause', defaultMessage: '可能原因' },
+	fix: { id: 'gecl.auth-error-modal.fix', defaultMessage: '处理方法' },
+	unknownHeading: { id: 'gecl.auth-error-modal.unknown-heading', defaultMessage: '未知错误' },
+	unknownBody: {
+		id: 'gecl.auth-error-modal.unknown-body',
+		defaultMessage: '暂时无法判断此错误的具体原因。',
+	},
+	unknownAction: {
+		id: 'gecl.auth-error-modal.unknown-action',
+		defaultMessage:
+			'请尝试前往<link>Minecraft 登录页</link>完成登录，并按页面提示处理账户问题。反馈时请附上诊断信息。',
+	},
+	support: { id: 'gecl.auth-error-modal.support', defaultMessage: '查看支持页面' },
+	signInAgain: { id: 'gecl.auth-error-modal.sign-in-again', defaultMessage: '重新登录' },
+	diagnostics: { id: 'gecl.auth-error-modal.diagnostics', defaultMessage: '诊断信息' },
+	copyDiagnostics: { id: 'gecl.auth-error-modal.copy-diagnostics', defaultMessage: '复制诊断信息' },
+	noDetails: { id: 'gecl.auth-error-modal.no-details', defaultMessage: '未提供错误信息。' },
+})
 const modal = ref<InstanceType<typeof NewModal>>()
 const rawError = ref<string>('')
 const matchedError = ref<MinecraftAuthError | null>(null)
@@ -54,7 +89,7 @@ async function signInAgain() {
 	}
 }
 
-const debugInfo = computed(() => rawError.value || "未提供错误信息。")
+const debugInfo = computed(() => rawError.value || formatMessage(messages.noDetails))
 
 async function copyToClipboard(text: string) {
 	await navigator.clipboard.writeText(text)
@@ -66,26 +101,22 @@ async function copyToClipboard(text: string) {
 </script>
 
 <template>
-	<NewModal ref="modal" header="登录失败" :max-width="'548px'">
+	<NewModal ref="modal" :header="formatMessage(messages.header)" :max-width="'548px'">
 		<div class="flex flex-col gap-6">
-			<Admonition
-				type="warning"
-				body="	无法登录微软账户，可能受到帐户权限或地区限制。"
-			>
-			</Admonition>
+			<Admonition type="warning" :body="formatMessage(messages.warning)"> </Admonition>
 
 			<!-- Matched error details -->
 			<div class="bg-surface-2 rounded-2xl p-4 px-5 flex flex-col gap-3">
 				<template v-if="matchedError">
 					<div class="flex flex-col gap-1.5">
-						<h3 class="text-base font-bold m-0">可能原因</h3>
+						<h3 class="text-base font-bold m-0">{{ formatMessage(messages.cause) }}</h3>
 						<p class="text-sm text-secondary m-0">
-							{{ matchedError.whatHappened }}
+							{{ formatMessage(matchedError.whatHappened) }}
 						</p>
 					</div>
 
 					<div class="flex flex-col gap-1.5">
-						<h3 class="text-base font-bold m-0">处理方法</h3>
+						<h3 class="text-base font-bold m-0">{{ formatMessage(messages.fix) }}</h3>
 						<ol class="list-none flex flex-col gap-2 m-0 pl-0">
 							<li
 								v-for="(step, index) in matchedError.stepsToFix"
@@ -97,24 +128,32 @@ async function copyToClipboard(text: string) {
 								>
 									{{ index + 1 }}
 								</span>
-								<!-- eslint-disable-next-line vue/no-v-html -->
-								<span
-									class="text-sm [&_a]:text-info [&_a]:font-medium [&_a]:underline"
-									v-html="step"
-								/>
+								<span class="text-sm [&_a]:text-info [&_a]:font-medium [&_a]:underline">
+									<IntlFormatted :message-id="step.message">
+										<template #link="{ children }">
+											<a :href="step.link"><component :is="() => children" /></a>
+										</template>
+									</IntlFormatted>
+								</span>
 							</li>
 						</ol>
 					</div>
 				</template>
 				<template v-else>
 					<div class="flex flex-col gap-1.5">
-						<h3 class="text-base font-bold m-0">未知错误</h3>
-						<p class="text-sm text-secondary m-0"> 暂时无法判断此错误的具体原因。 </p>
-						<p class="text-sm text-secondary m-0"> 请尝试前往 <a
-								class="text-info font-medium underline hover:underline"
-								href="https://www.minecraft.net/en-us/login"
-								>Minecraft 登录页</a
-							> 完成登录，并按页面提示处理账户问题。反馈时请附上诊断信息。 </p>
+						<h3 class="text-base font-bold m-0">{{ formatMessage(messages.unknownHeading) }}</h3>
+						<p class="text-sm text-secondary m-0">{{ formatMessage(messages.unknownBody) }}</p>
+						<p class="text-sm text-secondary m-0">
+							<IntlFormatted :message-id="messages.unknownAction">
+								<template #link="{ children }">
+									<a
+										class="text-info font-medium underline hover:underline"
+										href="https://www.minecraft.net/en-us/login"
+										><component :is="() => children"
+									/></a>
+								</template>
+							</IntlFormatted>
+						</p>
 					</div>
 				</template>
 			</div>
@@ -122,7 +161,8 @@ async function copyToClipboard(text: string) {
 			<!-- Action buttons -->
 			<div class="flex items-center gap-1">
 				<ButtonLink href="https://support.modrinth.com" class="flex-1" @click="modal?.hide()">
-					<MessagesSquareIcon /> 查看支持页面 </ButtonLink>
+					<MessagesSquareIcon /> {{ formatMessage(messages.support) }}
+				</ButtonLink>
 				<Button
 					type="colored"
 					color="brand"
@@ -130,7 +170,8 @@ async function copyToClipboard(text: string) {
 					class="flex-1"
 					@click="signInAgain"
 				>
-					<LogInIcon /> 重新登录 </Button>
+					<LogInIcon /> {{ formatMessage(messages.signInAgain) }}
+				</Button>
 			</div>
 
 			<div class="flex flex-col gap-2">
@@ -143,7 +184,8 @@ async function copyToClipboard(text: string) {
 						@click="debugCollapsed = !debugCollapsed"
 					>
 						<span class="flex items-center gap-2 text-contrast font-extrabold m-0">
-							<WrenchIcon class="h-4 w-4" /> 诊断信息 </span>
+							<WrenchIcon class="h-4 w-4" /> {{ formatMessage(messages.diagnostics) }}
+						</span>
 						<DropdownIcon
 							class="h-5 w-5 text-secondary transition-transform"
 							:class="{ 'rotate-180': !debugCollapsed }"
@@ -159,8 +201,8 @@ async function copyToClipboard(text: string) {
 								{{ debugInfo }}
 							</div>
 							<IconButton
-								v-tooltip="'复制诊断信息'"
-								:label="'复制诊断信息'"
+								v-tooltip="formatMessage(messages.copyDiagnostics)"
+								:label="formatMessage(messages.copyDiagnostics)"
 								:disabled="copied"
 								@click="copyToClipboard(debugInfo)"
 							>

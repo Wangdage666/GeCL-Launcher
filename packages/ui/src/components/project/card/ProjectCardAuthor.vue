@@ -2,6 +2,10 @@
 import { ExternalIcon } from '@modrinth/assets'
 
 import { AutoLink } from '../../base'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
+
+const { formatMessage } = useVIntl()
 
 export type ProjectCardAuthorDetails = {
 	name: string
@@ -19,7 +23,7 @@ defineProps<{
 	<span
 		class="line-clamp-1 break-all text-secondary font-normal max-w-fit w-full pb-[2px] mb-[-2px]"
 	>
-		作者：
+		{{ formatMessage(geclUiMessages.byAuthor) }}
 		<AutoLink
 			:to="author.link"
 			:class="

@@ -1,15 +1,36 @@
 <script setup lang="ts">
 import { ExternalIcon, RefreshCwIcon } from '@modrinth/assets'
-import { Button, ProgressBar, Toggle } from '@modrinth/ui'
+import { Button, defineMessages, ProgressBar, Toggle, useVIntl } from '@modrinth/ui'
 import { getVersion } from '@tauri-apps/api/app'
 import { openUrl } from '@tauri-apps/plugin-opener'
 import { computed, onMounted, ref } from 'vue'
 
 import {
 	downloadProgressLabel,
-	INSTALLING_LABEL,
+	installingLabel,
+	updateMessages,
 	useAppUpdate,
 } from '@/features/gecl/use-app-update'
+
+const { formatMessage, locale } = useVIntl()
+const messages = defineMessages({
+	checking: { id: 'gecl.update-settings.checking', defaultMessage: '正在检查…' },
+	foundSkipped: {
+		id: 'gecl.update-settings.found-skipped',
+		defaultMessage: '发现新版本 {version}（已跳过启动提醒）',
+	},
+	foundVersion: {
+		id: 'gecl.update-settings.found-version',
+		defaultMessage: '发现新版本 {version}',
+	},
+	upToDate: { id: 'gecl.update-settings.up-to-date', defaultMessage: '已是最新版本' },
+	lastChecked: { id: 'gecl.update-settings.last-checked', defaultMessage: '上次检查 {time}' },
+	checkForUpdates: { id: 'gecl.update-settings.check', defaultMessage: '检查更新' },
+	checkFailed: { id: 'gecl.update-settings.check-failed', defaultMessage: '检查失败：{error}' },
+	newVersion: { id: 'gecl.update-settings.new-version', defaultMessage: '新版本' },
+	releasePage: { id: 'gecl.update-settings.release-page', defaultMessage: '发布页' },
+	autoCheck: { id: 'gecl.update-settings.auto-check', defaultMessage: '启动时检查更新' },
+})
 
 const {
 	info,
@@ -37,7 +58,7 @@ const autoCheckEnabled = computed({
 })
 const lastCheckedLabel = computed(() =>
 	lastChecked.value
-		? new Date(lastChecked.value).toLocaleString('zh-CN', {
+		? new Date(lastChecked.value).toLocaleString(locale.value, {
 				month: 'numeric',
 				day: 'numeric',
 				hour: '2-digit',
@@ -46,12 +67,13 @@ const lastCheckedLabel = computed(() =>
 		: '',
 )
 const status = computed(() => {
-	if (checking.value) return '正在检查…'
+	if (checking.value) return formatMessage(messages.checking)
 	if (info.value)
-		return info.value.version === skippedVersion.value
-			? `发现新版本 ${info.value.version}（已跳过启动提醒）`
-			: `发现新版本 ${info.value.version}`
-	if (checkedThisSession.value) return '已是最新版本'
+		return formatMessage(
+			info.value.version === skippedVersion.value ? messages.foundSkipped : messages.foundVersion,
+			{ version: info.value.version },
+		)
+	if (checkedThisSession.value) return formatMessage(messages.upToDate)
 	return ''
 })
 
@@ -67,48 +89,46 @@ onMounted(() => {
 				<p class="m-0 mt-1" aria-live="polite">
 					<span v-if="status">{{ status }}</span>
 					<span v-if="status && lastCheckedLabel && !checking" class="text-secondary">
-						· 上次检查 {{ lastCheckedLabel }}</span
+						· {{ formatMessage(messages.lastChecked, { time: lastCheckedLabel }) }}</span
 					>
-					<span v-else-if="!status && lastCheckedLabel" class="text-secondary"
-						>上次检查 {{ lastCheckedLabel }}</span
-					>
+					<span v-else-if="!status && lastCheckedLabel" class="text-secondary">{{
+						formatMessage(messages.lastChecked, { time: lastCheckedLabel })
+					}}</span>
 				</p>
 			</div>
 			<Button :disabled="busy" class="shrink-0" @click="check">
 				<RefreshCwIcon :class="{ 'animate-spin': checking }" />
-				检查更新
+				{{ formatMessage(messages.checkForUpdates) }}
 			</Button>
 		</div>
 
 		<p v-if="checkError" role="alert" class="m-0 break-words text-red">
-			检查失败：{{ checkError }}
+			{{ formatMessage(messages.checkFailed, { error: checkError }) }}
 		</p>
 
 		<section
 			v-if="info"
-			aria-label="新版本"
+			:aria-label="formatMessage(messages.newVersion)"
 			class="flex flex-col gap-3 border-0 border-t border-solid border-surface-5 pt-5"
 		>
 			<div class="flex items-center justify-between gap-4">
 				<h3 class="m-0 text-lg font-semibold text-contrast">gecl {{ info.version }}</h3>
 				<div class="flex shrink-0 items-center gap-2">
 					<Button v-if="phase === 'idle'" @click="openUrl(info.pageUrl)"
-						>发布页 <ExternalIcon
+						>{{ formatMessage(messages.releasePage) }} <ExternalIcon
 					/></Button>
 					<Button
 						v-if="phase === 'downloading'"
 						type="outlined"
 						:disabled="cancelling"
 						@click="cancel"
-						>{{ cancelling ? '正在取消…' : '取消' }}</Button
+						>{{
+							formatMessage(cancelling ? updateMessages.cancelling : updateMessages.cancel)
+						}}</Button
 					>
-					<Button
-						type="colored"
-						color="brand"
-						:disabled="phase !== 'idle'"
-						@click="install"
-						>{{ error && phase === 'idle' ? '重试' : '更新' }}</Button
-					>
+					<Button type="colored" color="brand" :disabled="phase !== 'idle'" @click="install">{{
+						formatMessage(error && phase === 'idle' ? updateMessages.retry : updateMessages.update)
+					}}</Button>
 				</div>
 			</div>
 			<div
@@ -123,7 +143,9 @@ onMounted(() => {
 				:max="Math.max(progress.total, 1)"
 				full-width
 				:label="
-					phase === 'installing' ? INSTALLING_LABEL : downloadProgressLabel(progress.done, progress.total)
+					phase === 'installing'
+						? installingLabel()
+						: downloadProgressLabel(progress.done, progress.total)
 				"
 			/>
 			<p v-if="error" role="alert" class="m-0 break-words text-red">{{ error }}</p>
@@ -133,7 +155,7 @@ onMounted(() => {
 			class="flex items-center justify-between gap-4 border-0 border-t border-solid border-surface-5 pt-5"
 		>
 			<h3 id="gecl-auto-update-check" class="m-0 text-lg font-semibold text-contrast">
-				启动时检查更新
+				{{ formatMessage(messages.autoCheck) }}
 			</h3>
 			<Toggle
 				id="gecl-auto-update-check-toggle"

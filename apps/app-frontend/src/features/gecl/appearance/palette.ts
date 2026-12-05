@@ -1,3 +1,16 @@
+import { defineMessages } from '@modrinth/ui'
+
+const accentNames = defineMessages({
+	ocean: { id: 'gecl.appearance.accent.ocean', defaultMessage: '海蓝' },
+	indigo: { id: 'gecl.appearance.accent.indigo', defaultMessage: '靛青' },
+	teal: { id: 'gecl.appearance.accent.teal', defaultMessage: '青绿' },
+	forest: { id: 'gecl.appearance.accent.forest', defaultMessage: '森林' },
+	amber: { id: 'gecl.appearance.accent.amber', defaultMessage: '琥珀' },
+	coral: { id: 'gecl.appearance.accent.coral', defaultMessage: '珊瑚' },
+	rose: { id: 'gecl.appearance.accent.rose', defaultMessage: '玫红' },
+	graphite: { id: 'gecl.appearance.accent.graphite', defaultMessage: '石墨' },
+})
+
 export type VisualPreferences = {
 	accentColor: string
 	backgroundId: string | null
@@ -19,14 +32,14 @@ export const DEFAULT_VISUAL_PREFERENCES: VisualPreferences = {
 }
 
 export const ACCENT_PRESETS = [
-	{ name: '海蓝', color: '#176fb0' },
-	{ name: '靛青', color: '#5956ad' },
-	{ name: '青绿', color: '#087d83' },
-	{ name: '森林', color: '#367849' },
-	{ name: '琥珀', color: '#a96716' },
-	{ name: '珊瑚', color: '#b74d3e' },
-	{ name: '玫红', color: '#a74374' },
-	{ name: '石墨', color: '#536273' },
+	{ name: accentNames.ocean, color: '#176fb0' },
+	{ name: accentNames.indigo, color: '#5956ad' },
+	{ name: accentNames.teal, color: '#087d83' },
+	{ name: accentNames.forest, color: '#367849' },
+	{ name: accentNames.amber, color: '#a96716' },
+	{ name: accentNames.coral, color: '#b74d3e' },
+	{ name: accentNames.rose, color: '#a74374' },
+	{ name: accentNames.graphite, color: '#536273' },
 ] as const
 
 type RGB = [number, number, number]

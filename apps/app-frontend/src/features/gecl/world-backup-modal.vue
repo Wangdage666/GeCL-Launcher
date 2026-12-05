@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Input, NewModal, ProgressBar } from '@modrinth/ui'
+import { Button, defineMessages, Input, NewModal, ProgressBar, useVIntl } from '@modrinth/ui'
 import { Channel, invoke } from '@tauri-apps/api/core'
 import { join } from '@tauri-apps/api/path'
 import { open } from '@tauri-apps/plugin-dialog'
@@ -8,6 +8,34 @@ import type { SingleplayerWorld } from '@/helpers/worlds'
 
 const props = defineProps<{ instanceId: string; worlds: SingleplayerWorld[] }>()
 const emit = defineEmits<{ restored: [] }>()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	backupFilter: { id: 'gecl.world-backup.filter', defaultMessage: '世界备份' },
+	restoreDone: { id: 'gecl.world-backup.restore-done', defaultMessage: '恢复完成' },
+	backupDone: { id: 'gecl.world-backup.backup-done', defaultMessage: '备份完成：{path}' },
+	restoreHeader: { id: 'gecl.world-backup.restore-header', defaultMessage: '恢复存档' },
+	backupHeader: { id: 'gecl.world-backup.backup-header', defaultMessage: '备份存档' },
+	world: { id: 'gecl.world-backup.world', defaultMessage: '世界' },
+	chooseFile: { id: 'gecl.world-backup.choose-file', defaultMessage: '选择备份文件' },
+	chooseLocation: { id: 'gecl.world-backup.choose-location', defaultMessage: '选择备份位置' },
+	pickFile: { id: 'gecl.world-backup.pick-file', defaultMessage: '选择文件' },
+	pickFolder: { id: 'gecl.world-backup.pick-folder', defaultMessage: '选择文件夹' },
+	overwriteWarning: {
+		id: 'gecl.world-backup.overwrite-warning',
+		defaultMessage: '将覆盖所选世界，当前存档会先另存一份。',
+	},
+	restoring: { id: 'gecl.world-backup.restoring', defaultMessage: '正在恢复' },
+	backingUp: { id: 'gecl.world-backup.backing-up', defaultMessage: '正在备份' },
+	recovery: { id: 'gecl.world-backup.recovery', defaultMessage: '恢复前副本：{path}' },
+	cancelling: { id: 'gecl.world-backup.cancelling', defaultMessage: '正在取消…' },
+	cancel: { id: 'gecl.world-backup.cancel', defaultMessage: '取消' },
+	close: { id: 'gecl.world-backup.close', defaultMessage: '关闭' },
+	restoreAndOverwrite: {
+		id: 'gecl.world-backup.restore-and-overwrite',
+		defaultMessage: '恢复并覆盖',
+	},
+	backup: { id: 'gecl.world-backup.backup', defaultMessage: '备份' },
+})
 const modal = ref<InstanceType<typeof NewModal>>()
 const world = ref('')
 const restore = ref(false)
@@ -35,7 +63,7 @@ async function choose() {
 		restore.value
 			? {
 					multiple: false,
-					filters: [{ name: '世界备份', extensions: ['zip'] }],
+					filters: [{ name: formatMessage(messages.backupFilter), extensions: ['zip'] }],
 					defaultPath: directory.value || undefined,
 				}
 			: { multiple: false, directory: true, defaultPath: directory.value || undefined },
@@ -77,7 +105,9 @@ async function run() {
 				onProgress,
 			},
 		)
-		completed.value = restore.value ? '恢复完成' : `备份完成：${result.path}`
+		completed.value = restore.value
+			? formatMessage(messages.restoreDone)
+			: formatMessage(messages.backupDone, { path: result.path })
 		recovery.value = result.recovery ?? ''
 		if (restore.value) emit('restored')
 	} catch (value) {
@@ -101,7 +131,7 @@ defineExpose({ show })
 <template>
 	<NewModal
 		ref="modal"
-		:header="restore ? '恢复存档' : '备份存档'"
+		:header="formatMessage(restore ? messages.restoreHeader : messages.backupHeader)"
 		width="36rem"
 		:closable="!busy"
 		:close-on-esc="!busy"
@@ -109,7 +139,9 @@ defineExpose({ show })
 		:before-hide="() => !busy"
 	>
 		<div class="flex flex-col gap-4">
-			<label for="backup-world" class="font-semibold text-contrast">世界</label>
+			<label for="backup-world" class="font-semibold text-contrast">{{
+				formatMessage(messages.world)
+			}}</label>
 			<select
 				id="backup-world"
 				style="appearance: auto; background-image: none"
@@ -123,36 +155,40 @@ defineExpose({ show })
 				<Input
 					:model-value="restore ? archive : directory"
 					readonly
-					:placeholder="restore ? '选择备份文件' : '选择备份位置'"
+					:placeholder="formatMessage(restore ? messages.chooseFile : messages.chooseLocation)"
 					wrapper-class="min-w-0 flex-1"
-				/><Button type="outlined" :disabled="busy" @click="choose"
-					>选择{{ restore ? '文件' : '文件夹' }}</Button
-				>
+				/><Button type="outlined" :disabled="busy" @click="choose">{{
+					formatMessage(restore ? messages.pickFile : messages.pickFolder)
+				}}</Button>
 			</div>
-			<p v-if="restore" class="m-0 text-orange">将覆盖所选世界，当前存档会先另存一份。</p>
+			<p v-if="restore" class="m-0 text-orange">{{ formatMessage(messages.overwriteWarning) }}</p>
 			<ProgressBar
 				v-if="busy"
 				:progress="progress.done"
 				:max="Math.max(progress.total, 1)"
 				full-width
 				show-progress
-				:label="restore ? '正在恢复' : '正在备份'"
+				:label="formatMessage(restore ? messages.restoring : messages.backingUp)"
 			/>
 			<p v-if="error" role="alert" class="m-0 break-words text-red">{{ error }}</p>
 			<p v-if="completed" role="status" class="m-0 break-all text-green">{{ completed }}</p>
-			<p v-if="recovery" class="m-0 break-all">恢复前副本：{{ recovery }}</p>
+			<p v-if="recovery" class="m-0 break-all">
+				{{ formatMessage(messages.recovery, { path: recovery }) }}
+			</p>
 		</div>
 		<template #actions>
 			<div class="flex items-center justify-end gap-2">
 				<Button type="outlined" :disabled="cancelling" @click="cancel">{{
-					busy ? (cancelling ? '正在取消…' : '取消') : '关闭'
+					formatMessage(
+						busy ? (cancelling ? messages.cancelling : messages.cancel) : messages.close,
+					)
 				}}</Button>
 				<Button
 					type="colored"
 					color="brand"
 					:disabled="busy || !world || !(restore ? archive : directory)"
 					@click="run"
-					>{{ restore ? '恢复并覆盖' : '备份' }}</Button
+					>{{ formatMessage(restore ? messages.restoreAndOverwrite : messages.backup) }}</Button
 				>
 			</div>
 		</template>

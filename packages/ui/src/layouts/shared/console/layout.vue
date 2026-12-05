@@ -24,7 +24,7 @@
 				<Input
 					v-model="searchQuery"
 					:icon="SearchIcon"
-					placeholder="搜索日志"
+					:placeholder="formatMessage(geclUiMessages.searchLogs)"
 					wrapper-class="flex-1"
 					size="medium"
 					clearable
@@ -78,18 +78,31 @@
 			@ready="handleTerminalReady"
 		/>
 	</div>
-	<ShareModal ref="shareModal" header="分享日志" link :social-buttons="false" />
-	<NewModal ref="deleteModal" header="删除日志文件" :fade="'danger'" max-width="500px">
+	<ShareModal
+		ref="shareModal"
+		:header="formatMessage(geclUiMessages.shareLogs)"
+		link
+		:social-buttons="false"
+	/>
+	<NewModal
+		ref="deleteModal"
+		:header="formatMessage(geclUiMessages.deleteLogFile)"
+		:fade="'danger'"
+		max-width="500px"
+	>
 		<div class="flex flex-col gap-6">
-			<Admonition type="critical" header="此操作不可撤销"> 日志文件删除后无法恢复，确定继续？ </Admonition>
+			<Admonition type="critical" :header="formatMessage(geclUiMessages.irreversible)">
+				{{ formatMessage(geclUiMessages.deleteLogBody) }}
+			</Admonition>
 		</div>
 		<template #actions>
 			<div class="flex justify-end gap-2">
 				<Button type="outlined" @click="deleteModal?.hide()">
-					<XIcon /> 取消 </Button>
+					<XIcon /> {{ formatMessage(commonMessages.cancelButton) }}
+				</Button>
 				<Button type="colored" color="red" :disabled="isDeleting" @click="confirmDelete">
 					<TrashIcon />
-					Delete
+					{{ formatMessage(geclUiMessages.delete) }}
 				</Button>
 			</div>
 		</template>
@@ -110,11 +123,14 @@ import Combobox from '#ui/components/base/Combobox.vue'
 import Input from '#ui/components/base/inputs/Input.vue'
 import NewModal from '#ui/components/modal/NewModal.vue'
 import ShareModal from '#ui/components/modal/ShareModal.vue'
+import { useVIntl } from '#ui/composables/i18n'
 import { useModalStack } from '#ui/composables/modal-stack'
 import { injectModrinthClient } from '#ui/providers'
 import { injectModalBehavior } from '#ui/providers/modal-behavior'
 import { injectPageContext } from '#ui/providers/page-context'
 import { injectNotificationManager } from '#ui/providers/web-notifications.ts'
+import { commonMessages } from '#ui/utils/common-messages'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 import ConsoleActionButtons from './components/ConsoleActionButtons.vue'
 import ConsoleFilterPills from './components/ConsoleFilterPills.vue'
@@ -130,6 +146,7 @@ import type { ConditionalLevel } from './composables/console-filtering'
 import { injectConsoleManager } from './providers'
 import type { LogLevel, LogLine } from './types'
 
+const { formatMessage } = useVIntl()
 const ctx = injectConsoleManager()
 const client = injectModrinthClient()
 const modalBehavior = injectModalBehavior()
@@ -427,8 +444,8 @@ async function confirmDelete() {
 		console.error('Failed to delete log file:', err)
 		addNotification({
 			type: 'error',
-			title: "删除日志文件失败",
-			text: typeof err === 'string' ? err : 'Unknown error.',
+			title: formatMessage(geclUiMessages.deleteLogFailed),
+			text: typeof err === 'string' ? err : formatMessage(geclUiMessages.unknownError),
 		})
 	} finally {
 		isDeleting.value = false
@@ -450,8 +467,8 @@ async function handleShare() {
 		console.error('Failed to share logs:', err)
 		addNotification({
 			type: 'error',
-			title: "分享日志失败",
-			text: typeof err === 'string' ? err : 'Unknown error.',
+			title: formatMessage(geclUiMessages.shareLogFailed),
+			text: typeof err === 'string' ? err : formatMessage(geclUiMessages.unknownError),
 		})
 	} finally {
 		isSharing.value = false

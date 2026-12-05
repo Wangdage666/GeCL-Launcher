@@ -9,7 +9,9 @@
 			<SpinnerIcon v-else class="animate-spin" />
 			{{ formatMessage(messages.signInToMinecraft) }}
 		</Button>
-		<Button @click="addingOffline = !addingOffline">离线账户</Button>
+		<Button @click="addingOffline = !addingOffline">{{
+			formatMessage(localMessages.offlineAccount)
+		}}</Button>
 	</div>
 	<Accordion
 		v-else
@@ -31,7 +33,13 @@
 					<span class="truncate w-full text-left">{{
 						selectedAccount ? selectedAccount.profile.name : formatMessage(messages.selectAccount)
 					}}</span>
-					<span class="text-secondary text-xs">{{ selectedAccount?.account_type === 'offline' ? '离线账户' : '微软账户' }}</span>
+					<span class="text-secondary text-xs">{{
+						formatMessage(
+							selectedAccount?.account_type === 'offline'
+								? localMessages.offlineAccount
+								: localMessages.microsoftAccount,
+						)
+					}}</span>
 				</div>
 			</div>
 		</template>
@@ -56,7 +64,11 @@
 									: 'text-primary'
 							"
 						>
-							{{ account.profile.name }}{{ account.account_type === 'offline' ? '（离线）' : '' }}
+							{{
+								account.account_type === 'offline'
+									? formatMessage(localMessages.offlineName, { name: account.profile.name })
+									: account.profile.name
+							}}
 						</p>
 					</button>
 					<IconButton
@@ -81,22 +93,42 @@
 					<PlusIcon />
 					{{ formatMessage(messages.addAccount) }}
 				</Button>
-				<Button @click="addingOffline = !addingOffline">添加离线账户</Button>
+				<Button @click="addingOffline = !addingOffline">{{
+					formatMessage(localMessages.addOfflineAccount)
+				}}</Button>
 			</div>
 		</div>
 	</Accordion>
 	<form v-if="addingOffline" class="flex flex-col gap-2 p-3" @submit.prevent="addOfflineAccount">
-		<label for="gecl-offline-name">离线用户名</label>
-		<input id="gecl-offline-name" v-model="offlineName" name="username" autocomplete="off" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" required class="w-full box-border rounded border border-solid border-surface-5 bg-surface-2 p-2 text-contrast" />
-		<p class="m-0 text-xs text-secondary">3–16 位英文字母、数字或下划线。离线账户用于单人游戏及允许离线连接的服务器，不代表正版身份。</p>
+		<label for="gecl-offline-name">{{ formatMessage(localMessages.offlineUsername) }}</label>
+		<input
+			id="gecl-offline-name"
+			v-model="offlineName"
+			name="username"
+			autocomplete="off"
+			minlength="3"
+			maxlength="16"
+			pattern="[A-Za-z0-9_]{3,16}"
+			required
+			class="w-full box-border rounded border border-solid border-surface-5 bg-surface-2 p-2 text-contrast"
+		/>
+		<p class="m-0 text-xs text-secondary">{{ formatMessage(localMessages.offlineHint) }}</p>
 		<p v-if="offlineError" role="alert" class="m-0 text-sm text-red">{{ offlineError }}</p>
-		<Button native-type="submit" :disabled="offlineBusy">{{ offlineBusy ? '正在保存…' : '添加并选择' }}</Button>
+		<Button native-type="submit" :disabled="offlineBusy">{{
+			formatMessage(offlineBusy ? localMessages.saving : localMessages.addAndSelect)
+		}}</Button>
 	</form>
-	<section v-if="deviceLogin" class="flex flex-col gap-2 p-3" aria-label="微软账户登录">
-		<p class="m-0">在微软登录页输入此代码：</p>
-		<code class="select-text text-xl font-semibold tracking-widest">{{ deviceLogin.user_code }}</code>
-		<Button @click="openMicrosoftLogin">打开微软登录页</Button>
-		<Button @click="cancelLogin">取消登录</Button>
+	<section
+		v-if="deviceLogin"
+		class="flex flex-col gap-2 p-3"
+		:aria-label="formatMessage(localMessages.microsoftSignIn)"
+	>
+		<p class="m-0">{{ formatMessage(localMessages.enterCode) }}</p>
+		<code class="select-text text-xl font-semibold tracking-widest">{{
+			deviceLogin.user_code
+		}}</code>
+		<Button @click="openMicrosoftLogin">{{ formatMessage(localMessages.openSignInPage) }}</Button>
+		<Button @click="cancelLogin">{{ formatMessage(localMessages.cancelSignIn) }}</Button>
 	</section>
 </template>
 
@@ -142,11 +174,37 @@ import { get_available_skins } from '@/helpers/skins'
 
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
+const localMessages = defineMessages({
+	offlineAccount: { id: 'gecl.accounts.offline-account', defaultMessage: '离线账户' },
+	microsoftAccount: { id: 'gecl.accounts.microsoft-account', defaultMessage: '微软账户' },
+	offlineName: { id: 'gecl.accounts.offline-name', defaultMessage: '{name}（离线）' },
+	addOfflineAccount: { id: 'gecl.accounts.add-offline-account', defaultMessage: '添加离线账户' },
+	offlineUsername: { id: 'gecl.accounts.offline-username', defaultMessage: '离线用户名' },
+	offlineHint: {
+		id: 'gecl.accounts.offline-hint',
+		defaultMessage:
+			'3–16 位英文字母、数字或下划线。离线账户用于单人游戏及允许离线连接的服务器，不代表正版身份。',
+	},
+	saving: { id: 'gecl.accounts.saving', defaultMessage: '正在保存…' },
+	addAndSelect: { id: 'gecl.accounts.add-and-select', defaultMessage: '添加并选择' },
+	microsoftSignIn: { id: 'gecl.accounts.microsoft-sign-in', defaultMessage: '微软账户登录' },
+	enterCode: { id: 'gecl.accounts.enter-code', defaultMessage: '在微软登录页输入此代码：' },
+	openSignInPage: { id: 'gecl.accounts.open-sign-in-page', defaultMessage: '打开微软登录页' },
+	cancelSignIn: { id: 'gecl.accounts.cancel-sign-in', defaultMessage: '取消登录' },
+	invalidUsername: {
+		id: 'gecl.accounts.invalid-username',
+		defaultMessage: '用户名须为 3–16 位英文字母、数字或下划线',
+	},
+	saveFailed: {
+		id: 'gecl.accounts.save-failed',
+		defaultMessage: '保存离线账户失败，请检查数据目录权限后重试',
+	},
+	codeExpired: { id: 'gecl.accounts.code-expired', defaultMessage: '登录代码已过期，请重新登录' },
+})
 
 const emit = defineEmits<{
 	change: []
 }>()
-
 
 const accounts: Ref<MinecraftCredential[]> = ref([])
 const loginDisabled = ref(false)
@@ -154,14 +212,19 @@ const addingOffline = ref(false)
 const offlineName = ref('')
 const offlineError = ref('')
 const offlineBusy = ref(false)
-const deviceLogin = ref<{ id: string; user_code: string; verification_uri: string; interval: number } | null>(null)
+const deviceLogin = ref<{
+	id: string
+	user_code: string
+	verification_uri: string
+	interval: number
+} | null>(null)
 let loginRequest = 0
 
 async function addOfflineAccount() {
 	if (offlineBusy.value) return
 	offlineError.value = ''
 	if (!/^[A-Za-z0-9_]{3,16}$/.test(offlineName.value)) {
-		offlineError.value = '用户名须为 3–16 位英文字母、数字或下划线'
+		offlineError.value = formatMessage(localMessages.invalidUsername)
 		return
 	}
 	cancelLogin()
@@ -172,7 +235,7 @@ async function addOfflineAccount() {
 		addingOffline.value = false
 		offlineName.value = ''
 	} catch (error) {
-		offlineError.value = '保存离线账户失败，请检查数据目录权限后重试'
+		offlineError.value = formatMessage(localMessages.saveFailed)
 		handleError(toError(error))
 	} finally {
 		offlineBusy.value = false
@@ -218,7 +281,10 @@ async function refreshValues() {
 	accounts.value = Array.isArray(userList) ? [...userList] : []
 	accounts.value.sort((a, b) => (a.profile?.name ?? '').localeCompare(b.profile?.name ?? ''))
 
-	if (accounts.value.find((account) => account.profile.id === defaultUser.value)?.account_type === 'offline') {
+	if (
+		accounts.value.find((account) => account.profile.id === defaultUser.value)?.account_type ===
+		'offline'
+	) {
 		equippedSkin.value = null
 		await updateHeadUrl(null)
 		return
@@ -324,7 +390,7 @@ async function login() {
 			}
 			interval = result.interval
 		}
-		if (request === loginRequest) throw new Error('登录代码已过期，请重新登录')
+		if (request === loginRequest) throw new Error(formatMessage(localMessages.codeExpired))
 	} catch (error) {
 		if (request === loginRequest) handleError(toError(error))
 	} finally {

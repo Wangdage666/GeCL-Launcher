@@ -14,12 +14,15 @@ import { computed, nextTick, ref } from 'vue'
 
 import { ButtonLink, IconButton } from '#ui/components/base/buttons'
 import { injectNotificationManager } from '#ui/providers'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 import { useDebugLogger } from '../../composables/debug-logger'
 import { NewModal, Textarea } from '../index'
 
 const debug = useDebugLogger('ShareModal')
 
+const { formatMessage } = useVIntl()
 const props = defineProps({
 	header: {
 		type: String,
@@ -110,14 +113,14 @@ const copyText = async () => {
 		await navigator.clipboard.writeText(url.value ?? content.value)
 		addNotification({
 			type: 'success',
-			title: "已复制链接",
-			text: "链接已复制到剪贴板。",
+			title: formatMessage(geclUiMessages.linkCopied),
+			text: formatMessage(geclUiMessages.linkCopiedBody),
 		})
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error)
 		addNotification({
 			type: 'error',
-			title: "复制文字失败",
+			title: formatMessage(geclUiMessages.copyTextFailed),
 			text: message,
 		})
 	}
@@ -161,9 +164,9 @@ defineExpose({
 						<QrcodeVue :value="url" class="!bg-white rounded-[var(--radius-md)]" margin="3" />
 					</div>
 					<IconButton
-						v-tooltip="'Copy QR code'"
+						v-tooltip="formatMessage(geclUiMessages.copyQrCode)"
 						type="quiet"
-						label="复制二维码"
+						:label="formatMessage(geclUiMessages.copyQrCode)"
 						class="absolute top-0 right-0 m-2"
 						@click="copyImage"
 					>
@@ -173,9 +176,9 @@ defineExpose({
 				<Textarea v-else v-model="content" resize="vertical" wrapper-class="h-full w-[30rem]">
 					<template #right>
 						<IconButton
-							v-tooltip="'Copy Text'"
+							v-tooltip="formatMessage(geclUiMessages.copyText)"
 							type="quiet"
-							label="复制文字"
+							:label="formatMessage(geclUiMessages.copyText)"
 							native-type="button"
 							class="absolute top-0 right-0 m-2"
 							@click="copyText"
@@ -207,9 +210,10 @@ defineExpose({
 						:href="url"
 						target="_blank"
 						rel="noopener noreferrer"
-						aria-label="在新标签页打开"
+						:aria-label="formatMessage(geclUiMessages.openInNewTab)"
 						class="w-full"
-					> 在新标签页打开 <ExternalIcon aria-hidden="true" />
+					>
+						{{ formatMessage(geclUiMessages.openInNewTab) }} <ExternalIcon aria-hidden="true" />
 					</ButtonLink>
 					<div v-if="socialButtons" class="flex flex-row gap-1">
 						<IconButton v-if="canShare" v-tooltip="'Share'" label="Share" @click="share">

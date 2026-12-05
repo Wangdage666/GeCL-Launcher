@@ -1,10 +1,43 @@
 <script setup lang="ts">
-import { injectNotificationManager } from '@modrinth/ui'
+import { defineMessages, injectNotificationManager, IntlFormatted, useVIntl } from '@modrinth/ui'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { getDownloadSources, setDownloadSources } from '@/helpers/download-sources'
 import { toError } from '@/helpers/errors'
 import { injectAppSettingsModal } from '@/features/settings/app-settings-modal/context'
 const { handleError } = injectNotificationManager()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	invalidThresholds: {
+		id: 'gecl.download-source.invalid-thresholds',
+		defaultMessage: '阈值须为 16–8192 KiB/s，观察时间须为 3–60 秒。',
+	},
+	saveFailed: { id: 'gecl.download-source.save-failed', defaultMessage: '保存失败，请重试。' },
+	policy: { id: 'gecl.download-source.policy', defaultMessage: '下载策略' },
+	officialOnly: { id: 'gecl.download-source.official-only', defaultMessage: '仅官方源' },
+	officialPreferred: {
+		id: 'gecl.download-source.official-preferred',
+		defaultMessage: '优先官方，慢速或失败时切换镜像',
+	},
+	mirrorPreferred: {
+		id: 'gecl.download-source.mirror-preferred',
+		defaultMessage: '优先国内镜像，失败时切回官方',
+	},
+	mirrorOnly: {
+		id: 'gecl.download-source.mirror-only',
+		defaultMessage: '仅国内镜像（支持的文件）',
+	},
+	slowThreshold: { id: 'gecl.download-source.slow-threshold', defaultMessage: '慢速阈值（KiB/s）' },
+	observation: { id: 'gecl.download-source.observation', defaultMessage: '观察时间（秒）' },
+	mirrorNote: {
+		id: 'gecl.download-source.mirror-note',
+		defaultMessage:
+			'国内镜像由<link>BMCLAPI</link>提供，支持 Minecraft、游戏资源和部分加载器。Mod 文件仍从原来源下载。',
+	},
+	switchNote: {
+		id: 'gecl.download-source.switch-note',
+		defaultMessage: '持续低于阈值或下载失败时切换备用源。设置从下一次下载起生效。',
+	},
+})
 const modal = injectAppSettingsModal()
 const original = ref(await getDownloadSources())
 const current = ref({ ...original.value })
@@ -29,7 +62,7 @@ async function save() {
 		current.value.observation_seconds < 3 ||
 		current.value.observation_seconds > 60
 	) {
-		errorMessage.value = '阈值须为 16–8192 KiB/s，观察时间须为 3–60 秒。'
+		errorMessage.value = formatMessage(messages.invalidThresholds)
 		return
 	}
 	saving.value = true
@@ -38,7 +71,7 @@ async function save() {
 		original.value = { ...current.value }
 	} catch (error) {
 		handleError(toError(error))
-		errorMessage.value = '保存失败，请重试。'
+		errorMessage.value = formatMessage(messages.saveFailed)
 	} finally {
 		saving.value = false
 	}
@@ -58,17 +91,19 @@ onBeforeUnmount(() => modal.registerUnsavedChangesController(null))
 <template>
 	<div class="flex flex-col gap-5">
 		<div class="flex flex-col gap-2">
-			<label for="gecl-download-policy" class="font-semibold text-contrast">下载策略</label>
+			<label for="gecl-download-policy" class="font-semibold text-contrast">{{
+				formatMessage(messages.policy)
+			}}</label>
 			<select id="gecl-download-policy" v-model="current.policy" class="source-control">
-				<option value="official_only">仅官方源</option>
-				<option value="official_preferred">优先官方，慢速或失败时切换镜像</option>
-				<option value="mirror_preferred">优先国内镜像，失败时切回官方</option>
-				<option value="mirror_only">仅国内镜像（支持的文件）</option>
+				<option value="official_only">{{ formatMessage(messages.officialOnly) }}</option>
+				<option value="official_preferred">{{ formatMessage(messages.officialPreferred) }}</option>
+				<option value="mirror_preferred">{{ formatMessage(messages.mirrorPreferred) }}</option>
+				<option value="mirror_only">{{ formatMessage(messages.mirrorOnly) }}</option>
 			</select>
 		</div>
 		<div v-if="automatic" class="flex flex-wrap items-end gap-4">
 			<div class="flex flex-col gap-2">
-				<label for="gecl-download-speed">慢速阈值（KiB/s）</label
+				<label for="gecl-download-speed">{{ formatMessage(messages.slowThreshold) }}</label
 				><input
 					id="gecl-download-speed"
 					v-model.number="current.slow_kib_per_second"
@@ -80,7 +115,7 @@ onBeforeUnmount(() => modal.registerUnsavedChangesController(null))
 				/>
 			</div>
 			<div class="flex flex-col gap-2">
-				<label for="gecl-download-observation">观察时间（秒）</label
+				<label for="gecl-download-observation">{{ formatMessage(messages.observation) }}</label
 				><input
 					id="gecl-download-observation"
 					v-model.number="current.observation_seconds"
@@ -93,19 +128,19 @@ onBeforeUnmount(() => modal.registerUnsavedChangesController(null))
 			</div>
 		</div>
 		<p class="m-0 text-secondary leading-relaxed">
-			国内镜像由
-			<a
-				href="https://bmclapidoc.bangbang93.com/"
-				target="_blank"
-				rel="noopener noreferrer"
-				class="text-blue"
-				>BMCLAPI</a
-			>
-			提供，支持 Minecraft、游戏资源和部分加载器。Mod 文件仍从原来源下载。
+			<IntlFormatted :message-id="messages.mirrorNote">
+				<template #link="{ children }">
+					<a
+						href="https://bmclapidoc.bangbang93.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-blue"
+						><component :is="() => children"
+					/></a>
+				</template>
+			</IntlFormatted>
 		</p>
-		<p v-if="automatic" class="m-0 text-secondary">
-			持续低于阈值或下载失败时切换备用源。设置从下一次下载起生效。
-		</p>
+		<p v-if="automatic" class="m-0 text-secondary">{{ formatMessage(messages.switchNote) }}</p>
 		<p v-if="errorMessage" role="alert" class="m-0 text-red">{{ errorMessage }}</p>
 	</div>
 </template>

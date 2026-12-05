@@ -25,6 +25,7 @@ const popupNotificationManager = injectPopupNotificationManager()
 const { formatMessage } = useVIntl()
 
 const messages = defineMessages({
+	modrinthModpack: { id: 'gecl.export.modrinth-modpack', defaultMessage: 'Modrinth 整合包' },
 	header: { id: 'app.export-modal.header', defaultMessage: 'Export modpack' },
 	modpackNameLabel: { id: 'app.export-modal.modpack-name-label', defaultMessage: 'Modpack name' },
 	modpackNamePlaceholder: {
@@ -100,7 +101,7 @@ const exportPack = async () => {
 		defaultPath: `${nameInput.value} ${versionInput.value}.mrpack`,
 		filters: [
 			{
-				name: 'Modrinth 整合包',
+				name: formatMessage(messages.modrinthModpack),
 				extensions: ['mrpack'],
 			},
 		],

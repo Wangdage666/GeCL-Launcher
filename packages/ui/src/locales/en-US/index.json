@@ -1,0 +1,4445 @@
+{
+  "action.no-permission": {
+    "defaultMessage": "You don't have permission to do this."
+  },
+  "badge.alpha": {
+    "defaultMessage": "Alpha"
+  },
+  "badge.beta": {
+    "defaultMessage": "Beta"
+  },
+  "badge.beta-release": {
+    "defaultMessage": "Beta release"
+  },
+  "badge.new": {
+    "defaultMessage": "New"
+  },
+  "badge.release": {
+    "defaultMessage": "Release"
+  },
+  "browse.advanced-filters.apply-saved-preferences": {
+    "defaultMessage": "Apply saved preferences"
+  },
+  "browse.advanced-filters.link-overriding-preferences": {
+    "defaultMessage": "This link's filters differ from your saved advanced exclusions"
+  },
+  "browse.advanced-filters.persistence-note": {
+    "defaultMessage": "Advanced exclusions are saved between sessions. Opening a shared link with filters overrides them."
+  },
+  "browse.filter-results": {
+    "defaultMessage": "Filter results…"
+  },
+  "browse.no-results": {
+    "defaultMessage": "No results found for your query!"
+  },
+  "browse.offline": {
+    "defaultMessage": "You're offline. Connect to the internet to browse Modrinth!"
+  },
+  "browse.search.placeholder": {
+    "defaultMessage": "Search {projectType}..."
+  },
+  "browse.selected-projects-floating-bar.aria-label": {
+    "defaultMessage": "Selected projects"
+  },
+  "browse.selected-projects-floating-bar.install": {
+    "defaultMessage": "Install {count, plural, one {# project} other {# projects}}"
+  },
+  "browse.selected-projects-floating-bar.selected-count": {
+    "defaultMessage": "{count, plural, one {# project selected} other {# projects selected}}"
+  },
+  "browse.selected-projects-leave-modal.admonition-body": {
+    "defaultMessage": "You've selected {count, plural, one {# project} other {# projects}} to install. Install them now, or go back without installing."
+  },
+  "browse.selected-projects-leave-modal.admonition-header": {
+    "defaultMessage": "Selected projects aren't installed yet"
+  },
+  "browse.selected-projects-leave-modal.discard": {
+    "defaultMessage": "Discard"
+  },
+  "browse.selected-projects-leave-modal.header": {
+    "defaultMessage": "Selected projects aren't installed yet"
+  },
+  "browse.view-prefix": {
+    "defaultMessage": "View:"
+  },
+  "button.accept": {
+    "defaultMessage": "Accept"
+  },
+  "button.add-another": {
+    "defaultMessage": "Add another"
+  },
+  "button.add-server-to-instance": {
+    "defaultMessage": "Add server to instance"
+  },
+  "button.affiliate-links": {
+    "defaultMessage": "Affiliate links"
+  },
+  "button.analytics": {
+    "defaultMessage": "Analytics"
+  },
+  "button.back": {
+    "defaultMessage": "Back"
+  },
+  "button.cancel": {
+    "defaultMessage": "Cancel"
+  },
+  "button.change-version": {
+    "defaultMessage": "Change version"
+  },
+  "button.clear": {
+    "defaultMessage": "Clear"
+  },
+  "button.close": {
+    "defaultMessage": "Close"
+  },
+  "button.continue": {
+    "defaultMessage": "Continue"
+  },
+  "button.copy-filename": {
+    "defaultMessage": "Copy file name"
+  },
+  "button.copy-full-path": {
+    "defaultMessage": "Copy full path"
+  },
+  "button.copy-id": {
+    "defaultMessage": "Copy ID"
+  },
+  "button.copy-link": {
+    "defaultMessage": "Copy link"
+  },
+  "button.copy-permalink": {
+    "defaultMessage": "Copy permanent link"
+  },
+  "button.create-a-project": {
+    "defaultMessage": "Create a project"
+  },
+  "button.decline": {
+    "defaultMessage": "Decline"
+  },
+  "button.disable": {
+    "defaultMessage": "Disable"
+  },
+  "button.download": {
+    "defaultMessage": "Download"
+  },
+  "button.download-files": {
+    "defaultMessage": "Download files"
+  },
+  "button.downloading": {
+    "defaultMessage": "Downloading"
+  },
+  "button.edit": {
+    "defaultMessage": "Edit"
+  },
+  "button.enable": {
+    "defaultMessage": "Enable"
+  },
+  "button.extract": {
+    "defaultMessage": "Extract"
+  },
+  "button.follow": {
+    "defaultMessage": "Follow"
+  },
+  "button.hide-snapshots": {
+    "defaultMessage": "Hide snapshots"
+  },
+  "button.i-understand": {
+    "defaultMessage": "I understand"
+  },
+  "button.install": {
+    "defaultMessage": "Install"
+  },
+  "button.max": {
+    "defaultMessage": "Max"
+  },
+  "button.more-options": {
+    "defaultMessage": "More options"
+  },
+  "button.move": {
+    "defaultMessage": "Move"
+  },
+  "button.next": {
+    "defaultMessage": "Next"
+  },
+  "button.open-folder": {
+    "defaultMessage": "Open folder"
+  },
+  "button.open-in-browser": {
+    "defaultMessage": "Open in browser"
+  },
+  "button.open-in-folder": {
+    "defaultMessage": "Open in folder"
+  },
+  "button.open-in-modrinth": {
+    "defaultMessage": "Open in Modrinth"
+  },
+  "button.play": {
+    "defaultMessage": "Play"
+  },
+  "button.refresh": {
+    "defaultMessage": "Refresh"
+  },
+  "button.reinstall-modpack": {
+    "defaultMessage": "Reinstall modpack"
+  },
+  "button.remove": {
+    "defaultMessage": "Remove"
+  },
+  "button.remove-image": {
+    "defaultMessage": "Remove image"
+  },
+  "button.rename": {
+    "defaultMessage": "Rename"
+  },
+  "button.repair": {
+    "defaultMessage": "Repair"
+  },
+  "button.repairing": {
+    "defaultMessage": "Repairing…"
+  },
+  "button.report": {
+    "defaultMessage": "Report"
+  },
+  "button.reset": {
+    "defaultMessage": "Reset"
+  },
+  "button.reset-server": {
+    "defaultMessage": "Reset server"
+  },
+  "button.retry": {
+    "defaultMessage": "Retry"
+  },
+  "button.save": {
+    "defaultMessage": "Save"
+  },
+  "button.save-changes": {
+    "defaultMessage": "Save changes"
+  },
+  "button.saving": {
+    "defaultMessage": "Saving"
+  },
+  "button.show-all-versions": {
+    "defaultMessage": "Show all versions"
+  },
+  "button.show-file": {
+    "defaultMessage": "Show file"
+  },
+  "button.sign-in": {
+    "defaultMessage": "Sign in"
+  },
+  "button.sign-out": {
+    "defaultMessage": "Sign out"
+  },
+  "button.sign-up": {
+    "defaultMessage": "Sign up"
+  },
+  "button.stop": {
+    "defaultMessage": "Stop"
+  },
+  "button.switch-to-version": {
+    "defaultMessage": "Switch to version"
+  },
+  "button.switch-version": {
+    "defaultMessage": "Switch version"
+  },
+  "button.unfollow": {
+    "defaultMessage": "Unfollow"
+  },
+  "button.unlink-modpack": {
+    "defaultMessage": "Unlink modpack"
+  },
+  "button.update": {
+    "defaultMessage": "Update"
+  },
+  "button.upload-image": {
+    "defaultMessage": "Upload image"
+  },
+  "collections.label.private": {
+    "defaultMessage": "Private"
+  },
+  "console.actions.collapse": {
+    "defaultMessage": "Collapse"
+  },
+  "console.actions.expand": {
+    "defaultMessage": "Expand"
+  },
+  "console.actions.share": {
+    "defaultMessage": "Share"
+  },
+  "content-type.content.lowercase": {
+    "defaultMessage": "content"
+  },
+  "content-type.item.lowercase": {
+    "defaultMessage": "{count, plural, one {item} other {items}}"
+  },
+  "content.card.frozen": {
+    "defaultMessage": "This project is locked to its current version until you unfreeze it."
+  },
+  "content.card.select-project": {
+    "defaultMessage": "Select {project}"
+  },
+  "content.card.sync-update-pending": {
+    "defaultMessage": "Some synced copies are waiting for changes. An instance may be running, using a frozen or incompatible version, or already have its own copy."
+  },
+  "content.card.synced": {
+    "defaultMessage": "Synced across instances"
+  },
+  "content.card.uploaded": {
+    "defaultMessage": "Uploaded"
+  },
+  "content.confirm-deletion.admonition-body": {
+    "defaultMessage": "Deleting mods can permanently affect your worlds and may cause missing content or unexpected problems the next time they load."
+  },
+  "content.confirm-deletion.admonition-header": {
+    "defaultMessage": "Deletion warning"
+  },
+  "content.confirm-deletion.delete-button": {
+    "defaultMessage": "Delete {count, number} {itemType}"
+  },
+  "content.confirm-deletion.header": {
+    "defaultMessage": "Delete {itemType}"
+  },
+  "content.confirm-disable.header": {
+    "defaultMessage": "Disable {itemType}"
+  },
+  "content.confirm-modpack-update.admonition-body": {
+    "defaultMessage": "{action, select, downgrade {Downgrading} other {Updating}} may cause compatibility problems. Mods and content you added on top of the modpack will be kept, but may not work with the new version."
+  },
+  "content.confirm-modpack-update.admonition-header": {
+    "defaultMessage": "{action, select, downgrade {Downgrade} other {Update}} warning"
+  },
+  "content.confirm-modpack-update.confirm-button": {
+    "defaultMessage": "{action, select, downgrade {Downgrade} other {Update}} modpack"
+  },
+  "content.confirm-modpack-update.header": {
+    "defaultMessage": "{action, select, downgrade {Downgrade} other {Update}} modpack"
+  },
+  "content.confirm-unlink.admonition-body": {
+    "defaultMessage": "The mods and content will be merged with what you added on top of the modpack, and it will stop receiving updates."
+  },
+  "content.confirm-unlink.admonition-header": {
+    "defaultMessage": "Unlink modpack"
+  },
+  "content.confirm-unlink.header": {
+    "defaultMessage": "Unlink modpack"
+  },
+  "content.confirm-unlink.unlink-button": {
+    "defaultMessage": "Unlink"
+  },
+  "content.dependency-warning.admonition-header": {
+    "defaultMessage": "Other content depends on this"
+  },
+  "content.dependency-warning.affected-dependents-label": {
+    "defaultMessage": "Affected {count, plural, one {project} other {projects}}"
+  },
+  "content.dependency-warning.bulk-admonition-body": {
+    "defaultMessage": "Some of the projects you selected were installed as dependencies. Deleting them may break your {context} or stop dependent content from loading."
+  },
+  "content.dependency-warning.context.instance": {
+    "defaultMessage": "instance"
+  },
+  "content.dependency-warning.context.server": {
+    "defaultMessage": "server"
+  },
+  "content.dependency-warning.delete-anyway-button": {
+    "defaultMessage": "Delete anyway"
+  },
+  "content.dependency-warning.delete-many-anyway-button": {
+    "defaultMessage": "Delete {count, number} {itemType} anyway"
+  },
+  "content.dependency-warning.deleting-label": {
+    "defaultMessage": "Deleting"
+  },
+  "content.dependency-warning.disable-dependents-label": {
+    "defaultMessage": "Disable dependents after deleting"
+  },
+  "content.dependency-warning.effect-dependent-content": {
+    "defaultMessage": "Dependent content may not load or may be disabled automatically"
+  },
+  "content.dependency-warning.effect-instance": {
+    "defaultMessage": "Your {context} may crash, fail to launch or not work properly"
+  },
+  "content.dependency-warning.header": {
+    "defaultMessage": "Dependency warning"
+  },
+  "content.dependency-warning.single-admonition-body": {
+    "defaultMessage": "{project} was installed as a dependency. Deleting it may break your {context} or stop dependent content from loading."
+  },
+  "content.dependency-warning.what-happens-label": {
+    "defaultMessage": "What happens?"
+  },
+  "content.diff-modal.added-count": {
+    "defaultMessage": "{count} added"
+  },
+  "content.diff-modal.config-files-updated": {
+    "defaultMessage": "Config files changed"
+  },
+  "content.diff-modal.diff-type.added": {
+    "defaultMessage": "Added (dependency)"
+  },
+  "content.diff-modal.diff-type.removed": {
+    "defaultMessage": "Disabled"
+  },
+  "content.diff-modal.diff-type.removed-disabled": {
+    "defaultMessage": "Removed (disabled)"
+  },
+  "content.diff-modal.diff-type.updated": {
+    "defaultMessage": "Updated"
+  },
+  "content.diff-modal.dont-install": {
+    "defaultMessage": "Don't install"
+  },
+  "content.diff-modal.external-diff-type.added": {
+    "defaultMessage": "Added"
+  },
+  "content.diff-modal.external-diff-type.removed": {
+    "defaultMessage": "Removed"
+  },
+  "content.diff-modal.external-diff-type.updated": {
+    "defaultMessage": "Updated"
+  },
+  "content.diff-modal.file-count": {
+    "defaultMessage": "{count, plural, one {# file} other {# files}}"
+  },
+  "content.diff-modal.game-version-updated": {
+    "defaultMessage": "Game version"
+  },
+  "content.diff-modal.install-anyway": {
+    "defaultMessage": "Install anyway"
+  },
+  "content.diff-modal.loader-updated": {
+    "defaultMessage": "Mod loader"
+  },
+  "content.diff-modal.modpack-linked": {
+    "defaultMessage": "Modpack linked"
+  },
+  "content.diff-modal.modpack-unlinked": {
+    "defaultMessage": "Modpack unlinked"
+  },
+  "content.diff-modal.modpack-updated": {
+    "defaultMessage": "Modpack updated"
+  },
+  "content.diff-modal.no-content-changes": {
+    "defaultMessage": "No content changes"
+  },
+  "content.diff-modal.removed-count": {
+    "defaultMessage": "{count} removed"
+  },
+  "content.diff-modal.removed-disabled-count": {
+    "defaultMessage": "{count} removed (disabled)"
+  },
+  "content.diff-modal.reviewed-files": {
+    "defaultMessage": "Files not published on Modrinth haven't been reviewed."
+  },
+  "content.diff-modal.unknown-content-body": {
+    "defaultMessage": "Some content on your server couldn't be analyzed and may be affected by this change."
+  },
+  "content.diff-modal.unknown-files-description": {
+    "defaultMessage": "This update contains files that aren't published on Modrinth. We strongly recommend only installing files from sources you trust."
+  },
+  "content.diff-modal.unknown-files-warning": {
+    "defaultMessage": "Unknown files warning"
+  },
+  "content.diff-modal.unknown-project": {
+    "defaultMessage": "Unknown"
+  },
+  "content.diff-modal.updated-count": {
+    "defaultMessage": "{count} updated"
+  },
+  "content.filter.disabled": {
+    "defaultMessage": "Disabled"
+  },
+  "content.filter.enabled": {
+    "defaultMessage": "Enabled"
+  },
+  "content.filter.updates": {
+    "defaultMessage": "Updates"
+  },
+  "content.filter.warnings": {
+    "defaultMessage": "Warnings"
+  },
+  "content.inline-backup.backing-up": {
+    "defaultMessage": "Creating backup…"
+  },
+  "content.inline-backup.backup-complete": {
+    "defaultMessage": "Backup created"
+  },
+  "content.inline-backup.backup-failed": {
+    "defaultMessage": "Couldn't create a backup. You can still continue."
+  },
+  "content.inline-backup.backup-in-progress": {
+    "defaultMessage": "A backup is in progress. We recommend waiting for it to finish before doing this."
+  },
+  "content.inline-backup.backup-takes-a-while": {
+    "defaultMessage": "Creating a backup can take a few minutes, depending on the size of your server."
+  },
+  "content.inline-backup.create-backup": {
+    "defaultMessage": "Create backup"
+  },
+  "content.inline-backup.instance-label": {
+    "defaultMessage": "instance"
+  },
+  "content.inline-backup.shift-click-hint": {
+    "defaultMessage": "Hold Shift while clicking to skip confirmation."
+  },
+  "content.inline-backup.warning-body": {
+    "defaultMessage": "We recommend creating a backup before continuing so you can restore your {type} if something goes wrong."
+  },
+  "content.inline-backup.world-label": {
+    "defaultMessage": "world"
+  },
+  "content.managed-card.modpack-content": {
+    "defaultMessage": "Modpack content"
+  },
+  "content.managed-card.provided-by": {
+    "defaultMessage": "Provided by"
+  },
+  "content.managed-card.server-suffix": {
+    "defaultMessage": "server"
+  },
+  "content.managed-card.settings": {
+    "defaultMessage": "Installation settings"
+  },
+  "content.managed-card.shared-content": {
+    "defaultMessage": "Shared content"
+  },
+  "content.managed-card.summary.installing": {
+    "defaultMessage": "Installing..."
+  },
+  "content.managed-card.summary.loading": {
+    "defaultMessage": "Loading managed content summary"
+  },
+  "content.managed-card.summary.no-provided-content": {
+    "defaultMessage": "No provided content"
+  },
+  "content.managed-card.switch-version": {
+    "defaultMessage": "Switch version"
+  },
+  "content.managed-card.synced": {
+    "defaultMessage": "Last synced {time}"
+  },
+  "content.managed-card.update-available": {
+    "defaultMessage": "Update available"
+  },
+  "content.managed-card.updated": {
+    "defaultMessage": "Updated {time}"
+  },
+  "content.managed-card.updating": {
+    "defaultMessage": "Updating…"
+  },
+  "content.managed-card.view-content": {
+    "defaultMessage": "View content"
+  },
+  "content.metadata-filter.author": {
+    "defaultMessage": "Author"
+  },
+  "content.metadata-filter.environment": {
+    "defaultMessage": "Environment"
+  },
+  "content.metadata-filter.open-source": {
+    "defaultMessage": "Open source"
+  },
+  "content.metadata-filter.shared-content": {
+    "defaultMessage": "Shared content"
+  },
+  "content.metadata-filter.source.external": {
+    "defaultMessage": "External"
+  },
+  "content.metadata-filter.state": {
+    "defaultMessage": "State"
+  },
+  "content.metadata-filter.state.disabled": {
+    "defaultMessage": "Disabled"
+  },
+  "content.metadata-filter.state.enabled": {
+    "defaultMessage": "Enabled"
+  },
+  "content.metadata-filter.update.available": {
+    "defaultMessage": "Update available"
+  },
+  "content.metadata-filter.warning.client-depends": {
+    "defaultMessage": "Client-dependent files"
+  },
+  "content.metadata-filter.warning.client-only": {
+    "defaultMessage": "Client-only content"
+  },
+  "content.metadata-filter.warning.client-retained": {
+    "defaultMessage": "Client files retained"
+  },
+  "content.metadata-filter.warning.none": {
+    "defaultMessage": "No warnings"
+  },
+  "content.metadata-filter.warnings": {
+    "defaultMessage": "Warnings"
+  },
+  "content.page-layout.additional-content": {
+    "defaultMessage": "Additional content"
+  },
+  "content.page-layout.browse-content": {
+    "defaultMessage": "Browse content"
+  },
+  "content.page-layout.empty.hint": {
+    "defaultMessage": "Browse or upload {contentType} to get started"
+  },
+  "content.page-layout.empty.modpack-hint": {
+    "defaultMessage": "Add more content on top of this modpack"
+  },
+  "content.page-layout.empty.no-content-installed": {
+    "defaultMessage": "No content installed"
+  },
+  "content.page-layout.empty.no-extra-content-installed": {
+    "defaultMessage": "No extra content installed"
+  },
+  "content.page-layout.failed-to-load": {
+    "defaultMessage": "Couldn't load content"
+  },
+  "content.page-layout.failed-to-load-changelog": {
+    "defaultMessage": "Couldn't load the changelog"
+  },
+  "content.page-layout.failed-to-load-updates": {
+    "defaultMessage": "Couldn't load available updates"
+  },
+  "content.page-layout.filter.add": {
+    "defaultMessage": "Add filter"
+  },
+  "content.page-layout.filter.author-count": {
+    "defaultMessage": "{count, plural, one {# author} other {# more authors}}"
+  },
+  "content.page-layout.loading": {
+    "defaultMessage": "Loading content…"
+  },
+  "content.page-layout.no-content-found": {
+    "defaultMessage": "No content found."
+  },
+  "content.page-layout.please-wait": {
+    "defaultMessage": "Please wait"
+  },
+  "content.page-layout.search-placeholder": {
+    "defaultMessage": "Search {count, number} {contentType}…"
+  },
+  "content.page-layout.share.file-names": {
+    "defaultMessage": "File names"
+  },
+  "content.page-layout.share.label": {
+    "defaultMessage": "Share"
+  },
+  "content.page-layout.share.markdown-links": {
+    "defaultMessage": "Markdown links"
+  },
+  "content.page-layout.share.project-links": {
+    "defaultMessage": "Project links"
+  },
+  "content.page-layout.share.project-names": {
+    "defaultMessage": "Project names"
+  },
+  "content.page-layout.sort.alphabetical-ascending": {
+    "defaultMessage": "Name (A–Z)"
+  },
+  "content.page-layout.sort.alphabetical-descending": {
+    "defaultMessage": "Name (Z–A)"
+  },
+  "content.page-layout.sort.date-added-newest": {
+    "defaultMessage": "Date added (newest)"
+  },
+  "content.page-layout.sort.date-added-oldest": {
+    "defaultMessage": "Date added (oldest)"
+  },
+  "content.page-layout.sort.label": {
+    "defaultMessage": "Sort by {mode}"
+  },
+  "content.page-layout.update-all": {
+    "defaultMessage": "Update all"
+  },
+  "content.page-layout.upload-files": {
+    "defaultMessage": "Upload files"
+  },
+  "content.selection-bar.all-already-disabled": {
+    "defaultMessage": "All selected content is already disabled"
+  },
+  "content.selection-bar.all-already-enabled": {
+    "defaultMessage": "All selected content is already enabled"
+  },
+  "content.selection-bar.bulk.deleting": {
+    "defaultMessage": "Deleting {progress}/{total} {contentType}…"
+  },
+  "content.selection-bar.bulk.deleting-count": {
+    "defaultMessage": "Deleting {count, number} {contentType}"
+  },
+  "content.selection-bar.bulk.deleting-waiting": {
+    "defaultMessage": "Deleting {contentType}…"
+  },
+  "content.selection-bar.bulk.disabling": {
+    "defaultMessage": "Disabling {progress}/{total} {contentType}…"
+  },
+  "content.selection-bar.bulk.disabling-count": {
+    "defaultMessage": "Disabling {count, number} {contentType}"
+  },
+  "content.selection-bar.bulk.disabling-waiting": {
+    "defaultMessage": "Disabling {contentType}…"
+  },
+  "content.selection-bar.bulk.enabling": {
+    "defaultMessage": "Enabling {progress}/{total} {contentType}…"
+  },
+  "content.selection-bar.bulk.enabling-count": {
+    "defaultMessage": "Enabling {count, number} {contentType}"
+  },
+  "content.selection-bar.bulk.enabling-waiting": {
+    "defaultMessage": "Enabling {contentType}…"
+  },
+  "content.selection-bar.bulk.updating": {
+    "defaultMessage": "Updating {progress}/{total} {contentType}…"
+  },
+  "content.selection-bar.bulk.updating-count": {
+    "defaultMessage": "Updating {count, number} {contentType}"
+  },
+  "content.selection-bar.bulk.updating-waiting": {
+    "defaultMessage": "Updating {contentType}…"
+  },
+  "content.selection-bar.selected-count": {
+    "defaultMessage": "{count, number} {contentType} selected"
+  },
+  "content.selection-bar.selected-count-simple": {
+    "defaultMessage": "{count, number} selected"
+  },
+  "creation-flow.button.create-instance": {
+    "defaultMessage": "Create instance"
+  },
+  "creation-flow.button.create-world": {
+    "defaultMessage": "Create world"
+  },
+  "creation-flow.button.finish": {
+    "defaultMessage": "Finish"
+  },
+  "creation-flow.button.import": {
+    "defaultMessage": "Import"
+  },
+  "creation-flow.button.import-instances": {
+    "defaultMessage": "Import {count, plural, one {# instance} other {# instances}}"
+  },
+  "creation-flow.button.setup-server": {
+    "defaultMessage": "Set up server"
+  },
+  "creation-flow.modal.custom-setup.build-number.label": {
+    "defaultMessage": "Build number"
+  },
+  "creation-flow.modal.custom-setup.build-number.placeholder": {
+    "defaultMessage": "Select a build number"
+  },
+  "creation-flow.modal.custom-setup.build-number.search-placeholder": {
+    "defaultMessage": "Search build numbers…"
+  },
+  "creation-flow.modal.custom-setup.content-loader.label": {
+    "defaultMessage": "Content loader"
+  },
+  "creation-flow.modal.custom-setup.game-version.placeholder": {
+    "defaultMessage": "Select a game version"
+  },
+  "creation-flow.modal.custom-setup.game-version.search-placeholder": {
+    "defaultMessage": "Search game versions…"
+  },
+  "creation-flow.modal.custom-setup.icon.customize": {
+    "defaultMessage": "Customize"
+  },
+  "creation-flow.modal.custom-setup.icon.randomize": {
+    "defaultMessage": "Randomize"
+  },
+  "creation-flow.modal.custom-setup.icon.select": {
+    "defaultMessage": "Upload"
+  },
+  "creation-flow.modal.custom-setup.loader-version-type.latest": {
+    "defaultMessage": "Latest"
+  },
+  "creation-flow.modal.custom-setup.loader-version-type.other": {
+    "defaultMessage": "Other"
+  },
+  "creation-flow.modal.custom-setup.loader-version-type.stable": {
+    "defaultMessage": "Stable"
+  },
+  "creation-flow.modal.custom-setup.loader-version.label": {
+    "defaultMessage": "Loader version"
+  },
+  "creation-flow.modal.custom-setup.loader-version.placeholder": {
+    "defaultMessage": "Select a loader version"
+  },
+  "creation-flow.modal.custom-setup.loader-version.search-placeholder": {
+    "defaultMessage": "Search loader versions…"
+  },
+  "creation-flow.modal.custom-setup.loader.label": {
+    "defaultMessage": "Loader"
+  },
+  "creation-flow.modal.custom-setup.name.label": {
+    "defaultMessage": "Name"
+  },
+  "creation-flow.modal.custom-setup.name.placeholder": {
+    "defaultMessage": "Enter a name"
+  },
+  "creation-flow.modal.custom-setup.options.no-versions-available": {
+    "defaultMessage": "No versions available"
+  },
+  "creation-flow.modal.final-config.additional-settings.title": {
+    "defaultMessage": "Additional settings"
+  },
+  "creation-flow.modal.final-config.backup.before-reset-server.name": {
+    "defaultMessage": "Before resetting server"
+  },
+  "creation-flow.modal.final-config.difficulty.easy": {
+    "defaultMessage": "Easy"
+  },
+  "creation-flow.modal.final-config.difficulty.hard": {
+    "defaultMessage": "Hard"
+  },
+  "creation-flow.modal.final-config.difficulty.label": {
+    "defaultMessage": "Difficulty"
+  },
+  "creation-flow.modal.final-config.difficulty.normal": {
+    "defaultMessage": "Normal"
+  },
+  "creation-flow.modal.final-config.difficulty.peaceful": {
+    "defaultMessage": "Peaceful"
+  },
+  "creation-flow.modal.final-config.game-version.placeholder": {
+    "defaultMessage": "Select a game version"
+  },
+  "creation-flow.modal.final-config.gamemode.creative": {
+    "defaultMessage": "Creative"
+  },
+  "creation-flow.modal.final-config.gamemode.hardcore": {
+    "defaultMessage": "Hardcore"
+  },
+  "creation-flow.modal.final-config.gamemode.label": {
+    "defaultMessage": "Game mode"
+  },
+  "creation-flow.modal.final-config.gamemode.survival": {
+    "defaultMessage": "Survival"
+  },
+  "creation-flow.modal.final-config.generate-structures.description": {
+    "defaultMessage": "Controls whether villages, strongholds and other structures generate in new chunks of your world."
+  },
+  "creation-flow.modal.final-config.generate-structures.label": {
+    "defaultMessage": "Generate structures"
+  },
+  "creation-flow.modal.final-config.generator-settings-json.placeholder": {
+    "defaultMessage": "Enter generator settings JSON"
+  },
+  "creation-flow.modal.final-config.generator-settings.custom": {
+    "defaultMessage": "Custom"
+  },
+  "creation-flow.modal.final-config.generator-settings.default": {
+    "defaultMessage": "Default"
+  },
+  "creation-flow.modal.final-config.generator-settings.description": {
+    "defaultMessage": "For advanced world customization, such as custom superflat layers."
+  },
+  "creation-flow.modal.final-config.generator-settings.flat": {
+    "defaultMessage": "Flat"
+  },
+  "creation-flow.modal.final-config.generator-settings.label": {
+    "defaultMessage": "Generator settings"
+  },
+  "creation-flow.modal.final-config.generator-settings.placeholder": {
+    "defaultMessage": "Select generator settings"
+  },
+  "creation-flow.modal.final-config.world-name.label": {
+    "defaultMessage": "World name"
+  },
+  "creation-flow.modal.final-config.world-name.placeholder": {
+    "defaultMessage": "Enter a world name"
+  },
+  "creation-flow.modal.final-config.world-seed.description": {
+    "defaultMessage": "Leave blank for a random seed."
+  },
+  "creation-flow.modal.final-config.world-seed.label-with-optional": {
+    "defaultMessage": "World seed <optional>(optional)</optional>"
+  },
+  "creation-flow.modal.final-config.world-seed.placeholder": {
+    "defaultMessage": "Enter a world seed"
+  },
+  "creation-flow.modal.final-config.world-type.amplified": {
+    "defaultMessage": "Amplified"
+  },
+  "creation-flow.modal.final-config.world-type.default": {
+    "defaultMessage": "Default"
+  },
+  "creation-flow.modal.final-config.world-type.label": {
+    "defaultMessage": "World type"
+  },
+  "creation-flow.modal.final-config.world-type.large-biomes": {
+    "defaultMessage": "Large biomes"
+  },
+  "creation-flow.modal.final-config.world-type.placeholder": {
+    "defaultMessage": "Select a world type"
+  },
+  "creation-flow.modal.final-config.world-type.single-biome": {
+    "defaultMessage": "Single biome"
+  },
+  "creation-flow.modal.final-config.world-type.superflat": {
+    "defaultMessage": "Superflat"
+  },
+  "creation-flow.modal.import-instance.action.add": {
+    "defaultMessage": "Add"
+  },
+  "creation-flow.modal.import-instance.custom-launcher.name": {
+    "defaultMessage": "Custom ({pathName})"
+  },
+  "creation-flow.modal.import-instance.detecting-launcher-instances": {
+    "defaultMessage": "Looking for instances from other launchers…"
+  },
+  "creation-flow.modal.import-instance.launcher-instances.title": {
+    "defaultMessage": "Launcher instances"
+  },
+  "creation-flow.modal.import-instance.launcher-path.add": {
+    "defaultMessage": "Add launcher path"
+  },
+  "creation-flow.modal.import-instance.launcher-path.placeholder": {
+    "defaultMessage": "Launcher path…"
+  },
+  "creation-flow.modal.import-instance.notification.no-instances-found.text": {
+    "defaultMessage": "No importable instances were found at that path."
+  },
+  "creation-flow.modal.import-instance.notification.no-instances-found.title": {
+    "defaultMessage": "No instances found"
+  },
+  "creation-flow.modal.import-instance.search.placeholder": {
+    "defaultMessage": "Search instance names"
+  },
+  "creation-flow.modal.import-instance.selection.clear-all": {
+    "defaultMessage": "Clear all"
+  },
+  "creation-flow.modal.project.known-project.prompt": {
+    "defaultMessage": "Already know what you want to play?"
+  },
+  "creation-flow.modal.project.search.create-instance": {
+    "defaultMessage": "Create instance"
+  },
+  "creation-flow.modal.project.search.install-modpack": {
+    "defaultMessage": "Install modpack"
+  },
+  "creation-flow.modal.project.search.no-results": {
+    "defaultMessage": "No results found"
+  },
+  "creation-flow.modal.project.search.placeholder": {
+    "defaultMessage": "Search mods, modpacks and more…"
+  },
+  "creation-flow.modal.setup-type.option.custom-setup.description": {
+    "defaultMessage": "Start from scratch and choose a loader and game version."
+  },
+  "creation-flow.modal.setup-type.option.custom-setup.title": {
+    "defaultMessage": "Custom setup"
+  },
+  "creation-flow.modal.setup-type.option.import-instance.description": {
+    "defaultMessage": "Import instances from Prism Launcher, CurseForge or similar launchers."
+  },
+  "creation-flow.modal.setup-type.option.import-instance.title": {
+    "defaultMessage": "Import instance"
+  },
+  "creation-flow.modal.setup-type.option.modpack-base.description": {
+    "defaultMessage": "Pick a project and we'll use its latest version."
+  },
+  "creation-flow.modal.setup-type.option.modpack-base.title": {
+    "defaultMessage": "Start from a mod or modpack"
+  },
+  "creation-flow.modal.setup-type.option.upload-modpack.description": {
+    "defaultMessage": "Install a modpack from a local .mrpack file."
+  },
+  "creation-flow.modal.setup-type.option.upload-modpack.title": {
+    "defaultMessage": "Upload modpack"
+  },
+  "creation-flow.modal.setup-type.option.vanilla-minecraft.description": {
+    "defaultMessage": "Classic Minecraft with no mods or plugins."
+  },
+  "creation-flow.modal.setup-type.option.vanilla-minecraft.title": {
+    "defaultMessage": "Vanilla Minecraft"
+  },
+  "creation-flow.modal.setup-type.title.installation": {
+    "defaultMessage": "Choose installation type"
+  },
+  "creation-flow.modal.setup-type.title.instance": {
+    "defaultMessage": "Choose instance type"
+  },
+  "creation-flow.modal.setup-type.title.world": {
+    "defaultMessage": "Choose world type"
+  },
+  "creation-flow.title.create-instance": {
+    "defaultMessage": "Create instance"
+  },
+  "creation-flow.title.create-world": {
+    "defaultMessage": "Create world"
+  },
+  "creation-flow.title.import-instance": {
+    "defaultMessage": "Import instance"
+  },
+  "creation-flow.title.reset-server": {
+    "defaultMessage": "Reset server"
+  },
+  "creation-flow.title.set-up-server": {
+    "defaultMessage": "Set up server"
+  },
+  "empty-state.upload-versions.description": {
+    "defaultMessage": "Come back after uploading your versions."
+  },
+  "external-project-license-status.no": {
+    "defaultMessage": "No"
+  },
+  "external-project-license-status.permanent-no": {
+    "defaultMessage": "Permanently no"
+  },
+  "external-project-license-status.unidentified": {
+    "defaultMessage": "Unknown"
+  },
+  "external-project-license-status.with-attribution": {
+    "defaultMessage": "With attribution"
+  },
+  "external-project-license-status.with-attribution-and-source": {
+    "defaultMessage": "With attribution and source"
+  },
+  "external-project-license-status.yes": {
+    "defaultMessage": "Yes"
+  },
+  "files.conflict-modal.header": {
+    "defaultMessage": "Extraction overview"
+  },
+  "files.conflict-modal.overwrite-button": {
+    "defaultMessage": "Overwrite"
+  },
+  "files.conflict-modal.overwrite-file-label": {
+    "defaultMessage": "Will overwrite <file-path>{path}</file-path>"
+  },
+  "files.conflict-modal.overwrite-many-warning": {
+    "defaultMessage": "More than 100 files will be overwritten if you continue extracting. Here are some of them."
+  },
+  "files.conflict-modal.overwrite-warning": {
+    "defaultMessage": "These {count} files already exist on your server and will be overwritten if you continue extracting."
+  },
+  "files.conflict-modal.overwritten-count": {
+    "defaultMessage": "{count} files will be overwritten"
+  },
+  "files.conflict-modal.warning-header": {
+    "defaultMessage": "Files will be overwritten"
+  },
+  "files.create-modal.create-button": {
+    "defaultMessage": "Create {type}"
+  },
+  "files.create-modal.header": {
+    "defaultMessage": "Create a {type}"
+  },
+  "files.create-modal.placeholder-directory": {
+    "defaultMessage": "e.g. my-folder"
+  },
+  "files.create-modal.placeholder-file": {
+    "defaultMessage": "e.g. config.yml"
+  },
+  "files.create-zip-modal.already-exists": {
+    "defaultMessage": "A file with this name already exists."
+  },
+  "files.create-zip-modal.check-failed": {
+    "defaultMessage": "Couldn't check whether this file already exists."
+  },
+  "files.create-zip-modal.create-button": {
+    "defaultMessage": "Create ZIP"
+  },
+  "files.create-zip-modal.header": {
+    "defaultMessage": "Create ZIP"
+  },
+  "files.create-zip-modal.invalid": {
+    "defaultMessage": "Enter a single file name."
+  },
+  "files.create-zip-modal.name-label": {
+    "defaultMessage": "File name"
+  },
+  "files.create-zip-modal.required": {
+    "defaultMessage": "Enter a file name."
+  },
+  "files.delete-modal.deleting-name": {
+    "defaultMessage": "Deleting \"{name}\""
+  },
+  "files.delete-modal.header": {
+    "defaultMessage": "Delete file"
+  },
+  "files.delete-modal.warning.file": {
+    "defaultMessage": "This file will be permanently deleted. This can't be undone."
+  },
+  "files.delete-modal.warning.folder": {
+    "defaultMessage": "This folder and everything in it will be permanently deleted. This can't be undone."
+  },
+  "files.editor.failed-to-open-text": {
+    "defaultMessage": "Couldn't load the file's contents."
+  },
+  "files.editor.failed-to-open-title": {
+    "defaultMessage": "Couldn't open file"
+  },
+  "files.editor.failed-to-share-text": {
+    "defaultMessage": "Couldn't upload to mclo.gs."
+  },
+  "files.editor.failed-to-share-title": {
+    "defaultMessage": "Couldn't share file"
+  },
+  "files.editor.file-saved-text": {
+    "defaultMessage": "Your file has been saved."
+  },
+  "files.editor.file-saved-title": {
+    "defaultMessage": "File saved"
+  },
+  "files.editor.find-in-file": {
+    "defaultMessage": "Find"
+  },
+  "files.editor.find-match-count": {
+    "defaultMessage": "{current} of {total}"
+  },
+  "files.editor.find-next-match": {
+    "defaultMessage": "Next match"
+  },
+  "files.editor.find-no-results": {
+    "defaultMessage": "No results"
+  },
+  "files.editor.find-previous-match": {
+    "defaultMessage": "Previous match"
+  },
+  "files.editor.find-toggle-replace": {
+    "defaultMessage": "Toggle replace"
+  },
+  "files.editor.log-url-copied-text": {
+    "defaultMessage": "Your log file link was copied to the clipboard."
+  },
+  "files.editor.log-url-copied-title": {
+    "defaultMessage": "Log link copied"
+  },
+  "files.editor.replace": {
+    "defaultMessage": "Replace"
+  },
+  "files.editor.replace-all": {
+    "defaultMessage": "Replace all"
+  },
+  "files.editor.replace-in-file": {
+    "defaultMessage": "Replace"
+  },
+  "files.editor.save-failed-text": {
+    "defaultMessage": "Couldn't save the file."
+  },
+  "files.editor.save-failed-title": {
+    "defaultMessage": "Save failed"
+  },
+  "files.error.go-to-home": {
+    "defaultMessage": "Go to home folder"
+  },
+  "files.error.try-again": {
+    "defaultMessage": "Try again"
+  },
+  "files.image_viewer.image_too_large": {
+    "defaultMessage": "Image is too large to view (up to {maxDimension}×{maxDimension} pixels supported)"
+  },
+  "files.image_viewer.invalid_image": {
+    "defaultMessage": "The image file is invalid or empty."
+  },
+  "files.image_viewer.load_failed": {
+    "defaultMessage": "Couldn't load image"
+  },
+  "files.image_viewer.reset_zoom": {
+    "defaultMessage": "Reset zoom"
+  },
+  "files.image_viewer.viewed_image_alt": {
+    "defaultMessage": "Viewed image"
+  },
+  "files.image_viewer.zoom_in": {
+    "defaultMessage": "Zoom in"
+  },
+  "files.image_viewer.zoom_out": {
+    "defaultMessage": "Zoom out"
+  },
+  "files.item-type.file": {
+    "defaultMessage": "file"
+  },
+  "files.item-type.files": {
+    "defaultMessage": "files"
+  },
+  "files.item-type.folder": {
+    "defaultMessage": "folder"
+  },
+  "files.item-type.folders": {
+    "defaultMessage": "folders"
+  },
+  "files.layout.create-zip": {
+    "defaultMessage": "Create ZIP"
+  },
+  "files.layout.dry-run-failed-text": {
+    "defaultMessage": "An error occurred during the dry run"
+  },
+  "files.layout.dry-run-failed-title": {
+    "defaultMessage": "Dry run failed"
+  },
+  "files.layout.empty-folder-description": {
+    "defaultMessage": "There are no files or folders here."
+  },
+  "files.layout.empty-folder-title": {
+    "defaultMessage": "This folder is empty"
+  },
+  "files.layout.error-message": {
+    "defaultMessage": "The folder may not exist."
+  },
+  "files.layout.error-title": {
+    "defaultMessage": "Couldn't load files"
+  },
+  "files.layout.extraction-started-title": {
+    "defaultMessage": "Extraction started"
+  },
+  "files.layout.selected-count": {
+    "defaultMessage": "{count} selected"
+  },
+  "files.layout.unsaved-changes": {
+    "defaultMessage": "You have unsaved changes."
+  },
+  "files.move-modal.current-location": {
+    "defaultMessage": "Current location"
+  },
+  "files.move-modal.destination-path": {
+    "defaultMessage": "Destination path"
+  },
+  "files.move-modal.destination-placeholder": {
+    "defaultMessage": "e.g. /my-folder"
+  },
+  "files.move-modal.header": {
+    "defaultMessage": "Move {type}"
+  },
+  "files.navbar.back-to-home": {
+    "defaultMessage": "Back to home"
+  },
+  "files.navbar.breadcrumb-navigation": {
+    "defaultMessage": "Breadcrumb navigation"
+  },
+  "files.navbar.create-new": {
+    "defaultMessage": "Create new…"
+  },
+  "files.navbar.file-navigation": {
+    "defaultMessage": "File navigation"
+  },
+  "files.navbar.find-in-file": {
+    "defaultMessage": "Find in file"
+  },
+  "files.navbar.home": {
+    "defaultMessage": "Home"
+  },
+  "files.navbar.install-curseforge-pack": {
+    "defaultMessage": "Install CurseForge modpack"
+  },
+  "files.navbar.new-file": {
+    "defaultMessage": "New file"
+  },
+  "files.navbar.new-folder": {
+    "defaultMessage": "New folder"
+  },
+  "files.navbar.search-files": {
+    "defaultMessage": "Search files"
+  },
+  "files.navbar.share-to-mclogs": {
+    "defaultMessage": "Share to mclo.gs"
+  },
+  "files.navbar.upload-file": {
+    "defaultMessage": "Upload file"
+  },
+  "files.navbar.upload-from-zip": {
+    "defaultMessage": "Import from .zip"
+  },
+  "files.navbar.upload-from-zip-url": {
+    "defaultMessage": "Import from .zip link"
+  },
+  "files.rename-modal.header": {
+    "defaultMessage": "Rename {name}"
+  },
+  "files.rename-modal.new-name-label": {
+    "defaultMessage": "New name"
+  },
+  "files.row.create-zip": {
+    "defaultMessage": "Create ZIP"
+  },
+  "files.row.item-count": {
+    "defaultMessage": "{count} items"
+  },
+  "files.row.parent-folder": {
+    "defaultMessage": "Parent folder"
+  },
+  "files.table-header.created": {
+    "defaultMessage": "Created"
+  },
+  "files.table-header.modified": {
+    "defaultMessage": "Modified"
+  },
+  "files.table-header.name": {
+    "defaultMessage": "Name"
+  },
+  "files.table-header.size": {
+    "defaultMessage": "Size"
+  },
+  "files.unsaved-changes-modal.body": {
+    "defaultMessage": "You have unsaved changes that will be lost if you leave. Save before leaving?"
+  },
+  "files.unsaved-changes-modal.discard": {
+    "defaultMessage": "Discard"
+  },
+  "files.unsaved-changes-modal.header": {
+    "defaultMessage": "Unsaved changes"
+  },
+  "files.upload.drag-and-drop.drop-to-upload": {
+    "defaultMessage": "Drop {type} here to upload"
+  },
+  "files.validation.name-invalid-directory": {
+    "defaultMessage": "Names can only contain letters, numbers, hyphens, underscores or spaces."
+  },
+  "files.validation.name-invalid-file": {
+    "defaultMessage": "Names can only contain letters, numbers, hyphens, underscores or spaces."
+  },
+  "files.validation.name-label": {
+    "defaultMessage": "Name"
+  },
+  "files.validation.name-required": {
+    "defaultMessage": "Name is required."
+  },
+  "files.zip-url-modal.backup-name": {
+    "defaultMessage": "Install CurseForge modpack"
+  },
+  "files.zip-url-modal.cf-header": {
+    "defaultMessage": "Install a CurseForge modpack"
+  },
+  "files.zip-url-modal.cf-not-found-text": {
+    "defaultMessage": "Couldn't find a CurseForge modpack at that link."
+  },
+  "files.zip-url-modal.cf-not-found-title": {
+    "defaultMessage": "CurseForge modpack not found"
+  },
+  "files.zip-url-modal.enter-link": {
+    "defaultMessage": "Enter link"
+  },
+  "files.zip-url-modal.error-cf-url": {
+    "defaultMessage": "Must be a link to a CurseForge modpack."
+  },
+  "files.zip-url-modal.error-url-invalid": {
+    "defaultMessage": "The link must be valid."
+  },
+  "files.zip-url-modal.error-url-required": {
+    "defaultMessage": "A link is required."
+  },
+  "files.zip-url-modal.install-button": {
+    "defaultMessage": "Install"
+  },
+  "files.zip-url-modal.install-failed-title": {
+    "defaultMessage": "Install failed"
+  },
+  "files.zip-url-modal.step-copy-description": {
+    "defaultMessage": "Copy the link of the version page and paste it below."
+  },
+  "files.zip-url-modal.step-copy-title": {
+    "defaultMessage": "Copy the link"
+  },
+  "files.zip-url-modal.step-find-description": {
+    "defaultMessage": "Browse CurseForge and find the modpack you want."
+  },
+  "files.zip-url-modal.step-find-title": {
+    "defaultMessage": "Find a modpack"
+  },
+  "files.zip-url-modal.step-select-description": {
+    "defaultMessage": "Go to the Files tab and choose the version to install."
+  },
+  "files.zip-url-modal.step-select-title": {
+    "defaultMessage": "Choose a version"
+  },
+  "files.zip-url-modal.unknown-error": {
+    "defaultMessage": "An unknown error occurred"
+  },
+  "files.zip-url-modal.zip-description": {
+    "defaultMessage": "Copy and paste a direct download link to a .zip file."
+  },
+  "files.zip-url-modal.zip-header": {
+    "defaultMessage": "Upload .zip contents from a link"
+  },
+  "filter-bar.add": {
+    "defaultMessage": "Add"
+  },
+  "filter-bar.clear": {
+    "defaultMessage": "Clear"
+  },
+  "filter-bar.clear-named-filter": {
+    "defaultMessage": "Clear {name} filter"
+  },
+  "filter-bar.filtered-by": {
+    "defaultMessage": "Filtered by"
+  },
+  "filter-bar.no-options": {
+    "defaultMessage": "No options available."
+  },
+  "filter-bar.no-search-results": {
+    "defaultMessage": "No options found."
+  },
+  "filter-bar.search-placeholder": {
+    "defaultMessage": "Search…"
+  },
+  "filter-bar.select-all": {
+    "defaultMessage": "Select all"
+  },
+  "form.label.address-line": {
+    "defaultMessage": "Address line 1"
+  },
+  "form.label.address-line-2": {
+    "defaultMessage": "Address line 2 (optional)"
+  },
+  "form.label.amount": {
+    "defaultMessage": "Amount"
+  },
+  "form.label.bank-name": {
+    "defaultMessage": "Bank name"
+  },
+  "form.label.business-name": {
+    "defaultMessage": "Business name"
+  },
+  "form.label.city": {
+    "defaultMessage": "City"
+  },
+  "form.label.country": {
+    "defaultMessage": "Country/region"
+  },
+  "form.label.date-of-birth": {
+    "defaultMessage": "Date of birth"
+  },
+  "form.label.email": {
+    "defaultMessage": "Email"
+  },
+  "form.label.first-name": {
+    "defaultMessage": "First name"
+  },
+  "form.label.last-name": {
+    "defaultMessage": "Last name"
+  },
+  "form.label.postal-code": {
+    "defaultMessage": "Postal code"
+  },
+  "form.label.state-province": {
+    "defaultMessage": "State/province"
+  },
+  "form.placeholder.address": {
+    "defaultMessage": "Enter address"
+  },
+  "form.placeholder.address-2": {
+    "defaultMessage": "Apartment, suite, etc."
+  },
+  "form.placeholder.amount": {
+    "defaultMessage": "Enter amount"
+  },
+  "form.placeholder.bank-name": {
+    "defaultMessage": "Enter bank name"
+  },
+  "form.placeholder.bank-name-dropdown": {
+    "defaultMessage": "Select bank name"
+  },
+  "form.placeholder.business-name": {
+    "defaultMessage": "Enter business name"
+  },
+  "form.placeholder.city": {
+    "defaultMessage": "Enter city"
+  },
+  "form.placeholder.country": {
+    "defaultMessage": "Select country/region"
+  },
+  "form.placeholder.email": {
+    "defaultMessage": "Enter email address"
+  },
+  "form.placeholder.first-name": {
+    "defaultMessage": "Enter first name"
+  },
+  "form.placeholder.last-name": {
+    "defaultMessage": "Enter last name"
+  },
+  "form.placeholder.postal-code": {
+    "defaultMessage": "Enter postal code"
+  },
+  "form.placeholder.state": {
+    "defaultMessage": "Enter state/province"
+  },
+  "format.bytes.0": {
+    "defaultMessage": "{count, plural, one {# byte} other {# bytes}}"
+  },
+  "format.bytes.1": {
+    "defaultMessage": "{count, number} KiB"
+  },
+  "format.bytes.2": {
+    "defaultMessage": "{count, number} MiB"
+  },
+  "format.bytes.3": {
+    "defaultMessage": "{count, number} GiB"
+  },
+  "format.bytes.4": {
+    "defaultMessage": "{count, number} TiB"
+  },
+  "gecl.ui.all": {
+    "defaultMessage": "All"
+  },
+  "gecl.ui.browse-launcher-path": {
+    "defaultMessage": "Browse launcher path"
+  },
+  "gecl.ui.by-author": {
+    "defaultMessage": "by"
+  },
+  "gecl.ui.clear-all": {
+    "defaultMessage": "Clear all"
+  },
+  "gecl.ui.clear-filters": {
+    "defaultMessage": "Clear all filters"
+  },
+  "gecl.ui.clear-input": {
+    "defaultMessage": "Clear input"
+  },
+  "gecl.ui.client-and-server": {
+    "defaultMessage": "Client and server"
+  },
+  "gecl.ui.confirm-prompt": {
+    "defaultMessage": "To confirm, type <b>{text}</b> below:"
+  },
+  "gecl.ui.copy-info": {
+    "defaultMessage": "Copy info"
+  },
+  "gecl.ui.copy-qr-code": {
+    "defaultMessage": "Copy QR code"
+  },
+  "gecl.ui.copy-text": {
+    "defaultMessage": "Copy text"
+  },
+  "gecl.ui.copy-text-failed": {
+    "defaultMessage": "Couldn't copy text"
+  },
+  "gecl.ui.delete": {
+    "defaultMessage": "Delete"
+  },
+  "gecl.ui.delete-log-body": {
+    "defaultMessage": "Deleted log files can't be recovered. Continue?"
+  },
+  "gecl.ui.delete-log-failed": {
+    "defaultMessage": "Couldn't delete log file"
+  },
+  "gecl.ui.delete-log-file": {
+    "defaultMessage": "Delete log file"
+  },
+  "gecl.ui.drag-to-rotate": {
+    "defaultMessage": "Drag to rotate"
+  },
+  "gecl.ui.dropzone-primary": {
+    "defaultMessage": "Drag files here or click to upload"
+  },
+  "gecl.ui.dropzone-secondary": {
+    "defaultMessage": "Only supported file types are accepted"
+  },
+  "gecl.ui.error-occurred": {
+    "defaultMessage": "An error occurred"
+  },
+  "gecl.ui.game-version": {
+    "defaultMessage": "Game version"
+  },
+  "gecl.ui.invalid-file": {
+    "defaultMessage": "Invalid file"
+  },
+  "gecl.ui.invalid-file-body": {
+    "defaultMessage": "The file \"{name}\" isn't a supported file type for this project."
+  },
+  "gecl.ui.irreversible": {
+    "defaultMessage": "This can't be undone"
+  },
+  "gecl.ui.link-copied": {
+    "defaultMessage": "Link copied"
+  },
+  "gecl.ui.link-copied-body": {
+    "defaultMessage": "The link was copied to your clipboard."
+  },
+  "gecl.ui.loading": {
+    "defaultMessage": "Loading"
+  },
+  "gecl.ui.modal-error": {
+    "defaultMessage": "This window's content couldn't be displayed. Please report the error and describe what you did before it happened."
+  },
+  "gecl.ui.name": {
+    "defaultMessage": "Name"
+  },
+  "gecl.ui.no-data": {
+    "defaultMessage": "No data."
+  },
+  "gecl.ui.no-installable": {
+    "defaultMessage": "There's no project to install."
+  },
+  "gecl.ui.no-loader": {
+    "defaultMessage": "No mod loader"
+  },
+  "gecl.ui.no-members": {
+    "defaultMessage": "This project has no members; its data may be incorrect."
+  },
+  "gecl.ui.no-options": {
+    "defaultMessage": "No options available"
+  },
+  "gecl.ui.no-results": {
+    "defaultMessage": "No results found"
+  },
+  "gecl.ui.no-version": {
+    "defaultMessage": "No available version was found for this project."
+  },
+  "gecl.ui.open-in-new-tab": {
+    "defaultMessage": "Open in new tab"
+  },
+  "gecl.ui.project-versions.create": {
+    "defaultMessage": "Create version"
+  },
+  "gecl.ui.queue-unavailable": {
+    "defaultMessage": "The install queue isn't available."
+  },
+  "gecl.ui.scroll-to-bottom": {
+    "defaultMessage": "Scroll to bottom"
+  },
+  "gecl.ui.search": {
+    "defaultMessage": "Search…"
+  },
+  "gecl.ui.search-logs": {
+    "defaultMessage": "Search logs"
+  },
+  "gecl.ui.select-option": {
+    "defaultMessage": "Select an option"
+  },
+  "gecl.ui.select-project": {
+    "defaultMessage": "Select a project"
+  },
+  "gecl.ui.share-log-failed": {
+    "defaultMessage": "Couldn't share logs"
+  },
+  "gecl.ui.share-logs": {
+    "defaultMessage": "Share logs"
+  },
+  "gecl.ui.sort.downloads": {
+    "defaultMessage": "Downloads"
+  },
+  "gecl.ui.sort.follows": {
+    "defaultMessage": "Follows"
+  },
+  "gecl.ui.sort.newest": {
+    "defaultMessage": "Date published"
+  },
+  "gecl.ui.sort.relevance": {
+    "defaultMessage": "Relevance"
+  },
+  "gecl.ui.sort.updated": {
+    "defaultMessage": "Date updated"
+  },
+  "gecl.ui.toggle-details": {
+    "defaultMessage": "Expand or collapse details"
+  },
+  "gecl.ui.toggle-display": {
+    "defaultMessage": "Toggle display mode"
+  },
+  "gecl.ui.type-here": {
+    "defaultMessage": "Type here…"
+  },
+  "gecl.ui.unknown-error": {
+    "defaultMessage": "Unknown error."
+  },
+  "gecl.ui.untitled": {
+    "defaultMessage": "Untitled"
+  },
+  "gecl.ui.uploader": {
+    "defaultMessage": "Uploaded by"
+  },
+  "gecl.ui.view-version": {
+    "defaultMessage": "View version"
+  },
+  "header.category.category": {
+    "defaultMessage": "Categories"
+  },
+  "header.category.feature": {
+    "defaultMessage": "Features"
+  },
+  "header.category.minecraft-server-community": {
+    "defaultMessage": "Community"
+  },
+  "header.category.minecraft-server-features": {
+    "defaultMessage": "Features"
+  },
+  "header.category.minecraft-server-gameplay": {
+    "defaultMessage": "Gameplay"
+  },
+  "header.category.minecraft-server-meta": {
+    "defaultMessage": "Meta"
+  },
+  "header.category.performance-impact": {
+    "defaultMessage": "Performance impact"
+  },
+  "header.category.resolutions": {
+    "defaultMessage": "Resolutions"
+  },
+  "image-viewer.close": {
+    "defaultMessage": "Close"
+  },
+  "image-viewer.edit": {
+    "defaultMessage": "Edit"
+  },
+  "image-viewer.editor.colour": {
+    "defaultMessage": "Color"
+  },
+  "image-viewer.editor.crop.dimensions": {
+    "defaultMessage": "{width} × {height} px"
+  },
+  "image-viewer.editor.crop.reset": {
+    "defaultMessage": "Reset crop"
+  },
+  "image-viewer.editor.delete-selection": {
+    "defaultMessage": "Delete selected annotation"
+  },
+  "image-viewer.editor.eraser.area": {
+    "defaultMessage": "Erase by area"
+  },
+  "image-viewer.editor.eraser.element": {
+    "defaultMessage": "Erase by element"
+  },
+  "image-viewer.editor.eraser.mode": {
+    "defaultMessage": "Eraser mode"
+  },
+  "image-viewer.editor.image-editing-tools": {
+    "defaultMessage": "Image editing tools"
+  },
+  "image-viewer.editor.more-save-options": {
+    "defaultMessage": "More save options"
+  },
+  "image-viewer.editor.overwrite": {
+    "defaultMessage": "Overwrite"
+  },
+  "image-viewer.editor.redo": {
+    "defaultMessage": "Redo"
+  },
+  "image-viewer.editor.save-as-new": {
+    "defaultMessage": "Save as copy"
+  },
+  "image-viewer.editor.save-image": {
+    "defaultMessage": "Save image"
+  },
+  "image-viewer.editor.size": {
+    "defaultMessage": "Font size"
+  },
+  "image-viewer.editor.tool.arrow": {
+    "defaultMessage": "Arrow"
+  },
+  "image-viewer.editor.tool.censor": {
+    "defaultMessage": "Censor"
+  },
+  "image-viewer.editor.tool.crop": {
+    "defaultMessage": "Crop"
+  },
+  "image-viewer.editor.tool.ellipse": {
+    "defaultMessage": "Ellipse"
+  },
+  "image-viewer.editor.tool.eraser": {
+    "defaultMessage": "Eraser"
+  },
+  "image-viewer.editor.tool.highlight": {
+    "defaultMessage": "Highlighter"
+  },
+  "image-viewer.editor.tool.pen": {
+    "defaultMessage": "Pen"
+  },
+  "image-viewer.editor.tool.rectangle": {
+    "defaultMessage": "Rectangle"
+  },
+  "image-viewer.editor.tool.select": {
+    "defaultMessage": "Select"
+  },
+  "image-viewer.editor.tool.text": {
+    "defaultMessage": "Text"
+  },
+  "image-viewer.editor.undo": {
+    "defaultMessage": "Undo"
+  },
+  "image-viewer.editor.width": {
+    "defaultMessage": "Line width"
+  },
+  "image-viewer.editor.zoom-fit": {
+    "defaultMessage": "Fit to window"
+  },
+  "image-viewer.editor.zoom-fit-workspace": {
+    "defaultMessage": "Fit to window"
+  },
+  "image-viewer.editor.zoom-in": {
+    "defaultMessage": "Zoom in"
+  },
+  "image-viewer.editor.zoom-out": {
+    "defaultMessage": "Zoom out"
+  },
+  "image-viewer.next": {
+    "defaultMessage": "Next image"
+  },
+  "image-viewer.previous": {
+    "defaultMessage": "Previous image"
+  },
+  "input.search-version.placeholder": {
+    "defaultMessage": "Search versions…"
+  },
+  "input.search.placeholder": {
+    "defaultMessage": "Search…"
+  },
+  "input.select-version.placeholder": {
+    "defaultMessage": "Select version"
+  },
+  "input.view.gallery": {
+    "defaultMessage": "Gallery view"
+  },
+  "input.view.grid": {
+    "defaultMessage": "Grid view"
+  },
+  "input.view.list": {
+    "defaultMessage": "List view"
+  },
+  "installation-settings.aria.select-game-version": {
+    "defaultMessage": "Select game version"
+  },
+  "installation-settings.aria.select-loader-version": {
+    "defaultMessage": "Select {loader} version"
+  },
+  "installation-settings.aria.select-platform": {
+    "defaultMessage": "Select platform"
+  },
+  "installation-settings.confirm-version-change": {
+    "defaultMessage": "Confirm"
+  },
+  "installation-settings.confirm-version-change-description": {
+    "defaultMessage": "Switching to {gameVersion} will change the following content on your server."
+  },
+  "installation-settings.confirm-version-change-header": {
+    "defaultMessage": "Review content changes"
+  },
+  "installation-settings.edit-installation.title": {
+    "defaultMessage": "Edit installation"
+  },
+  "installation-settings.edit.warning-instance": {
+    "defaultMessage": "We don't recommend changing installation settings after installing content. If you do, proceed with caution, as things may break."
+  },
+  "installation-settings.edit.warning-server": {
+    "defaultMessage": "We don't recommend changing installation settings after installing content. If you do, reset your server first."
+  },
+  "installation-settings.incompatible-content.auto-fix-button": {
+    "defaultMessage": "Auto-fix"
+  },
+  "installation-settings.incompatible-content.change-loader-button": {
+    "defaultMessage": "Change loader"
+  },
+  "installation-settings.incompatible-content.disable-conflicts-button": {
+    "defaultMessage": "Disable conflicts"
+  },
+  "installation-settings.incompatible-content.game-version-warning-body": {
+    "defaultMessage": "When switching game versions, we can either disable incompatible installed content or try to resolve the compatibility issues."
+  },
+  "installation-settings.incompatible-content.game-version-warning-title": {
+    "defaultMessage": "Incompatibility warning"
+  },
+  "installation-settings.incompatible-content.header": {
+    "defaultMessage": "Incompatible content installed"
+  },
+  "installation-settings.incompatible-content.loader-change-body": {
+    "defaultMessage": "Switching loaders will force-disable all installed content. We recommend resetting your server instead."
+  },
+  "installation-settings.incompatible-content.loader-change-title": {
+    "defaultMessage": "Changing loaders is destructive"
+  },
+  "installation-settings.linked-instance.title": {
+    "defaultMessage": "Linked to {projectType}"
+  },
+  "installation-settings.linked.modpack": {
+    "defaultMessage": "modpack"
+  },
+  "installation-settings.linked.server-project": {
+    "defaultMessage": "server project"
+  },
+  "installation-settings.loader-version": {
+    "defaultMessage": "{loader} version"
+  },
+  "installation-settings.platform-lock-tooltip": {
+    "defaultMessage": "You need to reset the server to switch loaders."
+  },
+  "installation-settings.reinstall-modpack.description": {
+    "defaultMessage": "Reinstalling the modpack resets your {type} content to its original state and deletes any mods or content you added yourself."
+  },
+  "installation-settings.reinstall-modpack.title": {
+    "defaultMessage": "Reinstall modpack"
+  },
+  "installation-settings.reinstalling-modpack": {
+    "defaultMessage": "Reinstalling modpack"
+  },
+  "installation-settings.removed-incompatible": {
+    "defaultMessage": "Removed (incompatible)"
+  },
+  "installation-settings.repair.instance-description": {
+    "defaultMessage": "Reinstalls Minecraft dependencies and checks for corruption. This may fix issues if your game isn't working because of launcher-related errors."
+  },
+  "installation-settings.repair.instance-title": {
+    "defaultMessage": "Repair instance"
+  },
+  "installation-settings.repair.server-description": {
+    "defaultMessage": "Reinstalls the loader and Minecraft dependencies without deleting your content. This may fix issues if your server won't start properly."
+  },
+  "installation-settings.repair.server-title": {
+    "defaultMessage": "Repair server"
+  },
+  "installation-settings.saving": {
+    "defaultMessage": "Saving…"
+  },
+  "installation-settings.search-game-version": {
+    "defaultMessage": "Search game versions…"
+  },
+  "installation-settings.type.instance": {
+    "defaultMessage": "instance"
+  },
+  "installation-settings.type.instance-possessive": {
+    "defaultMessage": "instance's"
+  },
+  "installation-settings.type.server": {
+    "defaultMessage": "server"
+  },
+  "installation-settings.type.server-possessive": {
+    "defaultMessage": "server's"
+  },
+  "installation-settings.unlink": {
+    "defaultMessage": "Unlink"
+  },
+  "installation-settings.unlink.description": {
+    "defaultMessage": "Unlinking permanently disconnects this {type} from the {projectType} project. You'll be free to change the loader and Minecraft version, but you won't receive future modpack updates."
+  },
+  "installation-settings.verifying": {
+    "defaultMessage": "Verifying…"
+  },
+  "instance.confirm-reinstall.admonition-body": {
+    "defaultMessage": "Reinstalling restores all installed or modified content to what the modpack provides, and deletes any mods or content you added on top of the original installation."
+  },
+  "instance.confirm-reinstall.admonition-header": {
+    "defaultMessage": "Reinstall warning"
+  },
+  "instance.confirm-reinstall.header": {
+    "defaultMessage": "Reinstall modpack"
+  },
+  "instance.confirm-reinstall.reinstall-button": {
+    "defaultMessage": "Reinstall modpack"
+  },
+  "instance.confirm-repair.body.instance": {
+    "defaultMessage": "Repairing reinstalls the launcher and Minecraft dependencies without deleting your content. If the game won't launch because of launcher errors, a repair may fix it."
+  },
+  "instance.confirm-repair.body.server": {
+    "defaultMessage": "Repairing reinstalls the launcher and Minecraft dependencies without deleting your content. If your server won't start properly, this may fix it."
+  },
+  "instance.confirm-repair.header": {
+    "defaultMessage": "Repair {type}"
+  },
+  "instance.confirm-repair.instance-label": {
+    "defaultMessage": "instance"
+  },
+  "instance.confirm-repair.repair-button": {
+    "defaultMessage": "Repair"
+  },
+  "instance.confirm-repair.server-label": {
+    "defaultMessage": "server"
+  },
+  "instance.worlds.game_mode.adventure": {
+    "defaultMessage": "Adventure mode"
+  },
+  "instance.worlds.game_mode.creative": {
+    "defaultMessage": "Creative mode"
+  },
+  "instance.worlds.game_mode.spectator": {
+    "defaultMessage": "Spectator mode"
+  },
+  "instance.worlds.game_mode.survival": {
+    "defaultMessage": "Survival mode"
+  },
+  "instance.worlds.game_mode.unknown": {
+    "defaultMessage": "Unknown game mode"
+  },
+  "instances.content-install.compatible-count": {
+    "defaultMessage": "{count} compatible {count, plural, one {instance} other {instances}}"
+  },
+  "instances.content-install.existing-tab": {
+    "defaultMessage": "Existing instance"
+  },
+  "instances.content-install.game-version-placeholder": {
+    "defaultMessage": "Select game version"
+  },
+  "instances.content-install.header": {
+    "defaultMessage": "Install project"
+  },
+  "instances.content-install.hide-unavailable": {
+    "defaultMessage": "Hide unavailable content"
+  },
+  "instances.content-install.incompatible-tooltip": {
+    "defaultMessage": "This instance's loader or game version doesn't match what this project supports."
+  },
+  "instances.content-install.install-button": {
+    "defaultMessage": "Install"
+  },
+  "instances.content-install.installed-badge": {
+    "defaultMessage": "Installed"
+  },
+  "instances.content-install.instance-type": {
+    "defaultMessage": "Instance type"
+  },
+  "instances.content-install.loader-label": {
+    "defaultMessage": "Loader"
+  },
+  "instances.content-install.name-label": {
+    "defaultMessage": "Name"
+  },
+  "instances.content-install.name-placeholder": {
+    "defaultMessage": "Enter instance name"
+  },
+  "instances.content-install.new-tab": {
+    "defaultMessage": "New instance"
+  },
+  "instances.content-install.no-instances": {
+    "defaultMessage": "No instances found"
+  },
+  "instances.content-install.search-placeholder": {
+    "defaultMessage": "Search instances"
+  },
+  "instances.content-install.show-unavailable": {
+    "defaultMessage": "Show unavailable content"
+  },
+  "instances.managed-content-modal.disabled": {
+    "defaultMessage": "Disabled"
+  },
+  "instances.managed-content-modal.download-file": {
+    "defaultMessage": "Download file"
+  },
+  "instances.managed-content-modal.empty-description": {
+    "defaultMessage": "This modpack doesn't include any additional content"
+  },
+  "instances.managed-content-modal.empty-title": {
+    "defaultMessage": "No content found"
+  },
+  "instances.managed-content-modal.enabled": {
+    "defaultMessage": "Enabled"
+  },
+  "instances.managed-content-modal.external-content": {
+    "defaultMessage": "External"
+  },
+  "instances.managed-content-modal.external-content-description": {
+    "defaultMessage": "This file isn't published on Modrinth."
+  },
+  "instances.managed-content-modal.header": {
+    "defaultMessage": "Manage content"
+  },
+  "instances.managed-content-modal.loading": {
+    "defaultMessage": "Loading…"
+  },
+  "instances.managed-content-modal.no-results": {
+    "defaultMessage": "No matching items found"
+  },
+  "instances.managed-content-modal.open-in-slicer": {
+    "defaultMessage": "Open in Slicer"
+  },
+  "instances.managed-content-modal.search-placeholder": {
+    "defaultMessage": "Search {count, number} {count, plural, one {item} other {items}}…"
+  },
+  "instances.managed-content-modal.warnings": {
+    "defaultMessage": "Warnings"
+  },
+  "instances.updater-modal.badge.current": {
+    "defaultMessage": "Current"
+  },
+  "instances.updater-modal.badge.incompatible": {
+    "defaultMessage": "Incompatible"
+  },
+  "instances.updater-modal.downgrade-to": {
+    "defaultMessage": "Downgrade to {version}"
+  },
+  "instances.updater-modal.header": {
+    "defaultMessage": "Update version"
+  },
+  "instances.updater-modal.header-modpack": {
+    "defaultMessage": "Switch modpack version"
+  },
+  "instances.updater-modal.header-switch": {
+    "defaultMessage": "Switch version"
+  },
+  "instances.updater-modal.hide-incompatible": {
+    "defaultMessage": "Hide incompatible"
+  },
+  "instances.updater-modal.incompatibility-warning": {
+    "defaultMessage": "This version isn't marked as compatible with this instance. Dependencies won't be installed automatically."
+  },
+  "instances.updater-modal.incompatibility-warning-header": {
+    "defaultMessage": "Select version"
+  },
+  "instances.updater-modal.incompatible-update.description": {
+    "defaultMessage": "{version} isn't marked as compatible with your current installation. It may fail to launch or behave unexpectedly."
+  },
+  "instances.updater-modal.incompatible-update.header": {
+    "defaultMessage": "Update to an incompatible version?"
+  },
+  "instances.updater-modal.incompatible-update.proceed": {
+    "defaultMessage": "Update anyway"
+  },
+  "instances.updater-modal.install-anyway": {
+    "defaultMessage": "Install anyway"
+  },
+  "instances.updater-modal.loading-changelog": {
+    "defaultMessage": "Loading changelog…"
+  },
+  "instances.updater-modal.loading-versions": {
+    "defaultMessage": "Loading versions…"
+  },
+  "instances.updater-modal.no-changelog": {
+    "defaultMessage": "This version has no changelog."
+  },
+  "instances.updater-modal.no-versions": {
+    "defaultMessage": "No versions found"
+  },
+  "instances.updater-modal.search-placeholder": {
+    "defaultMessage": "Search versions…"
+  },
+  "instances.updater-modal.select-version": {
+    "defaultMessage": "Select a version to view its changelog"
+  },
+  "instances.updater-modal.show-incompatible": {
+    "defaultMessage": "Show incompatible"
+  },
+  "instances.updater-modal.switch-to": {
+    "defaultMessage": "Switch to {version}"
+  },
+  "instances.updater-modal.update-to": {
+    "defaultMessage": "Update to {version}"
+  },
+  "instances.updater-modal.warning-app": {
+    "defaultMessage": "Updating may break your instance. Review the changelog and make a backup first."
+  },
+  "instances.updater-modal.warning-web": {
+    "defaultMessage": "Updating may corrupt your world. Review the changelog and make a backup first."
+  },
+  "label.actions": {
+    "defaultMessage": "Actions"
+  },
+  "label.available": {
+    "defaultMessage": "{amount} available."
+  },
+  "label.changelog": {
+    "defaultMessage": "Changelog"
+  },
+  "label.changes-saved": {
+    "defaultMessage": "Changes saved"
+  },
+  "label.client-depends-warning": {
+    "defaultMessage": "This mod depends on a client-side mod and may cause problems when starting a server"
+  },
+  "label.client-only-warning": {
+    "defaultMessage": "This is a client-side mod and may cause problems when starting a server"
+  },
+  "label.client-retained-warning": {
+    "defaultMessage": "This client-side mod was installed as a dependency and may cause problems when starting a server"
+  },
+  "label.collections": {
+    "defaultMessage": "Collections"
+  },
+  "label.confirm-password": {
+    "defaultMessage": "Confirm password"
+  },
+  "label.content": {
+    "defaultMessage": "Content"
+  },
+  "label.copied-filename": {
+    "defaultMessage": "Copied file name"
+  },
+  "label.copied-path": {
+    "defaultMessage": "Copied path"
+  },
+  "label.create-failed": {
+    "defaultMessage": "Couldn't create"
+  },
+  "label.created-ago": {
+    "defaultMessage": "Created {ago}"
+  },
+  "label.dashboard": {
+    "defaultMessage": "Dashboard"
+  },
+  "label.delete": {
+    "defaultMessage": "Delete"
+  },
+  "label.delete-failed": {
+    "defaultMessage": "Couldn't delete"
+  },
+  "label.delete-immediately": {
+    "defaultMessage": "Delete immediately"
+  },
+  "label.description": {
+    "defaultMessage": "Description"
+  },
+  "label.details": {
+    "defaultMessage": "Details"
+  },
+  "label.discover-content": {
+    "defaultMessage": "Discover content"
+  },
+  "label.done": {
+    "defaultMessage": "Done"
+  },
+  "label.download-failed": {
+    "defaultMessage": "Download failed"
+  },
+  "label.email": {
+    "defaultMessage": "Email"
+  },
+  "label.email-username": {
+    "defaultMessage": "Email or username"
+  },
+  "label.error": {
+    "defaultMessage": "Error"
+  },
+  "label.explanation": {
+    "defaultMessage": "Explanation"
+  },
+  "label.extract-failed": {
+    "defaultMessage": "Extraction failed"
+  },
+  "label.filter-by": {
+    "defaultMessage": "Filter by"
+  },
+  "label.filters": {
+    "defaultMessage": "Filters"
+  },
+  "label.followed-projects": {
+    "defaultMessage": "Followed projects"
+  },
+  "label.game-version": {
+    "defaultMessage": "Game version"
+  },
+  "label.hide-installed-content": {
+    "defaultMessage": "Hide installed content"
+  },
+  "label.hide-selected-content": {
+    "defaultMessage": "Hide selected content"
+  },
+  "label.installation-info": {
+    "defaultMessage": "Installation info"
+  },
+  "label.installed": {
+    "defaultMessage": "Installed"
+  },
+  "label.installed-modpack": {
+    "defaultMessage": "Installed modpack"
+  },
+  "label.installing": {
+    "defaultMessage": "Installing…"
+  },
+  "label.installing-content": {
+    "defaultMessage": "Installing content"
+  },
+  "label.loading": {
+    "defaultMessage": "Loading…"
+  },
+  "label.moderation": {
+    "defaultMessage": "Moderation"
+  },
+  "label.modpack": {
+    "defaultMessage": "Modpack"
+  },
+  "label.move-failed": {
+    "defaultMessage": "Couldn't move"
+  },
+  "label.no": {
+    "defaultMessage": "No"
+  },
+  "label.no-items": {
+    "defaultMessage": "No items"
+  },
+  "label.notifications": {
+    "defaultMessage": "Notifications"
+  },
+  "label.or": {
+    "defaultMessage": "or"
+  },
+  "label.password": {
+    "defaultMessage": "Password"
+  },
+  "label.permissions": {
+    "defaultMessage": "Permissions"
+  },
+  "label.plan-custom": {
+    "defaultMessage": "Custom"
+  },
+  "label.plan-large": {
+    "defaultMessage": "Large"
+  },
+  "label.plan-medium": {
+    "defaultMessage": "Medium"
+  },
+  "label.plan-small": {
+    "defaultMessage": "Small"
+  },
+  "label.plan-unknown": {
+    "defaultMessage": "Unknown"
+  },
+  "label.platform": {
+    "defaultMessage": "Platform"
+  },
+  "label.played": {
+    "defaultMessage": "Played {ago}"
+  },
+  "label.project": {
+    "defaultMessage": "Project"
+  },
+  "label.public": {
+    "defaultMessage": "Public"
+  },
+  "label.rejected": {
+    "defaultMessage": "Rejected"
+  },
+  "label.rename-failed": {
+    "defaultMessage": "Couldn't rename"
+  },
+  "label.rewards-program-terms-agreement": {
+    "defaultMessage": "I agree to the <terms-link>Rewards Program Terms</terms-link>"
+  },
+  "label.saved": {
+    "defaultMessage": "Saved"
+  },
+  "label.scopes": {
+    "defaultMessage": "Scopes"
+  },
+  "label.search": {
+    "defaultMessage": "Search"
+  },
+  "label.select-all": {
+    "defaultMessage": "Select all"
+  },
+  "label.selected": {
+    "defaultMessage": "Selected"
+  },
+  "label.selection-actions": {
+    "defaultMessage": "Selection actions"
+  },
+  "label.server": {
+    "defaultMessage": "Server"
+  },
+  "label.server-only": {
+    "defaultMessage": "Server only"
+  },
+  "label.servers": {
+    "defaultMessage": "Servers"
+  },
+  "label.settings": {
+    "defaultMessage": "Settings"
+  },
+  "label.singleplayer": {
+    "defaultMessage": "Singleplayer"
+  },
+  "label.sort-by": {
+    "defaultMessage": "Sort by:"
+  },
+  "label.success": {
+    "defaultMessage": "Success"
+  },
+  "label.title": {
+    "defaultMessage": "Title"
+  },
+  "label.unknown": {
+    "defaultMessage": "Unknown"
+  },
+  "label.unlisted": {
+    "defaultMessage": "Unlisted"
+  },
+  "label.update-available": {
+    "defaultMessage": "Update available"
+  },
+  "label.updating": {
+    "defaultMessage": "Updating…"
+  },
+  "label.upload-failed": {
+    "defaultMessage": "Upload failed"
+  },
+  "label.username": {
+    "defaultMessage": "Username"
+  },
+  "label.validating": {
+    "defaultMessage": "Validating"
+  },
+  "label.version": {
+    "defaultMessage": "Version"
+  },
+  "label.view": {
+    "defaultMessage": "View"
+  },
+  "label.visibility": {
+    "defaultMessage": "Visibility"
+  },
+  "label.visit-your-profile": {
+    "defaultMessage": "Visit your profile"
+  },
+  "label.yes": {
+    "defaultMessage": "Yes"
+  },
+  "locale.cs-CZ": {
+    "defaultMessage": "Czech"
+  },
+  "locale.da-DK": {
+    "defaultMessage": "Danish"
+  },
+  "locale.de-CH": {
+    "defaultMessage": "German (Switzerland)"
+  },
+  "locale.de-DE": {
+    "defaultMessage": "German (Germany)"
+  },
+  "locale.en-US": {
+    "defaultMessage": "English (United States)"
+  },
+  "locale.es-419": {
+    "defaultMessage": "Spanish (Latin America)"
+  },
+  "locale.es-ES": {
+    "defaultMessage": "Spanish (Spain)"
+  },
+  "locale.fi-FI": {
+    "defaultMessage": "Finnish"
+  },
+  "locale.fil-PH": {
+    "defaultMessage": "Filipino"
+  },
+  "locale.fr-FR": {
+    "defaultMessage": "French"
+  },
+  "locale.he-IL": {
+    "defaultMessage": "Hebrew"
+  },
+  "locale.hu-HU": {
+    "defaultMessage": "Hungarian"
+  },
+  "locale.id-ID": {
+    "defaultMessage": "Indonesian"
+  },
+  "locale.it-IT": {
+    "defaultMessage": "Italian (Italy)"
+  },
+  "locale.ja-JP": {
+    "defaultMessage": "Japanese"
+  },
+  "locale.ko-KR": {
+    "defaultMessage": "Korean"
+  },
+  "locale.ms-MY": {
+    "defaultMessage": "Malay"
+  },
+  "locale.nl-NL": {
+    "defaultMessage": "Dutch"
+  },
+  "locale.no-NO": {
+    "defaultMessage": "Norwegian Bokmål"
+  },
+  "locale.pl-PL": {
+    "defaultMessage": "Polish"
+  },
+  "locale.pt-BR": {
+    "defaultMessage": "Portuguese (Brazil)"
+  },
+  "locale.pt-PT": {
+    "defaultMessage": "Portuguese (Portugal)"
+  },
+  "locale.ro-RO": {
+    "defaultMessage": "Romanian"
+  },
+  "locale.ru-RU": {
+    "defaultMessage": "Russian"
+  },
+  "locale.sr-CS": {
+    "defaultMessage": "Serbian (Latin)"
+  },
+  "locale.sv-SE": {
+    "defaultMessage": "Swedish"
+  },
+  "locale.th-TH": {
+    "defaultMessage": "Thai"
+  },
+  "locale.tr-TR": {
+    "defaultMessage": "Turkish"
+  },
+  "locale.uk-UA": {
+    "defaultMessage": "Ukrainian"
+  },
+  "locale.vi-VN": {
+    "defaultMessage": "Vietnamese"
+  },
+  "locale.zh-CN": {
+    "defaultMessage": "Chinese (Simplified)"
+  },
+  "locale.zh-TW": {
+    "defaultMessage": "Chinese (Traditional)"
+  },
+  "markdown-editor.default-image-alt-text": {
+    "defaultMessage": "Replace with a text description"
+  },
+  "markdown-editor.error-label": {
+    "defaultMessage": "Error"
+  },
+  "markdown-editor.image-modal.description-field.description": {
+    "defaultMessage": "Describe the image as fully as you can for people who can't load it."
+  },
+  "markdown-editor.image-modal.description-field.placeholder": {
+    "defaultMessage": "Describe this image…"
+  },
+  "markdown-editor.image-modal.description-field.title": {
+    "defaultMessage": "Description (alt text)"
+  },
+  "markdown-editor.image-modal.header": {
+    "defaultMessage": "Insert image"
+  },
+  "markdown-editor.image-modal.upload-mode.label": {
+    "defaultMessage": "Image source"
+  },
+  "markdown-editor.image-modal.upload-mode.link": {
+    "defaultMessage": "Link"
+  },
+  "markdown-editor.image-modal.upload-mode.upload": {
+    "defaultMessage": "Upload"
+  },
+  "markdown-editor.image-modal.upload.prompt": {
+    "defaultMessage": "Drag and drop to upload, or click to choose a file"
+  },
+  "markdown-editor.image-modal.url-field.placeholder": {
+    "defaultMessage": "Enter image URL…"
+  },
+  "markdown-editor.insert-button": {
+    "defaultMessage": "Insert"
+  },
+  "markdown-editor.link-modal.header": {
+    "defaultMessage": "Insert link"
+  },
+  "markdown-editor.link-modal.label-field.placeholder": {
+    "defaultMessage": "Enter label…"
+  },
+  "markdown-editor.link-modal.label-field.title": {
+    "defaultMessage": "Label"
+  },
+  "markdown-editor.link-modal.url-field.placeholder": {
+    "defaultMessage": "Enter link URL…"
+  },
+  "markdown-editor.markdown-formatting-support": {
+    "defaultMessage": "This editor supports <markdown-link>Markdown formatting</markdown-link>."
+  },
+  "markdown-editor.max-length.label": {
+    "defaultMessage": "Max length:"
+  },
+  "markdown-editor.max-length.unlimited": {
+    "defaultMessage": "Unlimited"
+  },
+  "markdown-editor.max-length.value": {
+    "defaultMessage": "{currentLength}/{maxLength}"
+  },
+  "markdown-editor.placeholder": {
+    "defaultMessage": "Write something…"
+  },
+  "markdown-editor.preview-label": {
+    "defaultMessage": "Preview"
+  },
+  "markdown-editor.preview-toggle.label": {
+    "defaultMessage": "Preview"
+  },
+  "markdown-editor.toolbar.bold": {
+    "defaultMessage": "Bold"
+  },
+  "markdown-editor.toolbar.bulleted-list": {
+    "defaultMessage": "Bulleted list"
+  },
+  "markdown-editor.toolbar.code": {
+    "defaultMessage": "Code"
+  },
+  "markdown-editor.toolbar.heading-1": {
+    "defaultMessage": "Heading 1"
+  },
+  "markdown-editor.toolbar.heading-2": {
+    "defaultMessage": "Heading 2"
+  },
+  "markdown-editor.toolbar.heading-3": {
+    "defaultMessage": "Heading 3"
+  },
+  "markdown-editor.toolbar.image": {
+    "defaultMessage": "Image"
+  },
+  "markdown-editor.toolbar.italic": {
+    "defaultMessage": "Italic"
+  },
+  "markdown-editor.toolbar.link": {
+    "defaultMessage": "Link"
+  },
+  "markdown-editor.toolbar.ordered-list": {
+    "defaultMessage": "Numbered list"
+  },
+  "markdown-editor.toolbar.quote": {
+    "defaultMessage": "Quote"
+  },
+  "markdown-editor.toolbar.spoiler": {
+    "defaultMessage": "Spoiler"
+  },
+  "markdown-editor.toolbar.strikethrough": {
+    "defaultMessage": "Strikethrough"
+  },
+  "markdown-editor.toolbar.video": {
+    "defaultMessage": "Video"
+  },
+  "markdown-editor.upload-error.no-file": {
+    "defaultMessage": "No file provided"
+  },
+  "markdown-editor.upload-error.no-handler": {
+    "defaultMessage": "No image upload handler provided"
+  },
+  "markdown-editor.url-label": {
+    "defaultMessage": "URL"
+  },
+  "markdown-editor.url-validation-error.blocked-domain": {
+    "defaultMessage": "Invalid URL. This domain isn't allowed."
+  },
+  "markdown-editor.url-validation-error.malformed": {
+    "defaultMessage": "Invalid URL. Make sure the URL is formatted correctly."
+  },
+  "markdown-editor.url-validation-error.unsupported-protocol": {
+    "defaultMessage": "Unsupported protocol. Use http or https."
+  },
+  "markdown-editor.video-embed.title": {
+    "defaultMessage": "YouTube video player"
+  },
+  "markdown-editor.video-modal.header": {
+    "defaultMessage": "Insert YouTube video"
+  },
+  "markdown-editor.video-modal.url-field.description": {
+    "defaultMessage": "Enter a valid YouTube video link."
+  },
+  "markdown-editor.video-modal.url-field.placeholder": {
+    "defaultMessage": "Enter YouTube video URL"
+  },
+  "markdown-editor.video-modal.url-field.title": {
+    "defaultMessage": "YouTube video URL"
+  },
+  "notification.error.title": {
+    "defaultMessage": "An error occurred"
+  },
+  "notifications.actor.unknown": {
+    "defaultMessage": "Someone"
+  },
+  "notifications.close": {
+    "defaultMessage": "Close"
+  },
+  "notifications.dismiss": {
+    "defaultMessage": "Dismiss notification"
+  },
+  "notifications.friend-request.body": {
+    "defaultMessage": "<actor>{actor}</actor> sent you a friend request."
+  },
+  "notifications.instance-invite.body": {
+    "defaultMessage": "<actor>{actor}</actor> invited you to play the <entity>{entity}</entity> instance."
+  },
+  "notifications.instance-ready.launch-game": {
+    "defaultMessage": "Launch game"
+  },
+  "notifications.instance-ready.open-instance": {
+    "defaultMessage": "Open instance"
+  },
+  "notifications.instance-ready.status": {
+    "defaultMessage": "Installed and ready."
+  },
+  "notifications.invite.accept": {
+    "defaultMessage": "Accept"
+  },
+  "notifications.invite.decline": {
+    "defaultMessage": "Decline"
+  },
+  "notifications.server-invite.body": {
+    "defaultMessage": "<actor>{actor}</actor> invited you to manage the server <entity>{entity}</entity>."
+  },
+  "omorphia.component.copy.action.copy": {
+    "defaultMessage": "Copy code to clipboard"
+  },
+  "payment-method.amazon_pay": {
+    "defaultMessage": "Amazon Pay"
+  },
+  "payment-method.amex": {
+    "defaultMessage": "American Express"
+  },
+  "payment-method.card_display": {
+    "defaultMessage": "{card_brand} ending in {last_four}"
+  },
+  "payment-method.cashapp": {
+    "defaultMessage": "Cash App"
+  },
+  "payment-method.charity": {
+    "defaultMessage": "Charity"
+  },
+  "payment-method.charity-plural": {
+    "defaultMessage": "Charities"
+  },
+  "payment-method.diners": {
+    "defaultMessage": "Diners Club"
+  },
+  "payment-method.discover": {
+    "defaultMessage": "Discover"
+  },
+  "payment-method.eftpos": {
+    "defaultMessage": "EFTPOS"
+  },
+  "payment-method.gift-card": {
+    "defaultMessage": "Gift card"
+  },
+  "payment-method.gift-card-plural": {
+    "defaultMessage": "Gift cards"
+  },
+  "payment-method.jcb": {
+    "defaultMessage": "JCB"
+  },
+  "payment-method.mastercard": {
+    "defaultMessage": "Mastercard"
+  },
+  "payment-method.paypal": {
+    "defaultMessage": "PayPal"
+  },
+  "payment-method.paypal_international": {
+    "defaultMessage": "PayPal International"
+  },
+  "payment-method.unionpay": {
+    "defaultMessage": "UnionPay"
+  },
+  "payment-method.unknown": {
+    "defaultMessage": "Unknown payment method"
+  },
+  "payment-method.venmo": {
+    "defaultMessage": "Venmo"
+  },
+  "payment-method.virtual-visa": {
+    "defaultMessage": "Virtual Visa card"
+  },
+  "payment-method.virtual-visa-plural": {
+    "defaultMessage": "Virtual Visa cards"
+  },
+  "payment-method.visa": {
+    "defaultMessage": "Visa"
+  },
+  "project-card.date.published.tooltip": {
+    "defaultMessage": "Published {date}"
+  },
+  "project-card.date.updated.tooltip": {
+    "defaultMessage": "Updated {date}"
+  },
+  "project-card.environment.client": {
+    "defaultMessage": "Client"
+  },
+  "project-card.environment.client-and-server": {
+    "defaultMessage": "Client and server"
+  },
+  "project-card.environment.client-or-server": {
+    "defaultMessage": "Client or server"
+  },
+  "project-card.environment.dedicated-server": {
+    "defaultMessage": "Dedicated server"
+  },
+  "project-card.environment.server": {
+    "defaultMessage": "Server"
+  },
+  "project-card.environment.singleplayer": {
+    "defaultMessage": "Singleplayer"
+  },
+  "project-type.all": {
+    "defaultMessage": "All"
+  },
+  "project-type.datapack.capital": {
+    "defaultMessage": "{count, plural, one {Data pack} other {Data packs}}"
+  },
+  "project-type.datapack.category": {
+    "defaultMessage": "Data packs"
+  },
+  "project-type.datapack.lowercase": {
+    "defaultMessage": "{count, plural, one {data pack} other {data packs}}"
+  },
+  "project-type.mod.capital": {
+    "defaultMessage": "{count, plural, one {Mod} other {Mods}}"
+  },
+  "project-type.mod.category": {
+    "defaultMessage": "Mods"
+  },
+  "project-type.mod.lowercase": {
+    "defaultMessage": "{count, plural, one {mod} other {mods}}"
+  },
+  "project-type.modpack.capital": {
+    "defaultMessage": "{count, plural, one {Modpack} other {Modpacks}}"
+  },
+  "project-type.modpack.category": {
+    "defaultMessage": "Modpacks"
+  },
+  "project-type.modpack.lowercase": {
+    "defaultMessage": "{count, plural, one {modpack} other {modpacks}}"
+  },
+  "project-type.plugin.capital": {
+    "defaultMessage": "{count, plural, one {Plugin} other {Plugins}}"
+  },
+  "project-type.plugin.category": {
+    "defaultMessage": "Plugins"
+  },
+  "project-type.plugin.lowercase": {
+    "defaultMessage": "{count, plural, one {plugin} other {plugins}}"
+  },
+  "project-type.project.capital": {
+    "defaultMessage": "{count, plural, one {Project} other {Projects}}"
+  },
+  "project-type.project.category": {
+    "defaultMessage": "Projects"
+  },
+  "project-type.project.lowercase": {
+    "defaultMessage": "{count, plural, one {project} other {projects}}"
+  },
+  "project-type.resourcepack.capital": {
+    "defaultMessage": "{count, plural, one {Resource pack} other {Resource packs}}"
+  },
+  "project-type.resourcepack.category": {
+    "defaultMessage": "Resource packs"
+  },
+  "project-type.resourcepack.lowercase": {
+    "defaultMessage": "{count, plural, one {resource pack} other {resource packs}}"
+  },
+  "project-type.server.capital": {
+    "defaultMessage": "{count, plural, one {Server} other {Servers}}"
+  },
+  "project-type.server.category": {
+    "defaultMessage": "Servers"
+  },
+  "project-type.server.lowercase": {
+    "defaultMessage": "{count, plural, one {server} other {servers}}"
+  },
+  "project-type.shader.capital": {
+    "defaultMessage": "{count, plural, one {Shader} other {Shaders}}"
+  },
+  "project-type.shader.category": {
+    "defaultMessage": "Shaders"
+  },
+  "project-type.shader.lowercase": {
+    "defaultMessage": "{count, plural, one {shader} other {shaders}}"
+  },
+  "project.about.compatibility.environments": {
+    "defaultMessage": "Supported environments"
+  },
+  "project.about.compatibility.environments.client-and-server": {
+    "defaultMessage": "Client and server"
+  },
+  "project.about.compatibility.environments.client-side": {
+    "defaultMessage": "Client-side"
+  },
+  "project.about.compatibility.environments.dedicated-servers-only": {
+    "defaultMessage": "Dedicated servers only"
+  },
+  "project.about.compatibility.environments.server-side": {
+    "defaultMessage": "Server-side"
+  },
+  "project.about.compatibility.environments.singleplayer": {
+    "defaultMessage": "Singleplayer"
+  },
+  "project.about.compatibility.environments.singleplayer-only": {
+    "defaultMessage": "Singleplayer only"
+  },
+  "project.about.compatibility.game.minecraftJava": {
+    "defaultMessage": "Minecraft: Java Edition"
+  },
+  "project.about.compatibility.platforms": {
+    "defaultMessage": "Platforms"
+  },
+  "project.about.compatibility.platforms-plural": {
+    "defaultMessage": "{count, plural, one {Platform} other {Platforms}}"
+  },
+  "project.about.compatibility.title": {
+    "defaultMessage": "Compatibility"
+  },
+  "project.about.creators.organization": {
+    "defaultMessage": "Organization"
+  },
+  "project.about.creators.owner": {
+    "defaultMessage": "Project owner"
+  },
+  "project.about.creators.title": {
+    "defaultMessage": "Creators"
+  },
+  "project.about.details.created": {
+    "defaultMessage": "Created {date}"
+  },
+  "project.about.details.licensed": {
+    "defaultMessage": "License: {license}"
+  },
+  "project.about.details.published": {
+    "defaultMessage": "Published {date}"
+  },
+  "project.about.details.submitted": {
+    "defaultMessage": "Submitted {date}"
+  },
+  "project.about.details.updated": {
+    "defaultMessage": "Updated {date}"
+  },
+  "project.about.links.discord": {
+    "defaultMessage": "Join Discord server"
+  },
+  "project.about.links.donate.bmac": {
+    "defaultMessage": "Donate on Buy Me a Coffee"
+  },
+  "project.about.links.donate.generic": {
+    "defaultMessage": "Donate"
+  },
+  "project.about.links.donate.github": {
+    "defaultMessage": "Sponsor on GitHub Sponsors"
+  },
+  "project.about.links.donate.kofi": {
+    "defaultMessage": "Donate on Ko-fi"
+  },
+  "project.about.links.donate.patreon": {
+    "defaultMessage": "Support on Patreon"
+  },
+  "project.about.links.donate.paypal": {
+    "defaultMessage": "Donate with PayPal"
+  },
+  "project.about.links.issues": {
+    "defaultMessage": "Report issues"
+  },
+  "project.about.links.site": {
+    "defaultMessage": "Visit website"
+  },
+  "project.about.links.source": {
+    "defaultMessage": "View source code"
+  },
+  "project.about.links.store": {
+    "defaultMessage": "Visit store page"
+  },
+  "project.about.links.title": {
+    "defaultMessage": "Links"
+  },
+  "project.about.links.wiki": {
+    "defaultMessage": "Visit wiki"
+  },
+  "project.about.server.address.tooltip": {
+    "defaultMessage": "Copy server address"
+  },
+  "project.about.server.copied": {
+    "defaultMessage": "Copied!"
+  },
+  "project.about.server.copiedText": {
+    "defaultMessage": "Server address copied to clipboard"
+  },
+  "project.about.server.downloadModpack": {
+    "defaultMessage": "Download modpack"
+  },
+  "project.about.server.languages": {
+    "defaultMessage": "Languages"
+  },
+  "project.about.server.recommendedVersion": {
+    "defaultMessage": "(Recommended)"
+  },
+  "project.about.server.region": {
+    "defaultMessage": "Region"
+  },
+  "project.about.server.requiredContent": {
+    "defaultMessage": "Required content"
+  },
+  "project.about.server.title": {
+    "defaultMessage": "Server details"
+  },
+  "project.about.tags.title": {
+    "defaultMessage": "Tags"
+  },
+  "project.disclosure.advertising.title": {
+    "defaultMessage": "Contains advertising"
+  },
+  "project.disclosure.ai-functionality.title": {
+    "defaultMessage": "Generative AI features"
+  },
+  "project.disclosure.ai-generated-content.title": {
+    "defaultMessage": "Contains AI-generated {types}"
+  },
+  "project.disclosure.ai-generated-content.use.assets": {
+    "defaultMessage": "assets"
+  },
+  "project.disclosure.ai-generated-content.use.code": {
+    "defaultMessage": "code"
+  },
+  "project.disclosure.ai-generated-content.use.content": {
+    "defaultMessage": "content"
+  },
+  "project.disclosure.ai-generated-content.use.text": {
+    "defaultMessage": "text"
+  },
+  "project.disclosure.derivative-work.show-fewer": {
+    "defaultMessage": "Show less"
+  },
+  "project.disclosure.derivative-work.show-more": {
+    "defaultMessage": "Show {count} more"
+  },
+  "project.disclosure.derivative-work.title": {
+    "defaultMessage": "This is a derivative work of:"
+  },
+  "project.disclosure.paid-features.title": {
+    "defaultMessage": "Contains paid features"
+  },
+  "project.disclosure.photosensitivity.title": {
+    "defaultMessage": "Photosensitivity warning"
+  },
+  "project.disclosure.system-interactions.title": {
+    "defaultMessage": "Interacts with external systems"
+  },
+  "project.disclosure.telemetry.title": {
+    "defaultMessage": "Contains {consent, select, opt_in {opt-in telemetry} opt_out {opt-out telemetry} always_active {always-on telemetry} other {telemetry}}"
+  },
+  "project.download-count-tooltip": {
+    "defaultMessage": "{count, number} {count, plural, one {download} other {downloads}}"
+  },
+  "project.environment.client-and-server.description": {
+    "defaultMessage": "Required on both the client and the server."
+  },
+  "project.environment.client-and-server.title": {
+    "defaultMessage": "Client and server, required on both"
+  },
+  "project.environment.client-only-server-optional.description": {
+    "defaultMessage": "Most features are client-side, but installing it on the server unlocks extra features."
+  },
+  "project.environment.client-only-server-optional.title": {
+    "defaultMessage": "Client and server, optional on server"
+  },
+  "project.environment.client-only.description": {
+    "defaultMessage": "All features are client-side, and it's compatible with vanilla servers."
+  },
+  "project.environment.client-only.title": {
+    "defaultMessage": "Client only"
+  },
+  "project.environment.client-or-server-prefers-both.description": {
+    "defaultMessage": "It has some features on both the client and the server, but works best when installed on both."
+  },
+  "project.environment.client-or-server-prefers-both.title": {
+    "defaultMessage": "Client and server, best on both"
+  },
+  "project.environment.client-or-server.description": {
+    "defaultMessage": "Has some features on both the client and the server."
+  },
+  "project.environment.client-or-server.title": {
+    "defaultMessage": "Client and server, optional on both"
+  },
+  "project.environment.dedicated-server-only.description": {
+    "defaultMessage": "All features are server-side, and it's compatible with vanilla clients. Only works on dedicated servers."
+  },
+  "project.environment.dedicated-server-only.title": {
+    "defaultMessage": "Server only"
+  },
+  "project.environment.server-only-client-optional.description": {
+    "defaultMessage": "Most features are server-side, but installing it on the client unlocks extra features."
+  },
+  "project.environment.server-only-client-optional.title": {
+    "defaultMessage": "Client and server, optional on client"
+  },
+  "project.environment.server-only.description": {
+    "defaultMessage": "All features are server-side, and it's compatible with vanilla clients. It also runs on the integrated server in singleplayer."
+  },
+  "project.environment.server-only.title": {
+    "defaultMessage": "Server only, also works in singleplayer"
+  },
+  "project.environment.singleplayer-only.description": {
+    "defaultMessage": "Only usable in singleplayer or when not connected to a multiplayer server."
+  },
+  "project.environment.singleplayer-only.title": {
+    "defaultMessage": "Singleplayer only"
+  },
+  "project.environment.tag.not-applicable": {
+    "defaultMessage": "N/A"
+  },
+  "project.environment.tag.unknown": {
+    "defaultMessage": "Unknown"
+  },
+  "project.environment.unknown.description": {
+    "defaultMessage": "The environment for this version can't be determined."
+  },
+  "project.environment.unknown.title": {
+    "defaultMessage": "Unknown environment"
+  },
+  "project.follower-count-tooltip": {
+    "defaultMessage": "{count, number} {count, plural, one {follower} other {followers}}"
+  },
+  "project.license.error": {
+    "defaultMessage": "Couldn't load the license text."
+  },
+  "project.license.loading": {
+    "defaultMessage": "Loading license text…"
+  },
+  "project.license.title": {
+    "defaultMessage": "License"
+  },
+  "project.online-player-count": {
+    "defaultMessage": "{count, number} online"
+  },
+  "project.online-player-count.tooltip": {
+    "defaultMessage": "{count} {countPlural, plural, one {player} other {players}} online"
+  },
+  "project.recent-plays": {
+    "defaultMessage": "{count} recent {countPlural, plural, one {player} other {players}}"
+  },
+  "project.recent-plays.tooltip": {
+    "defaultMessage": "{count} {countPlural, plural, one {person has} other {people have}} played through Modrinth in the past two weeks"
+  },
+  "project.server.customModpackTooltip": {
+    "defaultMessage": "This project uses a custom modpack"
+  },
+  "project.server.language.af": {
+    "defaultMessage": "Afrikaans"
+  },
+  "project.server.language.am": {
+    "defaultMessage": "Amharic"
+  },
+  "project.server.language.ar": {
+    "defaultMessage": "Arabic"
+  },
+  "project.server.language.az": {
+    "defaultMessage": "Azerbaijani"
+  },
+  "project.server.language.be": {
+    "defaultMessage": "Belarusian"
+  },
+  "project.server.language.bg": {
+    "defaultMessage": "Bulgarian"
+  },
+  "project.server.language.bn": {
+    "defaultMessage": "Bengali"
+  },
+  "project.server.language.bs": {
+    "defaultMessage": "Bosnian"
+  },
+  "project.server.language.ca": {
+    "defaultMessage": "Catalan"
+  },
+  "project.server.language.cs": {
+    "defaultMessage": "Czech"
+  },
+  "project.server.language.da": {
+    "defaultMessage": "Danish"
+  },
+  "project.server.language.de": {
+    "defaultMessage": "German"
+  },
+  "project.server.language.el": {
+    "defaultMessage": "Greek"
+  },
+  "project.server.language.en": {
+    "defaultMessage": "English"
+  },
+  "project.server.language.eo": {
+    "defaultMessage": "Esperanto"
+  },
+  "project.server.language.es": {
+    "defaultMessage": "Spanish"
+  },
+  "project.server.language.et": {
+    "defaultMessage": "Estonian"
+  },
+  "project.server.language.eu": {
+    "defaultMessage": "Basque"
+  },
+  "project.server.language.fa": {
+    "defaultMessage": "Persian"
+  },
+  "project.server.language.fi": {
+    "defaultMessage": "Finnish"
+  },
+  "project.server.language.fr": {
+    "defaultMessage": "French"
+  },
+  "project.server.language.ga": {
+    "defaultMessage": "Irish"
+  },
+  "project.server.language.gl": {
+    "defaultMessage": "Galician"
+  },
+  "project.server.language.he": {
+    "defaultMessage": "Hebrew"
+  },
+  "project.server.language.hi": {
+    "defaultMessage": "Hindi"
+  },
+  "project.server.language.hr": {
+    "defaultMessage": "Croatian"
+  },
+  "project.server.language.hu": {
+    "defaultMessage": "Hungarian"
+  },
+  "project.server.language.hy": {
+    "defaultMessage": "Armenian"
+  },
+  "project.server.language.id": {
+    "defaultMessage": "Indonesian"
+  },
+  "project.server.language.is": {
+    "defaultMessage": "Icelandic"
+  },
+  "project.server.language.it": {
+    "defaultMessage": "Italian"
+  },
+  "project.server.language.ja": {
+    "defaultMessage": "Japanese"
+  },
+  "project.server.language.ka": {
+    "defaultMessage": "Georgian"
+  },
+  "project.server.language.kk": {
+    "defaultMessage": "Kazakh"
+  },
+  "project.server.language.km": {
+    "defaultMessage": "Khmer"
+  },
+  "project.server.language.kn": {
+    "defaultMessage": "Kannada"
+  },
+  "project.server.language.ko": {
+    "defaultMessage": "Korean"
+  },
+  "project.server.language.lo": {
+    "defaultMessage": "Lao"
+  },
+  "project.server.language.lt": {
+    "defaultMessage": "Lithuanian"
+  },
+  "project.server.language.lv": {
+    "defaultMessage": "Latvian"
+  },
+  "project.server.language.mk": {
+    "defaultMessage": "Macedonian"
+  },
+  "project.server.language.ml": {
+    "defaultMessage": "Malayalam"
+  },
+  "project.server.language.mn": {
+    "defaultMessage": "Mongolian"
+  },
+  "project.server.language.mr": {
+    "defaultMessage": "Marathi"
+  },
+  "project.server.language.ms": {
+    "defaultMessage": "Malay"
+  },
+  "project.server.language.my": {
+    "defaultMessage": "Burmese"
+  },
+  "project.server.language.ne": {
+    "defaultMessage": "Nepali"
+  },
+  "project.server.language.nl": {
+    "defaultMessage": "Dutch"
+  },
+  "project.server.language.no": {
+    "defaultMessage": "Norwegian"
+  },
+  "project.server.language.pa": {
+    "defaultMessage": "Punjabi"
+  },
+  "project.server.language.pl": {
+    "defaultMessage": "Polish"
+  },
+  "project.server.language.pt": {
+    "defaultMessage": "Portuguese"
+  },
+  "project.server.language.ro": {
+    "defaultMessage": "Romanian"
+  },
+  "project.server.language.ru": {
+    "defaultMessage": "Russian"
+  },
+  "project.server.language.si": {
+    "defaultMessage": "Sinhala"
+  },
+  "project.server.language.sk": {
+    "defaultMessage": "Slovak"
+  },
+  "project.server.language.sl": {
+    "defaultMessage": "Slovenian"
+  },
+  "project.server.language.sq": {
+    "defaultMessage": "Albanian"
+  },
+  "project.server.language.sr": {
+    "defaultMessage": "Serbian"
+  },
+  "project.server.language.sv": {
+    "defaultMessage": "Swedish"
+  },
+  "project.server.language.sw": {
+    "defaultMessage": "Swahili"
+  },
+  "project.server.language.ta": {
+    "defaultMessage": "Tamil"
+  },
+  "project.server.language.te": {
+    "defaultMessage": "Telugu"
+  },
+  "project.server.language.th": {
+    "defaultMessage": "Thai"
+  },
+  "project.server.language.tl": {
+    "defaultMessage": "Filipino"
+  },
+  "project.server.language.tr": {
+    "defaultMessage": "Turkish"
+  },
+  "project.server.language.uk": {
+    "defaultMessage": "Ukrainian"
+  },
+  "project.server.language.ur": {
+    "defaultMessage": "Urdu"
+  },
+  "project.server.language.uz": {
+    "defaultMessage": "Uzbek"
+  },
+  "project.server.language.vi": {
+    "defaultMessage": "Vietnamese"
+  },
+  "project.server.language.yo": {
+    "defaultMessage": "Yoruba"
+  },
+  "project.server.language.zh": {
+    "defaultMessage": "Chinese"
+  },
+  "project.server.language.zu": {
+    "defaultMessage": "Zulu"
+  },
+  "project.server.ping.ms": {
+    "defaultMessage": "{ping, number} ms"
+  },
+  "project.server.region.asia": {
+    "defaultMessage": "Asia"
+  },
+  "project.server.region.australia": {
+    "defaultMessage": "Australia"
+  },
+  "project.server.region.europe": {
+    "defaultMessage": "Europe"
+  },
+  "project.server.region.middle_east": {
+    "defaultMessage": "Middle East"
+  },
+  "project.server.region.russia": {
+    "defaultMessage": "Russia"
+  },
+  "project.server.region.south_america": {
+    "defaultMessage": "South America"
+  },
+  "project.server.region.tooltip": {
+    "defaultMessage": "Server hosted in {regionName}"
+  },
+  "project.server.region.us_east": {
+    "defaultMessage": "US East"
+  },
+  "project.server.region.us_west": {
+    "defaultMessage": "US West"
+  },
+  "project.server.status.offline": {
+    "defaultMessage": "Offline"
+  },
+  "project.server.status.offline.tooltip": {
+    "defaultMessage": "Server is offline"
+  },
+  "project.server.status.online": {
+    "defaultMessage": "Online"
+  },
+  "project.settings.analytics.title": {
+    "defaultMessage": "Analytics"
+  },
+  "project.settings.content.title": {
+    "defaultMessage": "Content"
+  },
+  "project.settings.description.title": {
+    "defaultMessage": "Description"
+  },
+  "project.settings.disclosures.ai.types-assets": {
+    "defaultMessage": "Assets"
+  },
+  "project.settings.disclosures.ai.types-code": {
+    "defaultMessage": "Code"
+  },
+  "project.settings.disclosures.ai.types-text": {
+    "defaultMessage": "Text (e.g. translations)"
+  },
+  "project.settings.disclosures.telemetry.consent-always-active": {
+    "defaultMessage": "Always on"
+  },
+  "project.settings.disclosures.telemetry.consent-opt-in": {
+    "defaultMessage": "Opt-in"
+  },
+  "project.settings.disclosures.telemetry.consent-opt-out": {
+    "defaultMessage": "Opt-out"
+  },
+  "project.settings.disclosures.title": {
+    "defaultMessage": "Disclosures"
+  },
+  "project.settings.environment.client_and_server.title": {
+    "defaultMessage": "Client and server"
+  },
+  "project.settings.environment.client_only.title": {
+    "defaultMessage": "Client only"
+  },
+  "project.settings.environment.server_only.title": {
+    "defaultMessage": "Server only"
+  },
+  "project.settings.environment.singleplayer.title": {
+    "defaultMessage": "Singleplayer only"
+  },
+  "project.settings.environment.title": {
+    "defaultMessage": "Environment"
+  },
+  "project.settings.gallery.title": {
+    "defaultMessage": "Gallery"
+  },
+  "project.settings.general.title": {
+    "defaultMessage": "General"
+  },
+  "project.settings.license.title": {
+    "defaultMessage": "License"
+  },
+  "project.settings.links.title": {
+    "defaultMessage": "Links"
+  },
+  "project.settings.members.title": {
+    "defaultMessage": "Members"
+  },
+  "project.settings.notice.no-permission.description": {
+    "defaultMessage": "You don't have permission to edit this."
+  },
+  "project.settings.notice.no-permission.title": {
+    "defaultMessage": "No permission"
+  },
+  "project.settings.server.title": {
+    "defaultMessage": "Server"
+  },
+  "project.settings.tags.title": {
+    "defaultMessage": "Tags"
+  },
+  "project.settings.upload.title": {
+    "defaultMessage": "Upload"
+  },
+  "project.settings.versions.permissions": {
+    "defaultMessage": "Permissions"
+  },
+  "project.settings.versions.title": {
+    "defaultMessage": "Versions"
+  },
+  "project.settings.view.title": {
+    "defaultMessage": "View"
+  },
+  "project.stats.downloads-label": {
+    "defaultMessage": "{count, plural, one {download} other {downloads}}"
+  },
+  "project.stats.followers-label": {
+    "defaultMessage": "{count, plural, one {follower} other {followers}}"
+  },
+  "project.versions.channel.alpha.symbol": {
+    "defaultMessage": "A"
+  },
+  "project.versions.channel.beta.symbol": {
+    "defaultMessage": "B"
+  },
+  "project.versions.channel.release.symbol": {
+    "defaultMessage": "R"
+  },
+  "project.versions.filter.channel": {
+    "defaultMessage": "Channel"
+  },
+  "project.versions.filter.selected-count": {
+    "defaultMessage": "{count, number} selected"
+  },
+  "project.versions.filter.toggle-tooltip": {
+    "defaultMessage": "Toggle {filter} filter"
+  },
+  "project.versions.platform.modloader.short": {
+    "defaultMessage": "Mod loader"
+  },
+  "project.versions.version.withheld": {
+    "defaultMessage": "Withheld"
+  },
+  "project.versions.version.withheld.tooltip": {
+    "defaultMessage": "Version info is withheld due to missing permissions"
+  },
+  "project.versions.withheld-versions-warning.resolve-button": {
+    "defaultMessage": "Resolve"
+  },
+  "project.visibility.archived": {
+    "defaultMessage": "Archived"
+  },
+  "project.visibility.draft": {
+    "defaultMessage": "Draft"
+  },
+  "project.visibility.private": {
+    "defaultMessage": "Private"
+  },
+  "project.visibility.public": {
+    "defaultMessage": "Public"
+  },
+  "project.visibility.rejected": {
+    "defaultMessage": "Rejected"
+  },
+  "project.visibility.scheduled": {
+    "defaultMessage": "Scheduled"
+  },
+  "project.visibility.under-review": {
+    "defaultMessage": "Under review"
+  },
+  "project.visibility.unknown": {
+    "defaultMessage": "Unknown"
+  },
+  "project.visibility.unlisted": {
+    "defaultMessage": "Unlisted"
+  },
+  "project.visibility.unlisted-by-staff": {
+    "defaultMessage": "Unlisted by staff"
+  },
+  "report.item-type.content": {
+    "defaultMessage": "Content"
+  },
+  "report.item-type.project": {
+    "defaultMessage": "Project"
+  },
+  "report.item-type.user": {
+    "defaultMessage": "User"
+  },
+  "report.item-type.version": {
+    "defaultMessage": "Version"
+  },
+  "report.type.ai-images": {
+    "defaultMessage": "AI-generated images in the icon, gallery or description"
+  },
+  "report.type.copyright": {
+    "defaultMessage": "Reuploaded project"
+  },
+  "report.type.fully-ai-generated": {
+    "defaultMessage": "Fully AI-generated project"
+  },
+  "report.type.inappropriate": {
+    "defaultMessage": "Inappropriate content"
+  },
+  "report.type.malicious": {
+    "defaultMessage": "Malicious content"
+  },
+  "report.type.missing-disclosure": {
+    "defaultMessage": "Missing or incorrect disclosures"
+  },
+  "report.type.name-squatting": {
+    "defaultMessage": "Name squatting"
+  },
+  "report.type.spam": {
+    "defaultMessage": "Spam"
+  },
+  "search.filter.dependency_type.any": {
+    "defaultMessage": "Any dependency type"
+  },
+  "search.filter.dependency_type.embedded": {
+    "defaultMessage": "Embedded"
+  },
+  "search.filter.dependency_type.optional": {
+    "defaultMessage": "Optional"
+  },
+  "search.filter.dependency_type.optional_or_embedded": {
+    "defaultMessage": "Optional or embedded"
+  },
+  "search.filter.dependency_type.required": {
+    "defaultMessage": "Required"
+  },
+  "search.filter.dependency_type.required_or_embedded": {
+    "defaultMessage": "Required or embedded"
+  },
+  "search.filter.dependency_type.required_or_optional": {
+    "defaultMessage": "Required or optional"
+  },
+  "search.filter.dependent_project": {
+    "defaultMessage": "Depends on: {project}"
+  },
+  "search.filter.dependent_project.clear": {
+    "defaultMessage": "Clear dependency filter"
+  },
+  "search.filter.dependent_project.search_placeholder": {
+    "defaultMessage": "Search projects…"
+  },
+  "search.filter.excluded_projects": {
+    "defaultMessage": "Excluded: {projects}"
+  },
+  "search.filter.included_content.exclude": {
+    "defaultMessage": "Exclude"
+  },
+  "search.filter.included_content.excluded": {
+    "defaultMessage": "Excluded"
+  },
+  "search.filter.included_content.remove_project": {
+    "defaultMessage": "Remove {project}"
+  },
+  "search.filter.included_content.remove_project.tooltip": {
+    "defaultMessage": "Remove project"
+  },
+  "search.filter.included_content.search_placeholder": {
+    "defaultMessage": "Search content…"
+  },
+  "search.filter.included_projects": {
+    "defaultMessage": "Includes: {projects}"
+  },
+  "search.filter.locked.default": {
+    "defaultMessage": "Filter locked"
+  },
+  "search.filter.locked.default.description": {
+    "defaultMessage": "Unlocking this filter may lead to installing incompatible content."
+  },
+  "search.filter.locked.default.sync": {
+    "defaultMessage": "Sync filter"
+  },
+  "search.filter.locked.default.title": {
+    "defaultMessage": "{type} is locked"
+  },
+  "search.filter.locked.default.unlock": {
+    "defaultMessage": "Unlock filter"
+  },
+  "search.filter.option.exclusion.add.tooltip": {
+    "defaultMessage": "Exclude"
+  },
+  "search.filter.option.search.clear.aria_label": {
+    "defaultMessage": "Clear search"
+  },
+  "search.filter.option.search.placeholder": {
+    "defaultMessage": "Search…"
+  },
+  "search.filter.option.show_fewer": {
+    "defaultMessage": "Show fewer"
+  },
+  "search.filter.option.show_more": {
+    "defaultMessage": "Show more"
+  },
+  "search.filter.option.sub_options.collapse.tooltip": {
+    "defaultMessage": "Hide more options"
+  },
+  "search.filter.option.sub_options.expand.tooltip": {
+    "defaultMessage": "Show more options"
+  },
+  "search.filter_type.advanced": {
+    "defaultMessage": "Advanced exclusions"
+  },
+  "search.filter_type.advanced.disclosure.advertisements": {
+    "defaultMessage": "Contains ads"
+  },
+  "search.filter_type.advanced.disclosure.ai_content": {
+    "defaultMessage": "Contains AI-generated content"
+  },
+  "search.filter_type.advanced.disclosure.ai_content.usage": {
+    "defaultMessage": "AI {usage}"
+  },
+  "search.filter_type.advanced.disclosure.ai_functionality": {
+    "defaultMessage": "Generative AI features"
+  },
+  "search.filter_type.advanced.disclosure.archived": {
+    "defaultMessage": "Archived"
+  },
+  "search.filter_type.advanced.disclosure.derivative_work": {
+    "defaultMessage": "Derivative work"
+  },
+  "search.filter_type.advanced.disclosure.epilepsy_triggers": {
+    "defaultMessage": "Photosensitivity warning"
+  },
+  "search.filter_type.advanced.disclosure.paid_features": {
+    "defaultMessage": "Paid features"
+  },
+  "search.filter_type.advanced.disclosure.system_interactions": {
+    "defaultMessage": "Interacts with external systems"
+  },
+  "search.filter_type.advanced.disclosure.telemetry": {
+    "defaultMessage": "Contains telemetry"
+  },
+  "search.filter_type.compatible_dependency_project_ids": {
+    "defaultMessage": "Depends on"
+  },
+  "search.filter_type.environment": {
+    "defaultMessage": "Environment"
+  },
+  "search.filter_type.environment.client": {
+    "defaultMessage": "Client"
+  },
+  "search.filter_type.environment.server": {
+    "defaultMessage": "Server"
+  },
+  "search.filter_type.game_version": {
+    "defaultMessage": "Game version"
+  },
+  "search.filter_type.game_version.all_versions": {
+    "defaultMessage": "Show all versions"
+  },
+  "search.filter_type.included_content": {
+    "defaultMessage": "Included content"
+  },
+  "search.filter_type.license": {
+    "defaultMessage": "License"
+  },
+  "search.filter_type.license.open_source": {
+    "defaultMessage": "Open source"
+  },
+  "search.filter_type.mod_loader": {
+    "defaultMessage": "Loader"
+  },
+  "search.filter_type.modpack_loader": {
+    "defaultMessage": "Loader"
+  },
+  "search.filter_type.plugin_loader": {
+    "defaultMessage": "Loader"
+  },
+  "search.filter_type.plugin_platform": {
+    "defaultMessage": "Platform"
+  },
+  "search.filter_type.project_id": {
+    "defaultMessage": "Project ID"
+  },
+  "search.filter_type.server_content_type": {
+    "defaultMessage": "Type"
+  },
+  "search.filter_type.server_language": {
+    "defaultMessage": "Language"
+  },
+  "search.filter_type.server_region": {
+    "defaultMessage": "Region"
+  },
+  "search.filter_type.server_status": {
+    "defaultMessage": "Status"
+  },
+  "search.filter_type.shader_loader": {
+    "defaultMessage": "Loader"
+  },
+  "search.photosensitivity-warning-modal.body.1": {
+    "defaultMessage": "We can't guarantee that all content on Modrinth is labeled correctly."
+  },
+  "search.photosensitivity-warning-modal.body.2": {
+    "defaultMessage": "Photosensitivity tags are added by the creators who upload content to Modrinth. These projects haven't gone through any safety testing."
+  },
+  "search.photosensitivity-warning-modal.body.3": {
+    "defaultMessage": "Use any content on Modrinth at your own risk. Stay safe! 💚"
+  },
+  "search.photosensitivity-warning-modal.dont-show-again": {
+    "defaultMessage": "Don't show again"
+  },
+  "search.photosensitivity-warning-modal.title": {
+    "defaultMessage": "Search results aren't guaranteed to be safe"
+  },
+  "search.server_content_type.modpack": {
+    "defaultMessage": "Modded"
+  },
+  "search.server_content_type.vanilla": {
+    "defaultMessage": "Vanilla"
+  },
+  "servers.busy.backup-creating": {
+    "defaultMessage": "Creating backup"
+  },
+  "servers.busy.backup-restoring": {
+    "defaultMessage": "Restoring backup"
+  },
+  "settings.account.title": {
+    "defaultMessage": "Account and security"
+  },
+  "settings.appearance.title": {
+    "defaultMessage": "Appearance"
+  },
+  "settings.applications.title": {
+    "defaultMessage": "Your applications"
+  },
+  "settings.authorized-apps.title": {
+    "defaultMessage": "Authorized apps"
+  },
+  "settings.billing.title": {
+    "defaultMessage": "Billing and subscriptions"
+  },
+  "settings.feature-flags.title": {
+    "defaultMessage": "Feature flags"
+  },
+  "settings.language.categories.default": {
+    "defaultMessage": "Standard languages"
+  },
+  "settings.language.categories.search-result": {
+    "defaultMessage": "Search results"
+  },
+  "settings.language.description": {
+    "defaultMessage": "Choose your preferred language for the {platform}. Translations are contributed by volunteers on <crowdin-link>Crowdin</crowdin-link>."
+  },
+  "settings.language.languages.search-field.placeholder": {
+    "defaultMessage": "Search languages…"
+  },
+  "settings.language.languages.search-results-announcement": {
+    "defaultMessage": "{matches, plural, =0 {No languages match your search} one {# language matches your search} other {# languages match your search}}."
+  },
+  "settings.language.languages.search.no-results": {
+    "defaultMessage": "No languages match your search."
+  },
+  "settings.language.platform.app": {
+    "defaultMessage": "app"
+  },
+  "settings.language.platform.site": {
+    "defaultMessage": "website"
+  },
+  "settings.language.title": {
+    "defaultMessage": "Language"
+  },
+  "settings.language.warning": {
+    "defaultMessage": "After you switch the {platform} language, anything that hasn't been translated yet will be shown in English. Localization of the {platform} is still in progress, so some parts may still appear in English in certain languages."
+  },
+  "settings.pats.title": {
+    "defaultMessage": "Personal access tokens"
+  },
+  "settings.preferences.update-failed.description": {
+    "defaultMessage": "Your settings couldn't be saved to your Modrinth account. Please try again."
+  },
+  "settings.preferences.update-failed.title": {
+    "defaultMessage": "Couldn't sync settings"
+  },
+  "settings.profile.navigation-title": {
+    "defaultMessage": "Profile"
+  },
+  "settings.sessions.title": {
+    "defaultMessage": "Sessions"
+  },
+  "settings.social.title": {
+    "defaultMessage": "Social"
+  },
+  "skins.select": {
+    "defaultMessage": "Select skin"
+  },
+  "skins.select-named": {
+    "defaultMessage": "Select {name}"
+  },
+  "tag.category.128x": {
+    "defaultMessage": "128x"
+  },
+  "tag.category.16x": {
+    "defaultMessage": "16x"
+  },
+  "tag.category.256x": {
+    "defaultMessage": "256x"
+  },
+  "tag.category.32x": {
+    "defaultMessage": "32x"
+  },
+  "tag.category.48x": {
+    "defaultMessage": "48x"
+  },
+  "tag.category.512x+": {
+    "defaultMessage": "512x or higher"
+  },
+  "tag.category.64x": {
+    "defaultMessage": "64x"
+  },
+  "tag.category.8x-": {
+    "defaultMessage": "8x or lower"
+  },
+  "tag.category.adventure": {
+    "defaultMessage": "Adventure"
+  },
+  "tag.category.adventure-mode": {
+    "defaultMessage": "Adventure mode"
+  },
+  "tag.category.anarchy": {
+    "defaultMessage": "Anarchy"
+  },
+  "tag.category.atmosphere": {
+    "defaultMessage": "Atmosphere"
+  },
+  "tag.category.audio": {
+    "defaultMessage": "Audio"
+  },
+  "tag.category.battle-royale": {
+    "defaultMessage": "Battle royale"
+  },
+  "tag.category.bedwars": {
+    "defaultMessage": "Bed Wars"
+  },
+  "tag.category.blocks": {
+    "defaultMessage": "Blocks"
+  },
+  "tag.category.bloom": {
+    "defaultMessage": "Bloom"
+  },
+  "tag.category.bosses": {
+    "defaultMessage": "Bosses"
+  },
+  "tag.category.cartoon": {
+    "defaultMessage": "Cartoon"
+  },
+  "tag.category.challenging": {
+    "defaultMessage": "Challenging"
+  },
+  "tag.category.classes": {
+    "defaultMessage": "Classes"
+  },
+  "tag.category.colored-lighting": {
+    "defaultMessage": "Colored lighting"
+  },
+  "tag.category.combat": {
+    "defaultMessage": "Combat"
+  },
+  "tag.category.competitive": {
+    "defaultMessage": "Competitive"
+  },
+  "tag.category.core-shaders": {
+    "defaultMessage": "Core shaders"
+  },
+  "tag.category.creative-mode": {
+    "defaultMessage": "Creative mode"
+  },
+  "tag.category.creator-community": {
+    "defaultMessage": "Creator community"
+  },
+  "tag.category.crossplay": {
+    "defaultMessage": "Crossplay"
+  },
+  "tag.category.cursed": {
+    "defaultMessage": "Cursed"
+  },
+  "tag.category.custom-content": {
+    "defaultMessage": "Custom content"
+  },
+  "tag.category.decoration": {
+    "defaultMessage": "Decoration"
+  },
+  "tag.category.dungeons": {
+    "defaultMessage": "Dungeons"
+  },
+  "tag.category.economy": {
+    "defaultMessage": "Economy"
+  },
+  "tag.category.entities": {
+    "defaultMessage": "Entities"
+  },
+  "tag.category.environment": {
+    "defaultMessage": "Environment"
+  },
+  "tag.category.equipment": {
+    "defaultMessage": "Equipment"
+  },
+  "tag.category.factions": {
+    "defaultMessage": "Factions"
+  },
+  "tag.category.fantasy": {
+    "defaultMessage": "Fantasy"
+  },
+  "tag.category.foliage": {
+    "defaultMessage": "Foliage"
+  },
+  "tag.category.fonts": {
+    "defaultMessage": "Fonts"
+  },
+  "tag.category.food": {
+    "defaultMessage": "Food"
+  },
+  "tag.category.game-mechanics": {
+    "defaultMessage": "Game mechanics"
+  },
+  "tag.category.gens": {
+    "defaultMessage": "Gens"
+  },
+  "tag.category.gui": {
+    "defaultMessage": "GUI"
+  },
+  "tag.category.hardcore-mode": {
+    "defaultMessage": "Hardcore mode"
+  },
+  "tag.category.high": {
+    "defaultMessage": "High"
+  },
+  "tag.category.items": {
+    "defaultMessage": "Items"
+  },
+  "tag.category.keep-inventory": {
+    "defaultMessage": "Keep inventory"
+  },
+  "tag.category.kitchen-sink": {
+    "defaultMessage": "Kitchen sink"
+  },
+  "tag.category.kitpvp": {
+    "defaultMessage": "KitPvP"
+  },
+  "tag.category.library": {
+    "defaultMessage": "Library"
+  },
+  "tag.category.lifesteal": {
+    "defaultMessage": "Lifesteal"
+  },
+  "tag.category.lightweight": {
+    "defaultMessage": "Lightweight"
+  },
+  "tag.category.locale": {
+    "defaultMessage": "Locale"
+  },
+  "tag.category.low": {
+    "defaultMessage": "Low"
+  },
+  "tag.category.magic": {
+    "defaultMessage": "Magic"
+  },
+  "tag.category.management": {
+    "defaultMessage": "Management"
+  },
+  "tag.category.media": {
+    "defaultMessage": "Media"
+  },
+  "tag.category.medium": {
+    "defaultMessage": "Medium"
+  },
+  "tag.category.microgames": {
+    "defaultMessage": "Microgames"
+  },
+  "tag.category.minigame": {
+    "defaultMessage": "Minigame"
+  },
+  "tag.category.minigames": {
+    "defaultMessage": "Minigames"
+  },
+  "tag.category.mmo": {
+    "defaultMessage": "MMO"
+  },
+  "tag.category.mobs": {
+    "defaultMessage": "Mobs"
+  },
+  "tag.category.modded": {
+    "defaultMessage": "Modded"
+  },
+  "tag.category.models": {
+    "defaultMessage": "Models"
+  },
+  "tag.category.multiplayer": {
+    "defaultMessage": "Multiplayer"
+  },
+  "tag.category.network": {
+    "defaultMessage": "Network"
+  },
+  "tag.category.offline-mode": {
+    "defaultMessage": "Offline mode"
+  },
+  "tag.category.oneblock": {
+    "defaultMessage": "OneBlock"
+  },
+  "tag.category.op": {
+    "defaultMessage": "OP"
+  },
+  "tag.category.optimization": {
+    "defaultMessage": "Optimization"
+  },
+  "tag.category.parkour": {
+    "defaultMessage": "Parkour"
+  },
+  "tag.category.path-tracing": {
+    "defaultMessage": "Path tracing"
+  },
+  "tag.category.pbr": {
+    "defaultMessage": "PBR"
+  },
+  "tag.category.personal-worlds": {
+    "defaultMessage": "Personal worlds"
+  },
+  "tag.category.plots": {
+    "defaultMessage": "Plots"
+  },
+  "tag.category.pokemon": {
+    "defaultMessage": "Pokémon"
+  },
+  "tag.category.potato": {
+    "defaultMessage": "Potato"
+  },
+  "tag.category.prison": {
+    "defaultMessage": "Prison"
+  },
+  "tag.category.pve": {
+    "defaultMessage": "PvE"
+  },
+  "tag.category.pvp": {
+    "defaultMessage": "PvP"
+  },
+  "tag.category.questing": {
+    "defaultMessage": "Questing"
+  },
+  "tag.category.quests": {
+    "defaultMessage": "Quests"
+  },
+  "tag.category.racing": {
+    "defaultMessage": "Racing"
+  },
+  "tag.category.realistic": {
+    "defaultMessage": "Realistic"
+  },
+  "tag.category.recording-smp": {
+    "defaultMessage": "Recording SMP"
+  },
+  "tag.category.reflections": {
+    "defaultMessage": "Reflections"
+  },
+  "tag.category.roleplay": {
+    "defaultMessage": "Roleplay"
+  },
+  "tag.category.rpg": {
+    "defaultMessage": "RPG"
+  },
+  "tag.category.screenshot": {
+    "defaultMessage": "Screenshot"
+  },
+  "tag.category.semi-realistic": {
+    "defaultMessage": "Semi-realistic"
+  },
+  "tag.category.shadows": {
+    "defaultMessage": "Shadows"
+  },
+  "tag.category.simplistic": {
+    "defaultMessage": "Simplistic"
+  },
+  "tag.category.skyblock": {
+    "defaultMessage": "Skyblock"
+  },
+  "tag.category.smp": {
+    "defaultMessage": "SMP"
+  },
+  "tag.category.social": {
+    "defaultMessage": "Social"
+  },
+  "tag.category.storage": {
+    "defaultMessage": "Storage"
+  },
+  "tag.category.survival-mode": {
+    "defaultMessage": "Survival mode"
+  },
+  "tag.category.teams": {
+    "defaultMessage": "Teams"
+  },
+  "tag.category.technical": {
+    "defaultMessage": "Technical"
+  },
+  "tag.category.technology": {
+    "defaultMessage": "Technology"
+  },
+  "tag.category.themed": {
+    "defaultMessage": "Themed"
+  },
+  "tag.category.towns": {
+    "defaultMessage": "Towns"
+  },
+  "tag.category.transportation": {
+    "defaultMessage": "Transportation"
+  },
+  "tag.category.tweaks": {
+    "defaultMessage": "Tweaks"
+  },
+  "tag.category.utility": {
+    "defaultMessage": "Utility"
+  },
+  "tag.category.vanilla-like": {
+    "defaultMessage": "Vanilla-like"
+  },
+  "tag.category.whitelisted": {
+    "defaultMessage": "Whitelisted"
+  },
+  "tag.category.world-resets": {
+    "defaultMessage": "World resets"
+  },
+  "tag.category.worldgen": {
+    "defaultMessage": "World generation"
+  },
+  "tag.loader.babric": {
+    "defaultMessage": "Babric"
+  },
+  "tag.loader.bta-babric": {
+    "defaultMessage": "BTA (Babric)"
+  },
+  "tag.loader.bukkit": {
+    "defaultMessage": "Bukkit"
+  },
+  "tag.loader.bungeecord": {
+    "defaultMessage": "BungeeCord"
+  },
+  "tag.loader.canvas": {
+    "defaultMessage": "Canvas"
+  },
+  "tag.loader.datapack": {
+    "defaultMessage": "Data pack"
+  },
+  "tag.loader.fabric": {
+    "defaultMessage": "Fabric"
+  },
+  "tag.loader.folia": {
+    "defaultMessage": "Folia"
+  },
+  "tag.loader.forge": {
+    "defaultMessage": "Forge"
+  },
+  "tag.loader.geyser": {
+    "defaultMessage": "Geyser Extension"
+  },
+  "tag.loader.iris": {
+    "defaultMessage": "Iris"
+  },
+  "tag.loader.java-agent": {
+    "defaultMessage": "Java Agent"
+  },
+  "tag.loader.legacy-fabric": {
+    "defaultMessage": "Legacy Fabric"
+  },
+  "tag.loader.liteloader": {
+    "defaultMessage": "LiteLoader"
+  },
+  "tag.loader.minecraft": {
+    "defaultMessage": "Resource pack"
+  },
+  "tag.loader.modloader": {
+    "defaultMessage": "Risugami's ModLoader"
+  },
+  "tag.loader.mrpack": {
+    "defaultMessage": "Modpack"
+  },
+  "tag.loader.neoforge": {
+    "defaultMessage": "NeoForge"
+  },
+  "tag.loader.nilloader": {
+    "defaultMessage": "NilLoader"
+  },
+  "tag.loader.optifine": {
+    "defaultMessage": "OptiFine"
+  },
+  "tag.loader.ornithe": {
+    "defaultMessage": "Ornithe"
+  },
+  "tag.loader.paper": {
+    "defaultMessage": "Paper"
+  },
+  "tag.loader.purpur": {
+    "defaultMessage": "Purpur"
+  },
+  "tag.loader.quilt": {
+    "defaultMessage": "Quilt"
+  },
+  "tag.loader.rift": {
+    "defaultMessage": "Rift"
+  },
+  "tag.loader.spigot": {
+    "defaultMessage": "Spigot"
+  },
+  "tag.loader.sponge": {
+    "defaultMessage": "Sponge"
+  },
+  "tag.loader.vanilla": {
+    "defaultMessage": "Vanilla shader"
+  },
+  "tag.loader.velocity": {
+    "defaultMessage": "Velocity"
+  },
+  "tag.loader.waterfall": {
+    "defaultMessage": "Waterfall"
+  },
+  "ui.component.unsaved-changes-popup.body": {
+    "defaultMessage": "You have unsaved changes."
+  },
+  "ui.confirm-leave-modal.body": {
+    "defaultMessage": "You have unsaved changes. Leaving this page will discard them."
+  },
+  "ui.confirm-leave-modal.header": {
+    "defaultMessage": "You have unsaved changes"
+  },
+  "ui.confirm-leave-modal.leave": {
+    "defaultMessage": "Leave page"
+  },
+  "ui.confirm-leave-modal.stay": {
+    "defaultMessage": "Stay on page"
+  },
+  "ui.confirm-leave-modal.title": {
+    "defaultMessage": "Leave page?"
+  },
+  "ui.pagination.go-to-page": {
+    "defaultMessage": "Go to page"
+  },
+  "ui.pagination.next-page": {
+    "defaultMessage": "Next page"
+  },
+  "ui.pagination.previous-page": {
+    "defaultMessage": "Previous page"
+  },
+  "ui.stacked-admonitions.alert-count": {
+    "defaultMessage": "Alerts: {count}"
+  },
+  "ui.stacked-admonitions.dismiss-all": {
+    "defaultMessage": "Dismiss all"
+  },
+  "unknown-file-warning-modal.dont-install": {
+    "defaultMessage": "Don't install"
+  },
+  "unknown-file-warning-modal.dont-show-again": {
+    "defaultMessage": "Don't show this warning again"
+  },
+  "unknown-file-warning-modal.header": {
+    "defaultMessage": "Confirm installation"
+  },
+  "unknown-file-warning-modal.install-anyway": {
+    "defaultMessage": "Install anyway"
+  },
+  "unknown-file-warning-modal.malware-warning": {
+    "defaultMessage": "Malware is often spread through mod files shared on platforms like Discord."
+  },
+  "unknown-file-warning-modal.mod-warning-body": {
+    "defaultMessage": "isn't published on Modrinth. We strongly recommend only installing files from sources you trust."
+  },
+  "unknown-file-warning-modal.mod-warning-title": {
+    "defaultMessage": "Unknown file warning"
+  },
+  "unknown-file-warning-modal.modpack-warning-body": {
+    "defaultMessage": "contains files that aren't published on Modrinth. We strongly recommend only installing files from sources you trust."
+  },
+  "unknown-file-warning-modal.modpack-warning-title": {
+    "defaultMessage": "Unknown files warning"
+  },
+  "unknown-file-warning-modal.reviewed-files": {
+    "defaultMessage": "Files not published on Modrinth haven't been reviewed."
+  },
+  "unknown-file-warning-modal.unrecognized-files": {
+    "defaultMessage": "Unrecognized files"
+  },
+  "update-all-modal.changelog-for": {
+    "defaultMessage": "Changelog for {project}"
+  },
+  "update-all-modal.changelog-loaded": {
+    "defaultMessage": "Changelog loaded."
+  },
+  "update-all-modal.close-changelog": {
+    "defaultMessage": "Close changelog"
+  },
+  "update-all-modal.current-version": {
+    "defaultMessage": "Current version"
+  },
+  "update-all-modal.empty": {
+    "defaultMessage": "No versions available."
+  },
+  "update-all-modal.header": {
+    "defaultMessage": "Update projects"
+  },
+  "update-all-modal.loading": {
+    "defaultMessage": "Loading updates…"
+  },
+  "update-all-modal.loading-changelog": {
+    "defaultMessage": "Loading changelog…"
+  },
+  "update-all-modal.new-version": {
+    "defaultMessage": "New version"
+  },
+  "update-all-modal.no-changelog": {
+    "defaultMessage": "This version has no changelog."
+  },
+  "update-all-modal.no-compatible-updates": {
+    "defaultMessage": "No compatible updates available."
+  },
+  "update-all-modal.no-version": {
+    "defaultMessage": "No compatible update"
+  },
+  "update-all-modal.project": {
+    "defaultMessage": "Project"
+  },
+  "update-all-modal.project-list": {
+    "defaultMessage": "Projects updated"
+  },
+  "update-all-modal.results": {
+    "defaultMessage": "{count, plural, one {# project ready to update} other {# projects ready to update}}"
+  },
+  "update-all-modal.select-all": {
+    "defaultMessage": "Select all projects"
+  },
+  "update-all-modal.select-project": {
+    "defaultMessage": "Select {project} to update"
+  },
+  "update-all-modal.select-version": {
+    "defaultMessage": "New version of {project}"
+  },
+  "update-all-modal.update": {
+    "defaultMessage": "Update {count, plural, one {# project} other {# projects}}"
+  },
+  "update-all-modal.versions": {
+    "defaultMessage": "Current / new version"
+  },
+  "update-all-modal.view": {
+    "defaultMessage": "View"
+  },
+  "update-all-modal.view-changelog": {
+    "defaultMessage": "View changelog for {project}"
+  },
+  "update-all-modal.warning": {
+    "defaultMessage": "We can't guarantee that updates are safe for your worlds. Review the changelogs and consider making a backup."
+  },
+  "update-all-modal.warning-server": {
+    "defaultMessage": "We can't guarantee that updates are safe for your server. Review the changelogs and consider making a backup."
+  },
+  "version.content.name": {
+    "defaultMessage": "Name"
+  },
+  "version.content.version": {
+    "defaultMessage": "Version"
+  },
+  "version.file-type.dev-jar": {
+    "defaultMessage": "Dev jar"
+  },
+  "version.file-type.javadoc-jar": {
+    "defaultMessage": "Javadoc jar"
+  },
+  "version.file-type.optional-resource-pack": {
+    "defaultMessage": "Optional resource pack"
+  },
+  "version.file-type.primary": {
+    "defaultMessage": "Primary"
+  },
+  "version.file-type.required-resource-pack": {
+    "defaultMessage": "Required resource pack"
+  },
+  "version.file-type.signature": {
+    "defaultMessage": "Signature"
+  },
+  "version.file-type.sources-jar": {
+    "defaultMessage": "Sources jar"
+  },
+  "version.file-type.unknown": {
+    "defaultMessage": "Other"
+  },
+  "version.section.changes": {
+    "defaultMessage": "Changes"
+  },
+  "version.section.compatibility": {
+    "defaultMessage": "Compatibility"
+  },
+  "version.section.content": {
+    "defaultMessage": "Content"
+  },
+  "version.section.content.search-placeholder": {
+    "defaultMessage": "Search content…"
+  },
+  "version.section.dependencies.any-compatible-version": {
+    "defaultMessage": "Any compatible version"
+  },
+  "version.section.dependencies.any-version": {
+    "defaultMessage": "Any version"
+  },
+  "version.section.dependencies.unavailable-version": {
+    "defaultMessage": "Unavailable version"
+  },
+  "version.section.dependencies.unavailable-version.description": {
+    "defaultMessage": "This version may have been deleted or is under review by moderators."
+  },
+  "version.section.dependencies.unavailable-version.description.required": {
+    "defaultMessage": "This version may have been deleted or is under review by moderators."
+  },
+  "version.section.files": {
+    "defaultMessage": "Files"
+  },
+  "version.section.included-content": {
+    "defaultMessage": "Included content"
+  },
+  "version.section.known-incompatibilities": {
+    "defaultMessage": "Known incompatibilities"
+  },
+  "version.section.no-changes": {
+    "defaultMessage": "No changelog provided."
+  },
+  "version.section.no-modpack-mod-loader": {
+    "defaultMessage": "No mod loader"
+  },
+  "version.section.optional-dependencies": {
+    "defaultMessage": "Optional dependencies"
+  },
+  "version.section.required-content": {
+    "defaultMessage": "Required content"
+  },
+  "version.section.supplementary-resources": {
+    "defaultMessage": "Supplementary resources"
+  },
+  "version.supplementary-resources.file": {
+    "defaultMessage": "File"
+  },
+  "version.supplementary-resources.size": {
+    "defaultMessage": "Size"
+  },
+  "version.supplementary-resources.type": {
+    "defaultMessage": "Type"
+  }
+}

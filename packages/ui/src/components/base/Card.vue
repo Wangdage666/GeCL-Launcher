@@ -3,7 +3,10 @@ import { DropdownIcon } from '@modrinth/assets'
 import { reactive } from 'vue'
 
 import { IconButton } from '#ui/components/base/buttons'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
+const { formatMessage } = useVIntl()
 const props = defineProps({
 	collapsible: {
 		type: Boolean,
@@ -33,7 +36,7 @@ function toggleCollapsed() {
 		<div v-if="!!$slots.header || collapsible" class="header">
 			<slot name="header"></slot>
 			<div v-if="collapsible" class="btn-group">
-				<IconButton label="展开或收起详情" @click="toggleCollapsed">
+				<IconButton :label="formatMessage(geclUiMessages.toggleDetails)" @click="toggleCollapsed">
 					<DropdownIcon :style="{ transform: `rotate(${state.collapsed ? 0 : 180}deg)` }" />
 				</IconButton>
 			</div>

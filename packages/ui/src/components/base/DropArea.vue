@@ -16,9 +16,12 @@
 import { onMounted, ref } from 'vue'
 
 import { injectNotificationManager } from '../../providers'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
 const { addNotification } = injectNotificationManager()
 
+const { formatMessage } = useVIntl()
 const props = withDefaults(
 	defineProps<{
 		accept: string
@@ -49,8 +52,8 @@ const handleDrop = (event: DragEvent) => {
 
 	if (!matchesAccept({ getAsFile: () => file } as DataTransferItem, props.accept)) {
 		addNotification({
-			title: "文件无效",
-			text: `The file "${file.name}" is not a valid file type for this project.`,
+			title: formatMessage(geclUiMessages.invalidFile),
+			text: formatMessage(geclUiMessages.invalidFileBody, { name: file.name }),
 			type: 'error',
 		})
 		return

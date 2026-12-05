@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { useScrollIndicator } from '@modrinth/ui'
+import { defineMessage, useScrollIndicator, useVIntl } from '@modrinth/ui'
 import { OverlayScrollbars } from 'overlayscrollbars'
 import { computed, onMounted, onScopeDispose, ref } from 'vue'
 import AccountsCard from '@/features/minecraft-accounts/accounts-card.vue'
 import RecentAndDownloads from './recent-and-downloads.vue'
 import { useTheme } from '@/composables/use-theme'
 defineProps<{ visible: boolean }>()
+const { formatMessage } = useVIntl()
+const accountsHeading = defineMessage({ id: 'gecl.sidebar.accounts', defaultMessage: '游玩账户' })
 const accounts = ref<InstanceType<typeof AccountsCard> | null>(null)
 const minecraftAccounts = computed(() => accounts.value)
 defineExpose({ minecraftAccounts })
@@ -41,13 +43,15 @@ const scrollbarOptions = Object.freeze({ overflow: { x: 'hidden', y: 'scroll' } 
 				data-overlayscrollbars-initialize
 			>
 				<div id="sidebar-teleport-target" class="sidebar-teleport-content contents"></div>
-                <div class="sidebar-default-content hidden" :class="{ 'sidebar-enabled': visible }">
-                    <section class="p-4 border-0 border-b border-solid border-[--brand-gradient-border]">
-                        <h2 class="m-0 text-base font-semibold text-contrast">游玩账户</h2>
-                        <Suspense><AccountsCard ref="accounts" /></Suspense>
-                    </section>
-                    <RecentAndDownloads />
-                </div>
+				<div class="sidebar-default-content hidden" :class="{ 'sidebar-enabled': visible }">
+					<section class="p-4 border-0 border-b border-solid border-[--brand-gradient-border]">
+						<h2 class="m-0 text-base font-semibold text-contrast">
+							{{ formatMessage(accountsHeading) }}
+						</h2>
+						<Suspense><AccountsCard ref="accounts" /></Suspense>
+					</section>
+					<RecentAndDownloads />
+				</div>
 			</div>
 			<div
 				class="sidebar-scroll-fade pointer-events-none absolute inset-x-0 top-0 z-10 h-8 rotate-180 transition-opacity duration-200 motion-reduce:transition-none"

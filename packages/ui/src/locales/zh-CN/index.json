@@ -3078,7 +3078,7 @@
     "defaultMessage": "某人"
   },
   "notifications.close": {
-    "defaultMessage": "管不"
+    "defaultMessage": "关闭"
   },
   "notifications.dismiss": {
     "defaultMessage": "忽略通知"
@@ -3726,7 +3726,7 @@
     "defaultMessage": "已复制！"
   },
   "project.about.server.copiedText": {
-    "defaultMessage": "服务器地址以复制到剪贴板"
+    "defaultMessage": "服务器地址已复制到剪贴板"
   },
   "project.about.server.downloadModpack": {
     "defaultMessage": "下载整合包"

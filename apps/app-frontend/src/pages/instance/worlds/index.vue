@@ -47,14 +47,14 @@
 						type="outlined"
 						:disabled="playing || startingInstance"
 						@click="worldBackupModal?.show()"
-						>备份存档</Button
+						>{{ formatMessage(messages.backupWorld) }}</Button
 					>
 					<Button
 						v-if="singleplayerWorlds.length"
 						type="outlined"
 						:disabled="playing || startingInstance"
 						@click="worldBackupModal?.show(undefined, true)"
-						>恢复存档</Button
+						>{{ formatMessage(messages.restoreWorld) }}</Button
 					>
 					<Button type="outlined" size="lg" @click="addServerModal?.show()">
 						<PlusIcon class="size-5" />
@@ -219,6 +219,8 @@ import { injectInstancePage } from '../instance-context'
 import { instanceKeys, instanceWorldsQueryOptions } from '../query-options'
 
 const messages = defineMessages({
+	backupWorld: { id: 'gecl.world-backup.backup-header', defaultMessage: '备份存档' },
+	restoreWorld: { id: 'gecl.world-backup.restore-header', defaultMessage: '恢复存档' },
 	searchWorldsPlaceholder: {
 		id: 'app.instance.worlds.search-worlds-placeholder',
 		defaultMessage: 'Search {count} worlds...',

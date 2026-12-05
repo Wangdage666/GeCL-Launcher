@@ -7,6 +7,8 @@ import {
 	Pagination,
 	ProgressBar,
 	ProjectPageDescription,
+	defineMessages,
+	useVIntl,
 } from '@modrinth/ui'
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
@@ -27,6 +29,91 @@ import { injectContentInstall } from '@/providers/content-install'
 import { instanceKeys, instanceListQueryOptions } from '@/pages/instance/query-options'
 
 const { install: installContent } = injectContentInstall()
+const { formatMessage, locale } = useVIntl()
+const messages = defineMessages({
+	back: { id: 'gecl.curseforge.project.back', defaultMessage: '返回' },
+	loadFailed: {
+		id: 'gecl.curseforge.project.load-failed',
+		defaultMessage: '无法读取 CurseForge 项目：{error}',
+	},
+	retry: { id: 'gecl.curseforge.project.retry', defaultMessage: '重试' },
+	downloads: { id: 'gecl.curseforge.project.downloads', defaultMessage: '{count} 次下载' },
+	updated: { id: 'gecl.curseforge.project.updated', defaultMessage: '更新于 {date}' },
+	install: { id: 'gecl.curseforge.project.install', defaultMessage: '安装' },
+	addToInstance: {
+		id: 'gecl.curseforge.project.add-to-instance',
+		defaultMessage: '添加到游戏版本',
+	},
+	mcmod: { id: 'gecl.curseforge.project.mcmod', defaultMessage: 'MC 百科' },
+	mcmodSearching: { id: 'gecl.curseforge.project.mcmod-searching', defaultMessage: '查找中…' },
+	mcmodNotFound: {
+		id: 'gecl.curseforge.project.mcmod-not-found',
+		defaultMessage: '未找到对应的 MC 百科条目',
+	},
+	website: { id: 'gecl.curseforge.project.website', defaultMessage: '官网' },
+	authors: { id: 'gecl.curseforge.project.authors', defaultMessage: '作者' },
+	pageNavigation: {
+		id: 'gecl.curseforge.project.page-navigation',
+		defaultMessage: 'CurseForge 项目页面',
+	},
+	tabDescription: { id: 'gecl.curseforge.project.tab-description', defaultMessage: '介绍' },
+	tabVersions: { id: 'gecl.curseforge.project.tab-versions', defaultMessage: '版本' },
+	tabGallery: { id: 'gecl.curseforge.project.tab-gallery', defaultMessage: '图片' },
+	descriptionRegion: {
+		id: 'gecl.curseforge.project.description-region',
+		defaultMessage: '模组介绍',
+	},
+	descriptionFailed: {
+		id: 'gecl.curseforge.project.description-failed',
+		defaultMessage: '介绍加载失败',
+	},
+	descriptionEmpty: { id: 'gecl.curseforge.project.description-empty', defaultMessage: '暂无介绍' },
+	openWebsite: { id: 'gecl.curseforge.project.open-website', defaultMessage: '前往官网' },
+	sourceCode: { id: 'gecl.curseforge.project.source-code', defaultMessage: '源代码' },
+	wiki: { id: 'gecl.curseforge.project.wiki', defaultMessage: '帮助文档' },
+	galleryRegion: { id: 'gecl.curseforge.project.gallery-region', defaultMessage: '项目图片' },
+	galleryEmpty: {
+		id: 'gecl.curseforge.project.gallery-empty',
+		defaultMessage: '作者还没有上传图片。',
+	},
+	versionsRegion: {
+		id: 'gecl.curseforge.project.versions-region',
+		defaultMessage: 'CurseForge 版本列表',
+	},
+	installTo: { id: 'gecl.curseforge.project.install-to', defaultMessage: '安装到' },
+	browseOnly: { id: 'gecl.curseforge.project.browse-only', defaultMessage: '仅浏览版本' },
+	gameVersion: { id: 'gecl.curseforge.project.game-version', defaultMessage: '游戏版本' },
+	filterGameVersion: {
+		id: 'gecl.curseforge.project.filter-game-version',
+		defaultMessage: '筛选游戏版本',
+	},
+	allVersions: { id: 'gecl.curseforge.project.all-versions', defaultMessage: '全部版本' },
+	loader: { id: 'gecl.curseforge.project.loader', defaultMessage: '加载器' },
+	allLoaders: { id: 'gecl.curseforge.project.all-loaders', defaultMessage: '全部' },
+	instancesFailed: {
+		id: 'gecl.curseforge.project.instances-failed',
+		defaultMessage: '读取游戏列表失败，',
+	},
+	noFiles: {
+		id: 'gecl.curseforge.project.no-files',
+		defaultMessage: '没有适用于当前游戏版本和加载器的文件。',
+	},
+	fileVersion: { id: 'gecl.curseforge.project.file-version', defaultMessage: '文件版本' },
+	supportedVersions: {
+		id: 'gecl.curseforge.project.supported-versions',
+		defaultMessage: '支持版本',
+	},
+	downloadCount: { id: 'gecl.curseforge.project.download-count', defaultMessage: '下载量' },
+	actions: { id: 'gecl.curseforge.project.actions', defaultMessage: '操作' },
+	release: { id: 'gecl.curseforge.project.release', defaultMessage: '正式版' },
+	beta: { id: 'gecl.curseforge.project.beta', defaultMessage: '测试版' },
+	alpha: { id: 'gecl.curseforge.project.alpha', defaultMessage: '预览版' },
+	cancelling: { id: 'gecl.curseforge.project.cancelling', defaultMessage: '正在取消并还原…' },
+	cancelled: { id: 'gecl.curseforge.project.cancelled', defaultMessage: '已取消' },
+	cancel: { id: 'gecl.curseforge.project.cancel', defaultMessage: '取消' },
+	viewInstalled: { id: 'gecl.curseforge.project.view-installed', defaultMessage: '查看已安装内容' },
+	listSeparator: { id: 'gecl.curseforge.project.list-separator', defaultMessage: '、' },
+})
 const route = useRoute()
 const router = useRouter()
 const client = useQueryClient()
@@ -151,7 +238,7 @@ async function openMcmod() {
 			}))
 		if (signal?.aborted || id.value !== Number(target.id)) return
 		if (!entry) {
-			error.value = '未找到对应的 MC 百科条目'
+			error.value = formatMessage(messages.mcmodNotFound)
 			return
 		}
 		mcmodEntry.value = entry
@@ -208,18 +295,22 @@ const back = computed(() =>
 			: '/browse/mod',
 )
 function date(value: string) {
-	return new Date(value).toLocaleDateString('zh-CN')
+	return new Date(value).toLocaleDateString(locale.value)
 }
 </script>
 <template>
 	<div class="flex flex-col gap-4 p-6">
 		<div>
-			<Button @click="router.push(back)"><ArrowLeftIcon /> 返回</Button>
+			<Button @click="router.push(back)"
+				><ArrowLeftIcon /> {{ formatMessage(messages.back) }}</Button
+			>
 		</div>
 		<div v-if="projectQuery.isPending.value" role="status"><LoadingIndicator /></div>
 		<div v-else-if="projectQuery.error.value" role="alert" class="flex items-center gap-3">
-			<span class="text-red">无法读取 CurseForge 项目：{{ message(projectQuery.error.value) }}</span
-			><Button @click="projectQuery.refetch()">重试</Button>
+			<span class="text-red">{{
+				formatMessage(messages.loadFailed, { error: message(projectQuery.error.value) })
+			}}</span
+			><Button @click="projectQuery.refetch()">{{ formatMessage(messages.retry) }}</Button>
 		</div>
 		<template v-else-if="project">
 			<header
@@ -238,24 +329,33 @@ function date(value: string) {
 						<span>CurseForge</span
 						><span class="flex items-center gap-1"
 							><DownloadIcon class="size-4" />{{
-								project.downloadCount.toLocaleString('zh-CN')
-							}}
-							次下载</span
-						><span>更新于 {{ date(project.dateModified) }}</span>
+								formatMessage(messages.downloads, {
+									count: project.downloadCount.toLocaleString(locale),
+								})
+							}}</span
+						><span>{{
+							formatMessage(messages.updated, { date: date(project.dateModified) })
+						}}</span>
 					</div>
 					<p class="mb-0 mt-2">{{ project.summary }}</p>
 				</div>
 				<div class="flex flex-wrap gap-2">
 					<Button type="colored" color="brand" :disabled="busy" @click="installAutomatically">{{
-						instanceId ? '安装' : '添加到游戏版本'
+						formatMessage(instanceId ? messages.install : messages.addToInstance)
 					}}</Button>
-					<Button aria-label="MC 百科" :loading="mcmodOpening" @click="openMcmod"
-						>{{ mcmodOpening ? '查找中…' : 'MC 百科' }} <ExternalIcon /></Button
-					><Button @click="openUrl(project.links.websiteUrl)">官网 <ExternalIcon /></Button>
+					<Button
+						:aria-label="formatMessage(messages.mcmod)"
+						:loading="mcmodOpening"
+						@click="openMcmod"
+						>{{ formatMessage(mcmodOpening ? messages.mcmodSearching : messages.mcmod) }}
+						<ExternalIcon /></Button
+					><Button @click="openUrl(project.links.websiteUrl)"
+						>{{ formatMessage(messages.website) }} <ExternalIcon
+					/></Button>
 				</div>
 			</header>
 			<div class="flex flex-wrap items-center gap-3">
-				<span class="text-sm text-secondary">作者</span
+				<span class="text-sm text-secondary">{{ formatMessage(messages.authors) }}</span
 				><a
 					v-for="author in project.authors"
 					:key="author.id"
@@ -272,12 +372,12 @@ function date(value: string) {
 				>
 			</div>
 			<p v-if="error" role="alert" class="m-0 text-red">{{ error }}</p>
-			<nav aria-label="CurseForge 项目页面" class="flex gap-2">
+			<nav :aria-label="formatMessage(messages.pageNavigation)" class="flex gap-2">
 				<Button
 					v-for="item in [
-						['description', '介绍'],
-						['versions', '版本'],
-						['gallery', '图片'],
+						['description', formatMessage(messages.tabDescription)],
+						['versions', formatMessage(messages.tabVersions)],
+						['gallery', formatMessage(messages.tabGallery)],
 					]"
 					:key="item[0]"
 					:type="tab === item[0] ? 'colored' : 'outlined'"
@@ -287,25 +387,37 @@ function date(value: string) {
 					>{{ item[1] }}</Button
 				>
 			</nav>
-			<section v-if="tab === 'description'" aria-label="模组介绍" class="max-w-full">
+			<section
+				v-if="tab === 'description'"
+				:aria-label="formatMessage(messages.descriptionRegion)"
+				class="max-w-full"
+			>
 				<div v-if="description.isPending.value" role="status"><LoadingIndicator /></div>
 				<ProjectPageDescription v-else-if="descriptionHtml" :description="descriptionHtml" />
 				<div v-else class="flex flex-wrap items-center gap-3" role="status">
-					<span>{{ description.error.value ? '介绍加载失败' : '暂无介绍' }}</span>
-					<Button v-if="description.error.value" @click="description.refetch()">重试</Button>
-					<Button @click="openUrl(project.links.websiteUrl)">前往官网 <ExternalIcon /></Button>
+					<span>{{
+						formatMessage(
+							description.error.value ? messages.descriptionFailed : messages.descriptionEmpty,
+						)
+					}}</span>
+					<Button v-if="description.error.value" @click="description.refetch()">{{
+						formatMessage(messages.retry)
+					}}</Button>
+					<Button @click="openUrl(project.links.websiteUrl)"
+						>{{ formatMessage(messages.openWebsite) }} <ExternalIcon
+					/></Button>
 				</div>
 				<div v-if="project.links.sourceUrl || project.links.wikiUrl" class="flex gap-2 mt-4">
 					<Button v-if="project.links.sourceUrl" @click="openUrl(project.links.sourceUrl!)"
-						>源代码 <ExternalIcon /></Button
+						>{{ formatMessage(messages.sourceCode) }} <ExternalIcon /></Button
 					><Button v-if="project.links.wikiUrl" @click="openUrl(project.links.wikiUrl!)"
-						>帮助文档 <ExternalIcon
+						>{{ formatMessage(messages.wiki) }} <ExternalIcon
 					/></Button>
 				</div>
 			</section>
 			<section
 				v-else-if="tab === 'gallery'"
-				aria-label="项目图片"
+				:aria-label="formatMessage(messages.galleryRegion)"
 				class="grid grid-cols-1 gap-4 lg:grid-cols-2"
 			>
 				<figure v-for="image in project.screenshots" :key="image.url" class="m-0">
@@ -318,29 +430,36 @@ function date(value: string) {
 					/></a>
 					<figcaption class="mt-2 text-sm text-secondary">{{ image.title }}</figcaption>
 				</figure>
-				<p v-if="!project.screenshots.length">作者还没有上传图片。</p>
+				<p v-if="!project.screenshots.length">{{ formatMessage(messages.galleryEmpty) }}</p>
 			</section>
-			<section v-else aria-label="CurseForge 版本列表" class="flex flex-col gap-3">
+			<section
+				v-else
+				:aria-label="formatMessage(messages.versionsRegion)"
+				class="flex flex-col gap-3"
+			>
 				<div class="flex flex-wrap items-center gap-3">
 					<label class="flex items-center gap-2"
-						>安装到<select v-model="instanceId" class="cf-select" :disabled="busy">
-							<option value="">仅浏览版本</option>
+						>{{ formatMessage(messages.installTo)
+						}}<select v-model="instanceId" class="cf-select" :disabled="busy">
+							<option value="">{{ formatMessage(messages.browseOnly) }}</option>
 							<option v-for="game in availableInstances" :key="game.id" :value="game.id">
 								{{ game.name }} · {{ game.game_version }} / {{ game.loader }}
 							</option>
 						</select></label
 					>
 					<label class="flex items-center gap-2"
-						>游戏版本<input
+						>{{ formatMessage(messages.gameVersion)
+						}}<input
 							v-model.trim="gameVersion"
-							aria-label="筛选游戏版本"
+							:aria-label="formatMessage(messages.filterGameVersion)"
 							class="cf-input"
-							placeholder="全部版本"
+							:placeholder="formatMessage(messages.allVersions)"
 							:disabled="!!instance || busy"
 					/></label>
 					<label class="flex items-center gap-2"
-						>加载器<select v-model="loader" class="cf-select" :disabled="!!instance || busy">
-							<option value="">全部</option>
+						>{{ formatMessage(messages.loader)
+						}}<select v-model="loader" class="cf-select" :disabled="!!instance || busy">
+							<option value="">{{ formatMessage(messages.allLoaders) }}</option>
 							<option value="forge">Forge</option>
 							<option value="neoforge">NeoForge</option>
 							<option value="fabric">Fabric</option>
@@ -349,24 +468,25 @@ function date(value: string) {
 					>
 				</div>
 				<p v-if="instances.error.value" role="alert" class="text-red">
-					读取游戏列表失败，<button class="text-brand underline" @click="instances.refetch()">
-						重试
+					{{ formatMessage(messages.instancesFailed)
+					}}<button class="text-brand underline" @click="instances.refetch()">
+						{{ formatMessage(messages.retry) }}
 					</button>
 				</p>
 				<div v-if="filesQuery.isPending.value" role="status"><LoadingIndicator /></div>
 				<div v-else-if="filesQuery.error.value" role="alert" class="flex gap-2">
 					<span class="text-red">{{ message(filesQuery.error.value) }}</span
-					><Button @click="filesQuery.refetch()">重试</Button>
+					><Button @click="filesQuery.refetch()">{{ formatMessage(messages.retry) }}</Button>
 				</div>
-				<p v-else-if="!files.length">没有适用于当前游戏版本和加载器的文件。</p>
+				<p v-else-if="!files.length">{{ formatMessage(messages.noFiles) }}</p>
 				<div v-else class="overflow-x-auto">
 					<table class="w-full text-left border-collapse">
 						<thead>
 							<tr class="bg-surface-2">
-								<th class="p-3">文件版本</th>
-								<th class="p-3">支持版本</th>
-								<th class="p-3">下载量</th>
-								<th class="p-3">操作</th>
+								<th class="p-3">{{ formatMessage(messages.fileVersion) }}</th>
+								<th class="p-3">{{ formatMessage(messages.supportedVersions) }}</th>
+								<th class="p-3">{{ formatMessage(messages.downloadCount) }}</th>
+								<th class="p-3">{{ formatMessage(messages.actions) }}</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -380,23 +500,27 @@ function date(value: string) {
 									<div class="text-sm text-secondary">
 										{{ date(file.fileDate) }} · {{ (file.fileLength / 1024).toFixed(1) }} KB ·
 										{{
-											file.releaseType === 1
-												? '正式版'
-												: file.releaseType === 2
-													? '测试版'
-													: '预览版'
+											formatMessage(
+												file.releaseType === 1
+													? messages.release
+													: file.releaseType === 2
+														? messages.beta
+														: messages.alpha,
+											)
 										}}
 									</div>
 								</td>
-								<td class="p-3 text-sm">{{ file.gameVersions.join('、') }}</td>
-								<td class="p-3 tabular-nums">{{ file.downloadCount.toLocaleString('zh-CN') }}</td>
+								<td class="p-3 text-sm">
+									{{ file.gameVersions.join(formatMessage(messages.listSeparator)) }}
+								</td>
+								<td class="p-3 tabular-nums">{{ file.downloadCount.toLocaleString(locale) }}</td>
 								<td class="p-3">
 									<Button
 										type="colored"
 										color="brand"
 										:disabled="busy || !compatible(file)"
 										@click="installFile(file)"
-										><DownloadIcon />安装</Button
+										><DownloadIcon />{{ formatMessage(messages.install) }}</Button
 									>
 								</td>
 							</tr>
@@ -418,9 +542,9 @@ function date(value: string) {
 								currentTask.status === 'failed'
 									? currentTask.error
 									: currentTask.status === 'canceling'
-										? '正在取消并还原…'
+										? formatMessage(messages.cancelling)
 										: currentTask.status === 'canceled'
-											? '已取消'
+											? formatMessage(messages.cancelled)
 											: currentTask.progress.phase
 							}}
 							· {{ currentTask.progress.name }}</span
@@ -428,7 +552,7 @@ function date(value: string) {
 							v-if="currentTask.status === 'running'"
 							size="sm"
 							@click="stopDownload(currentTask)"
-							>取消</Button
+							>{{ formatMessage(messages.cancel) }}</Button
 						>
 					</div>
 					<ProgressBar
@@ -442,7 +566,7 @@ function date(value: string) {
 					/><Button
 						v-if="currentTask.status === 'finished'"
 						@click="router.push(`/instance/${encodeURIComponent(instanceId)}`)"
-						>查看已安装内容</Button
+						>{{ formatMessage(messages.viewInstalled) }}</Button
 					>
 				</div>
 			</section>

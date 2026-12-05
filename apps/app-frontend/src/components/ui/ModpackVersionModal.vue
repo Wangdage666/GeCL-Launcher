@@ -1,12 +1,20 @@
 <script setup>
 import { CheckIcon } from '@modrinth/assets'
-import { Badge, IconButton } from '@modrinth/ui'
+import { Badge, defineMessages, IconButton, useVIntl } from '@modrinth/ui'
 import { computed, ref } from 'vue'
 
 import { SwapIcon } from '@/assets/icons/index.js'
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'
 import { update_managed_modrinth_version } from '@/helpers/instance'
 import { releaseColor } from '@/helpers/utils'
+
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	header: { id: 'gecl.modpack-version.header', defaultMessage: '更改整合包版本' },
+	name: { id: 'gecl.modpack-version.name', defaultMessage: '名称' },
+	supports: { id: 'gecl.modpack-version.supports', defaultMessage: '支持版本' },
+	switch: { id: 'gecl.modpack-version.switch', defaultMessage: '切换版本' },
+})
 
 const props = defineProps({
 	versions: {
@@ -55,7 +63,7 @@ const onHide = () => {
 	<ModalWrapper
 		ref="modpackVersionModal"
 		class="modpack-version-modal"
-		header="更改整合包版本"
+		:header="formatMessage(messages.header)"
 		:on-hide="onHide"
 	>
 		<div class="modal-body">
@@ -63,8 +71,8 @@ const onHide = () => {
 				<div class="table">
 					<div class="table-row with-columns table-head">
 						<div class="table-cell table-text download-cell" />
-						<div class="name-cell table-cell table-text">名称</div>
-						<div class="table-cell table-text">支持版本</div>
+						<div class="name-cell table-cell table-text">{{ formatMessage(messages.name) }}</div>
+						<div class="table-cell table-text">{{ formatMessage(messages.supports) }}</div>
 					</div>
 					<div class="scrollable">
 						<div
@@ -77,7 +85,7 @@ const onHide = () => {
 								<IconButton
 									:type="version.id === installedVersion ? 'base' : 'colored'"
 									:color="version.id === installedVersion ? undefined : 'brand'"
-									label="切换版本"
+									:label="formatMessage(messages.switch)"
 									:disabled="inProgress || installing || version.id === installedVersion"
 									@click.stop="() => switchVersion(version.id)"
 								>

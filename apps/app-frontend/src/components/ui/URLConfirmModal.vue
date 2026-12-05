@@ -1,5 +1,12 @@
 <script setup>
-import { Button, injectNotificationManager, ProjectCard } from '@modrinth/ui'
+import {
+	Button,
+	defineMessages,
+	injectNotificationManager,
+	IntlFormatted,
+	ProjectCard,
+	useVIntl,
+} from '@modrinth/ui'
 import { ref } from 'vue'
 
 import ModalWrapper from '@/components/ui/modal/ModalWrapper.vue'
@@ -7,6 +14,14 @@ import { get_project_v3, get_version } from '@/helpers/cache.js'
 import { injectContentInstall } from '@/providers/content-install'
 
 const { handleError } = injectNotificationManager()
+const { formatMessage } = useVIntl()
+const messages = defineMessages({
+	installing: {
+		id: 'gecl.url-install.installing',
+		defaultMessage: '正在安装 <code>{version}</code> 来源：Modrinth',
+	},
+	install: { id: 'gecl.url-install.install', defaultMessage: '安装' },
+})
 const { install: installVersion } = injectContentInstall()
 
 const confirmModal = ref(null)
@@ -64,10 +79,18 @@ async function install() {
 			/>
 			<div class="button-row">
 				<div class="markdown-body">
-					<p> 正在安装 <code>{{ version.id }}</code> 来源：Modrinth </p>
+					<p>
+						<IntlFormatted :message-id="messages.installing" :values="{ version: version.id }">
+							<template #code="{ children }"
+								><code><component :is="() => children" /></code
+							></template>
+						</IntlFormatted>
+					</p>
 				</div>
 				<div class="button-group">
-					<Button type="colored" color="brand" @click="install">安装</Button>
+					<Button type="colored" color="brand" @click="install">{{
+						formatMessage(messages.install)
+					}}</Button>
 				</div>
 			</div>
 		</div>

@@ -32,6 +32,7 @@ import TagTagItem from '../base/TagTagItem.vue'
 import EnvironmentTags from '../project/EnvironmentTags.vue'
 import VersionChannelTag from './VersionChannelTag.vue'
 import VersionDependencyItem from './VersionDependencyItem.vue'
+import { geclUiMessages } from '../../utils/gecl-messages'
 
 const { formatMessage } = useVIntl()
 
@@ -202,7 +203,7 @@ const contentTableColumns = computed(() => {
 		},
 		{
 			key: 'name',
-			label: formatMessage(defineMessage({ id: 'version.content.name', defaultMessage: "名称" })),
+			label: formatMessage(defineMessage({ id: 'version.content.name', defaultMessage: '名称' })),
 		},
 	]
 	if (
@@ -284,7 +285,7 @@ const messages = defineMessages({
 	},
 	noModpackLoader: {
 		id: 'version.section.no-modpack-mod-loader',
-		defaultMessage: "无模组加载器",
+		defaultMessage: '无模组加载器',
 	},
 	changes: {
 		id: 'version.section.changes',
@@ -362,7 +363,9 @@ const authorLink = computed(() =>
 				<div
 					v-if="(author && authorLink) || loadingAuthor"
 					class="flex items-center gap-1 text-secondary"
-				> 上传者： <AutoLink
+				>
+					{{ formatMessage(geclUiMessages.uploader) }}
+					<AutoLink
 						v-if="author && authorLink"
 						:to="authorLink"
 						class="flex items-center gap-1 hover:underline"

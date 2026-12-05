@@ -154,6 +154,8 @@ watch(
 )
 
 const messages = defineMessages({
+	detectJava: { id: 'gecl.instance.java.detect', defaultMessage: '自动检测' },
+	browseJava: { id: 'gecl.instance.java.browse', defaultMessage: '浏览' },
 	defaultSettingsDescription: {
 		id: 'instance.settings.tabs.java.default-settings-description',
 		defaultMessage:
@@ -315,9 +317,11 @@ const messages = defineMessages({
 							</div>
 							<div class="flex gap-2">
 								<Button :disabled="!overrideJavaInstall" @click="handleDetectJava">
-									<SearchIcon /> 自动检测 </Button>
+									<SearchIcon /> {{ formatMessage(messages.detectJava) }}
+								</Button>
 								<Button :disabled="!overrideJavaInstall" @click="handleBrowseJava">
-									<FolderSearchIcon /> 浏览 </Button>
+									<FolderSearchIcon /> {{ formatMessage(messages.browseJava) }}
+								</Button>
 							</div>
 						</div>
 					</div>

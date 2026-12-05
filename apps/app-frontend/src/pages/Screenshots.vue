@@ -15,7 +15,7 @@ const messages = defineMessages({
 const breadcrumb = useRootBreadcrumb({
 	slot: 'root',
 	id: 'screenshots',
-	label: formatMessage(messages.screenshots),
+	label: () => formatMessage(messages.screenshots),
 	to: '/screenshots',
 	visual: { type: 'icon', component: ImageIcon },
 })

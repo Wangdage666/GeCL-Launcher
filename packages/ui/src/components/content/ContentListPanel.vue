@@ -6,6 +6,10 @@ import { computed, ref } from 'vue'
 import Checkbox from '../base/Checkbox.vue'
 import type { ContentItem } from './ContentListItem.vue'
 import ContentListItem from './ContentListItem.vue'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
+
+const { formatMessage } = useVIntl()
 
 const props = withDefaults(
 	defineProps<{
@@ -59,7 +63,9 @@ const paginatedItems = computed(() =>
 				@update:model-value="setSelected"
 			/>
 			<slot name="headers">
-				<div class="flex items-center gap-2 cursor-pointer" @click="updateSort('Name')"> 名称 <DropdownIcon
+				<div class="flex items-center gap-2 cursor-pointer" @click="updateSort('Name')">
+					{{ formatMessage(geclUiMessages.name) }}
+					<DropdownIcon
 						v-if="sortColumn === 'Name'"
 						class="transition-all transform"
 						:class="{ 'rotate-180': sortAscending }"

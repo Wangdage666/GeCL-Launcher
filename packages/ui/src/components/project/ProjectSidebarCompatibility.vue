@@ -20,7 +20,9 @@
 			</h3>
 			<div class="flex flex-wrap gap-1">
 				<template v-if="noModpackLoader">
-					<TagItem class="border !border-solid border-surface-5 hover:no-underline"> 无模组加载器 </TagItem>
+					<TagItem class="border !border-solid border-surface-5 hover:no-underline">
+						{{ formatMessage(geclUiMessages.noLoader) }}
+					</TagItem>
 				</template>
 				<template v-else>
 					<TagItem
@@ -85,7 +87,9 @@
 						project.server_side !== 'unknown'
 					"
 				>
-					<MonitorSmartphoneIcon aria-hidden="true" /> 客户端与服务端 </TagItem>
+					<MonitorSmartphoneIcon aria-hidden="true" />
+					{{ formatMessage(geclUiMessages.clientAndServer) }}
+				</TagItem>
 			</div>
 		</section>
 	</div>
@@ -107,6 +111,7 @@ import { useRouter } from 'vue-router'
 
 import { useVIntl } from '../../composables/i18n'
 import EnvironmentTags from './EnvironmentTags.vue'
+import { geclUiMessages } from '../../utils/gecl-messages'
 
 const { formatMessage } = useVIntl()
 // TODO: anything in this component that uses the router will not work in the app. and this component is used in the app.

@@ -12,7 +12,7 @@
 				</div>
 			</template>
 			<template v-else-if="isEmpty">
-				<span class="text-red"> 项目没有成员，数据可能异常。 </span>
+				<span class="text-red"> {{ formatMessage(geclUiMessages.noMembers) }} </span>
 			</template>
 			<template v-else>
 				<template v-if="organization">
@@ -67,6 +67,7 @@ import { computed } from 'vue'
 import { defineMessages, useVIntl } from '../../composables/i18n'
 import AutoLink from '../base/AutoLink.vue'
 import Avatar from '../base/Avatar.vue'
+import { geclUiMessages } from '../../utils/gecl-messages'
 
 const { formatMessage } = useVIntl()
 

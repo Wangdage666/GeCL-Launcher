@@ -71,7 +71,10 @@ import { DropdownIcon } from '@modrinth/assets'
 import { computed, ref, watch } from 'vue'
 
 import { dismissTooltip } from '../../providers/tooltip'
+import { useVIntl } from '#ui/composables/i18n'
+import { geclUiMessages } from '#ui/utils/gecl-messages'
 
+const { formatMessage } = useVIntl()
 const props = defineProps({
 	options: {
 		type: Array,
@@ -124,7 +127,11 @@ const dropdown = ref(null)
 const optionElements = ref(null)
 
 const selectedOption = computed(() => {
-	return getOptionLabel(selectedValue.value) ?? props.placeholder ?? "选择选项"
+	return (
+		getOptionLabel(selectedValue.value) ??
+		props.placeholder ??
+		formatMessage(geclUiMessages.selectOption)
+	)
 })
 
 const radioValue = computed({

@@ -13,7 +13,9 @@
 			<span
 				class="flex items-center justify-center gap-1.5 text-base font-medium leading-6 text-primary"
 			>
-				<UnfoldHorizontalIcon class="size-5 shrink-0" /> 拖动以旋转 </span>
+				<UnfoldHorizontalIcon class="size-5 shrink-0" />
+				{{ formatMessage(geclUiMessages.dragToRotate) }}
+			</span>
 		</div>
 		<div
 			v-if="$slots.subtitle"
@@ -93,7 +95,7 @@
 		</TresCanvas>
 
 		<div v-if="showLoading" class="absolute inset-0 flex items-center justify-center">
-			<div class="text-primary">正在加载…</div>
+			<div class="text-primary">{{ formatMessage(commonMessages.loadingLabel) }}</div>
 		</div>
 	</div>
 </template>
@@ -130,7 +132,11 @@ import {
 
 import { useDynamicFontSize } from '../../composables'
 import { createRadialSpotlightShader, syncDamageFlashShader } from './skin-preview-shader'
+import { useVIntl } from '../../composables/i18n'
+import { commonMessages } from '../../utils/common-messages'
+import { geclUiMessages } from '../../utils/gecl-messages'
 
+const { formatMessage } = useVIntl()
 const props = withDefaults(
 	defineProps<{
 		textureSrc: string

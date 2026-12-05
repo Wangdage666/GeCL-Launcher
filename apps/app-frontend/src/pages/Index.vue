@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { PlayIcon, PlusIcon } from '@modrinth/assets'
-import { Admonition, Button, ContextMenu, defineMessages, injectNotificationManager, useVIntl } from '@modrinth/ui'
+import {
+	Admonition,
+	Button,
+	ContextMenu,
+	defineMessages,
+	injectNotificationManager,
+	useVIntl,
+} from '@modrinth/ui'
 import { useQuery } from '@tanstack/vue-query'
 import dayjs from 'dayjs'
 import { computed, inject, ref } from 'vue'
@@ -29,6 +36,9 @@ onBeforeRouteLeave(() => {
 })
 
 const messages = defineMessages({
+	loadFailed: { id: 'gecl.sidebar.load-failed', defaultMessage: '读取游戏列表失败' },
+	retry: { id: 'gecl.sidebar.retry', defaultMessage: '重试' },
+	loading: { id: 'gecl.home.loading', defaultMessage: '正在读取游戏版本…' },
 	home: {
 		id: 'app.navigation.home',
 		defaultMessage: 'Home',
@@ -46,7 +56,7 @@ const messages = defineMessages({
 useRootBreadcrumb({
 	slot: 'root',
 	id: 'home',
-	label: formatMessage(messages.home),
+	label: () => formatMessage(messages.home),
 	to: '/',
 	visual: { type: 'icon', component: PlayIcon },
 })
@@ -83,9 +93,19 @@ function openPageContextMenu(event: MouseEvent) {
 </script>
 
 <template>
-	<Admonition v-if="instancesQuery.isError.value" type="critical" header="读取游戏列表失败" class="m-6"><Button @click="instancesQuery.refetch()">重试</Button></Admonition>
-    <p v-else-if="instancesQuery.isPending.value" class="m-6 text-secondary">正在读取游戏版本…</p>
-    <WelcomeScreen v-else-if="instances.length === 0" />
+	<Admonition
+		v-if="instancesQuery.isError.value"
+		type="critical"
+		:header="formatMessage(messages.loadFailed)"
+		class="m-6"
+		><Button @click="instancesQuery.refetch()">{{
+			formatMessage(messages.retry)
+		}}</Button></Admonition
+	>
+	<p v-else-if="instancesQuery.isPending.value" class="m-6 text-secondary">
+		{{ formatMessage(messages.loading) }}
+	</p>
+	<WelcomeScreen v-else-if="instances.length === 0" />
 	<div
 		v-else
 		data-library-page-background
