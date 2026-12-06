@@ -13,10 +13,12 @@ import {
 	useVIntl,
 } from '@modrinth/ui'
 import { save } from '@tauri-apps/plugin-dialog'
-import { ref, shallowRef } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 
 import { PackageIcon } from '@/assets/icons'
 import ArtworkPicker from '@/features/gecl/artwork-picker.vue'
+import ClientPackMods from '@/features/gecl/server/client-pack-mods.vue'
+import { isLocalServer } from '@/features/gecl/server/store'
 import { export_instance_mrpack, get_pack_export_candidates } from '@/helpers/instance'
 import { highlightInFolder } from '@/helpers/utils'
 
@@ -26,6 +28,7 @@ const { formatMessage } = useVIntl()
 
 const messages = defineMessages({
 	modrinthModpack: { id: 'gecl.export.modrinth-modpack', defaultMessage: 'Modrinth 整合包' },
+	clientPackName: { id: 'gecl.export.client-pack-name', defaultMessage: '{name} 客户端' },
 	header: { id: 'app.export-modal.header', defaultMessage: 'Export modpack' },
 	modpackNameLabel: { id: 'app.export-modal.modpack-name-label', defaultMessage: 'Modpack name' },
 	modpackNamePlaceholder: {
@@ -72,7 +75,8 @@ defineExpose({
 
 const exportIcon = ref(props.instance.icon_path ?? null)
 const exportModal = ref(null)
-const nameInput = ref(props.instance.name)
+const localServer = computed(() => isLocalServer(props.instance.id))
+const nameInput = ref(defaultPackName())
 const exportDescription = ref('')
 const versionInput = ref('1.0.0')
 const files = shallowRef([])
@@ -82,6 +86,25 @@ const fileTreeKey = ref(0)
 const filesLoadId = ref(0)
 const directoryEntries = new Map()
 const currentDirectory = ref('')
+
+function defaultPackName() {
+	return isLocalServer(props.instance.id)
+		? formatMessage(messages.clientPackName, { name: props.instance.name })
+		: props.instance.name
+}
+
+/** Leaves a mod out of (or puts it back into) the pack; exclusions override folder selections. */
+function setPacked(path, packed) {
+	const excluded = excludedFilePaths.value.filter((item) => item !== path)
+	excludedFilePaths.value = packed ? excluded : [...excluded, path]
+	if (!packed) includedFilePaths.value = includedFilePaths.value.filter((item) => item !== path)
+	else if (!includedFilePaths.value.some((item) => item === path || path.startsWith(`${item}/`)))
+		includedFilePaths.value = [...includedFilePaths.value, path]
+}
+
+function excludeServerOnlyMods(paths) {
+	for (const path of paths) setPacked(path, false)
+}
 
 async function initFiles() {
 	const loadId = ++filesLoadId.value
@@ -143,7 +166,7 @@ const exportPack = async () => {
 
 function resetExportState() {
 	exportIcon.value = props.instance.icon_path ?? null
-	nameInput.value = props.instance.name
+	nameInput.value = defaultPackName()
 	exportDescription.value = ''
 	versionInput.value = '1.0.0'
 	files.value = []
@@ -232,6 +255,14 @@ function normalizeExportPath(path) {
 					wrapper-class="w-full"
 				/>
 			</div>
+			<ClientPackMods
+				v-if="localServer"
+				:key="`client-pack-${fileTreeKey}`"
+				:instance-id="instance.id"
+				:excluded-paths="excludedFilePaths"
+				@detected="excludeServerOnlyMods"
+				@toggle="setPacked"
+			/>
 			<FileTreeSelect
 				:key="fileTreeKey"
 				v-model="includedFilePaths"

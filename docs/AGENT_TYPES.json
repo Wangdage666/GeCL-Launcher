@@ -63,14 +63,14 @@
   "UpdateState": [
     {
       "source": "apps/app/src/api/gecl.rs",
-      "sourceLine": 317,
+      "sourceLine": 319,
       "declaration": "struct UpdateState {\n    latest: Option<app_update::UpdateInfo>,\n    downloaded: Option<(PathBuf, String)>,\n    cancelled: Option<Arc<AtomicBool>>,\n}"
     }
   ],
   "ServerConsoleSnapshot": [
     {
       "source": "apps/app/src/api/gecl.rs",
-      "sourceLine": 456,
+      "sourceLine": 458,
       "declaration": "#[serde(rename_all = \"camelCase\")]\nstruct ServerConsoleSnapshot {\n    lines: Vec<local_server::LogLine>,\n    install: Option<local_server::InstallState>,\n}"
     }
   ],
@@ -1132,7 +1132,7 @@
     },
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 31,
+      "sourceLine": 33,
       "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct LocalServer {\n    pub instance_id: String,\n    pub installed: bool,\n    pub eula_accepted: bool,\n    pub running: bool,\n    pub port: u16,\n}"
     }
   ],
@@ -2827,49 +2827,56 @@
   "LogLine": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 41,
+      "sourceLine": 43,
       "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct LogLine {\n    pub text: String,\n    pub error: bool,\n}"
     }
   ],
   "ServerEvent": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 48,
+      "sourceLine": 50,
       "declaration": "#[serde(tag = \"type\", rename_all = \"camelCase\")]\npub enum ServerEvent {\n    Line(LogLine),\n    /// A stable install step id, translated by the frontend.\n    Stage {\n        stage: String,\n    },\n    State {\n        running: bool,\n        exit_code: Option<i32>,\n    },\n    /// Bytes of the current install download; `total` is 0 when unknown.\n    Progress {\n        done: u64,\n        total: u64,\n    },\n}"
     }
   ],
   "InstallState": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 68,
+      "sourceLine": 70,
       "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct InstallState {\n    pub stage: String,\n    pub done: u64,\n    pub total: u64,\n    /// Unix milliseconds when the install began.\n    pub started: i64,\n}"
     }
   ],
   "Property": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 77,
+      "sourceLine": 79,
       "declaration": "pub struct Property {\n    pub key: String,\n    pub value: String,\n}"
+    }
+  ],
+  "ModEnvironment": [
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 87,
+      "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct ModEnvironment {\n    /// Path relative to the server folder, e.g. `mods/example.jar`.\n    pub path: String,\n    pub environment: Option<DeclaredEnvironment>,\n}"
     }
   ],
   "Console": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 82,
+      "sourceLine": 97,
       "declaration": "struct Console {\n    lines: VecDeque<LogLine>,\n    events: broadcast::Sender<ServerEvent>,\n    install: Option<InstallState>,\n}"
     }
   ],
   "Running": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 88,
+      "sourceLine": 103,
       "declaration": "struct Running {\n    stdin: tokio::sync::Mutex<ChildStdin>,\n    child: tokio::sync::Mutex<Option<Child>>,\n}"
     }
   ],
   "LaunchTarget": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 273,
+      "sourceLine": 429,
       "declaration": "enum LaunchTarget {\n    Jar(String),\n    ArgsFile(String),\n}"
     }
   ],
@@ -3270,6 +3277,13 @@
       "source": "packages/app-lib/src/state/instances/commands/embedded_content_metadata.rs",
       "sourceLine": 29,
       "declaration": "enum ModMetadataKind {\n    Fabric,\n    Quilt,\n    NeoForge,\n    Forge,\n    LegacyForge,\n}"
+    }
+  ],
+  "DeclaredEnvironment": [
+    {
+      "source": "packages/app-lib/src/state/instances/commands/embedded_content_metadata.rs",
+      "sourceLine": 233,
+      "declaration": "#[serde(rename_all = \"snake_case\")]\npub enum DeclaredEnvironment {\n    /// Loads on both sides; players need it to join.\n    Both,\n    /// Only runs on a dedicated server; players do not need it.\n    ServerOnly,\n    /// Only runs on the client.\n    ClientOnly,\n    /// Runs on both sides, but players can join without it.\n    ClientOptional,\n}"
     }
   ],
   "InstanceMetadata": [

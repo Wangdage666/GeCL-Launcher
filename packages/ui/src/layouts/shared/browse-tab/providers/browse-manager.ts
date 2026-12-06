@@ -99,6 +99,8 @@ export interface BrowseManagerContext {
 	offline?: Ref<boolean>
 
 	filtersMenuOpen?: Ref<boolean>
+	/** When set, a Filters button toggles this; the page shows the filters inline while it is true. */
+	filtersPanelOpen?: Ref<boolean>
 
 	lockedFilterMessages?: MaybeRef<{
 		gameVersion?: string

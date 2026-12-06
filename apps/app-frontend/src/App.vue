@@ -296,6 +296,11 @@ async function randomizeCreationIcon() {
 	}
 }
 
+async function randomServerIcon() {
+	const generated = await creationIconEditorModal.value?.randomizeAndSave()
+	return generated ? { path: generated.iconPath, config: generated.config } : null
+}
+
 function customizeCreationIcon() {
 	creationIconTarget.value = 'creation-flow'
 	creationIconEditorModal.value?.show()
@@ -1509,7 +1514,11 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		v-if="stateInitialized && folderImportVisible"
 		@close="folderImportVisible = false"
 	/>
-	<CreateServerModal v-if="stateInitialized" ref="createServerModal" />
+	<CreateServerModal
+		v-if="stateInitialized"
+		ref="createServerModal"
+		:randomize-icon="randomServerIcon"
+	/>
 	<TooltipDirective />
 	<SplashScreen v-if="!stateFailed" ref="splashScreen" data-tauri-drag-region />
 	<div id="teleports"></div>

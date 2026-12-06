@@ -26,6 +26,9 @@ pub(crate) use self::list_content::{
 };
 
 mod embedded_content_metadata;
+pub(crate) use self::embedded_content_metadata::{
+    DeclaredEnvironment, declared_environment,
+};
 
 mod remove_instance;
 pub(crate) use self::remove_instance::*;

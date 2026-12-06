@@ -254,11 +254,8 @@ const currentTask = computed(() =>
 		.reverse()
 		.find((task) => task.projectId === id.value && task.instanceId === instanceId.value),
 )
-const busy = computed(() =>
-	downloadTasks.value.some(
-		(task) =>
-			task.instanceId === instanceId.value && ['running', 'canceling'].includes(task.status),
-	),
+const busy = computed(
+	() => !!currentTask.value && ['running', 'canceling'].includes(currentTask.value.status),
 )
 async function installAutomatically() {
 	if (busy.value) return

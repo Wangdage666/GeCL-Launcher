@@ -1545,10 +1545,14 @@ const dismissedPhotosensitivityFilterWarning = computed({
 	},
 })
 
+/** Filters open inline above the results so the right sidebar keeps accounts and downloads. */
+const filtersPanelOpen = ref(false)
+
 provideBrowseManager({
 	tags,
 	projectType,
 	...searchState,
+	filtersPanelOpen,
 	effectiveSortTypes: computed(() =>
 		projectType.value === 'mod' && browseSource.value !== 'modrinth'
 			? searchState.effectiveSortTypes.value.filter((type) => type.name !== 'follows')
@@ -1658,6 +1662,9 @@ provideBrowseManager({
 	<div class="flex flex-col gap-2 p-6">
 		<BrowsePageLayout>
 			<template #source-controls>
+				<div v-if="filtersPanelOpen" class="browse-filter-panel mt-2 rounded-2xl bg-bg-raised py-1">
+					<BrowseSidebar />
+				</div>
 				<div
 					v-if="projectType === 'mod'"
 					class="flex flex-wrap items-center gap-2 py-2"
@@ -1712,8 +1719,18 @@ provideBrowseManager({
 			@browse-modpacks="() => {}"
 			@create="handleServerModpackFlowCreate"
 		/>
-		<Teleport v-if="browseRouteActive" to="#sidebar-teleport-target">
-			<BrowseSidebar />
-		</Teleport>
 	</div>
 </template>
+
+<style scoped>
+/* The sidebar component stacks filter groups vertically; lay them out in columns here. */
+.browse-filter-panel > :deep(.flex-col) {
+	display: block;
+	columns: 15rem 4;
+	column-gap: 0.5rem;
+}
+
+.browse-filter-panel > :deep(.flex-col > *) {
+	break-inside: avoid;
+}
+</style>

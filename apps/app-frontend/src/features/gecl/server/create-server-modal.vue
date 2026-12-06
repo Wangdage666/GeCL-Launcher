@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { RefreshCwIcon } from '@modrinth/assets'
 import {
+	Avatar,
 	Button,
 	Combobox,
 	defineMessages,
@@ -10,14 +12,20 @@ import {
 } from '@modrinth/ui'
 import type { GameVersionTag } from '@modrinth/utils'
 import { useQuery } from '@tanstack/vue-query'
+import { convertFileSrc } from '@tauri-apps/api/core'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { get_loader_versions } from '@/helpers/metadata'
 import { get_game_versions } from '@/helpers/tags'
-import type { InstanceLoader, Manifest } from '@/helpers/types'
+import type { InstanceIconConfig, InstanceLoader, Manifest } from '@/helpers/types'
 
 import { createServer, installServer } from './store'
+
+const props = defineProps<{
+	/** Generates and caches a random instance icon, the same way new game versions get one. */
+	randomizeIcon?: () => Promise<{ path: string; config: InstanceIconConfig } | null>
+}>()
 
 const { formatMessage } = useVIntl()
 const { handleError } = injectNotificationManager()
@@ -44,6 +52,8 @@ const messages = defineMessages({
 	cancel: { id: 'gecl.server.create.cancel', defaultMessage: '取消' },
 	create: { id: 'gecl.server.create.create', defaultMessage: '创建' },
 	creating: { id: 'gecl.server.create.creating', defaultMessage: '正在创建…' },
+	icon: { id: 'gecl.server.create.icon', defaultMessage: '图标' },
+	rerollIcon: { id: 'gecl.server.create.reroll-icon', defaultMessage: '换一个' },
 })
 
 const LOADERS: InstanceLoader[] = ['vanilla', 'fabric', 'forge', 'neoforge', 'quilt']
@@ -68,6 +78,15 @@ const loader = ref<InstanceLoader>('vanilla')
 const gameVersion = ref('')
 const loaderVersion = ref('stable')
 const creating = ref(false)
+const icon = ref<{ path: string; config: InstanceIconConfig } | null>(null)
+let iconRequest = 0
+
+async function rollIcon() {
+	if (!props.randomizeIcon) return
+	const request = ++iconRequest
+	const generated = await props.randomizeIcon()
+	if (request === iconRequest && generated) icon.value = generated
+}
 
 const gameVersionsQuery = useQuery({
 	queryKey: ['gecl-server', 'game-versions'],
@@ -145,6 +164,8 @@ async function create() {
 			gameVersion: gameVersion.value,
 			loader: loader.value,
 			loaderVersion: loader.value === 'vanilla' ? null : loaderVersion.value,
+			iconPath: icon.value?.path ?? null,
+			iconConfig: icon.value?.config ?? null,
 		})
 		modal.value?.hide()
 		await router.push(`/instance/${encodeURIComponent(id)}/console`)
@@ -161,6 +182,8 @@ function show() {
 	name.value = formatMessage(messages.defaultName)
 	loader.value = 'vanilla'
 	loaderVersion.value = 'stable'
+	icon.value = null
+	void rollIcon()
 	modal.value?.show()
 }
 
@@ -171,10 +194,25 @@ defineExpose({ show })
 	<NewModal ref="modal" :header="formatMessage(messages.header)" max-width="560px">
 		<div class="flex flex-col gap-4">
 			<p class="m-0 text-secondary">{{ formatMessage(messages.description) }}</p>
-			<label class="flex flex-col gap-2">
-				<span class="font-semibold text-contrast">{{ formatMessage(messages.name) }}</span>
-				<Input v-model="name" :maxlength="64" />
-			</label>
+			<div class="flex items-center gap-4">
+				<div v-if="randomizeIcon" class="flex shrink-0 flex-col items-center gap-1">
+					<Avatar
+						:src="icon ? convertFileSrc(icon.path) : undefined"
+						:alt="formatMessage(messages.icon)"
+						size="64px"
+					/>
+					<Button
+						type="quiet"
+						:disabled="creating"
+						@click="rollIcon"
+						><RefreshCwIcon />{{ formatMessage(messages.rerollIcon) }}</Button
+					>
+				</div>
+				<label class="flex min-w-0 flex-1 flex-col gap-2">
+					<span class="font-semibold text-contrast">{{ formatMessage(messages.name) }}</span>
+					<Input v-model="name" :maxlength="64" />
+				</label>
+			</div>
 			<div class="flex flex-col gap-2">
 				<span class="font-semibold text-contrast">{{ formatMessage(messages.loader) }}</span>
 				<div

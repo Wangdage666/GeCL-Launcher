@@ -3833,9 +3833,6 @@
   "gecl.curseforge.project.wiki": {
     "message": "說明文件"
   },
-  "gecl.curseforge.task.already-running": {
-    "message": "此遊戲版本已有正在安裝的 CurseForge 工作，請等待完成。"
-  },
   "gecl.curseforge.task.cancel": {
     "message": "取消"
   },
@@ -4003,6 +4000,9 @@
   },
   "gecl.error.upstream-help": {
     "message": "查看上游說明"
+  },
+  "gecl.export.client-pack-name": {
+    "message": "{name} 用戶端"
   },
   "gecl.export.modrinth-modpack": {
     "message": "Modrinth 模組包"
@@ -4265,6 +4265,48 @@
   "gecl.server.action.stop": {
     "message": "停止伺服器"
   },
+  "gecl.server.client-pack.client-only": {
+    "message": "僅用戶端"
+  },
+  "gecl.server.client-pack.empty": {
+    "message": "伺服器沒有安裝模組。"
+  },
+  "gecl.server.client-pack.from-declared": {
+    "message": "模組宣告"
+  },
+  "gecl.server.client-pack.from-modrinth": {
+    "message": "Modrinth 資料"
+  },
+  "gecl.server.client-pack.hide": {
+    "message": "收起明細"
+  },
+  "gecl.server.client-pack.loading": {
+    "message": "正在辨識模組…"
+  },
+  "gecl.server.client-pack.note": {
+    "message": "已依 Modrinth 資料和模組自身宣告辨識：僅伺服器端模組預設不打包，玩家需要的模組會一起打包。"
+  },
+  "gecl.server.client-pack.optional": {
+    "message": "玩家可選"
+  },
+  "gecl.server.client-pack.pack": {
+    "message": "打包 {name}"
+  },
+  "gecl.server.client-pack.required": {
+    "message": "玩家需要"
+  },
+  "gecl.server.client-pack.server-only": {
+    "message": "僅伺服器端，不打包"
+  },
+  "gecl.server.client-pack.show": {
+    "message": "查看明細"
+  },
+  "gecl.server.client-pack.title": {
+    "message": "模組執行環境"
+  },
+  "gecl.server.client-pack.unknown": {
+    "message": "無法確定"
+  },
   "gecl.server.console.not-running": {
     "message": "啟動伺服器後才能輸入指令"
   },
@@ -4295,6 +4337,9 @@
   "gecl.server.create.header": {
     "message": "建立伺服器"
   },
+  "gecl.server.create.icon": {
+    "message": "圖示"
+  },
   "gecl.server.create.latest-stable": {
     "message": "最新穩定版（建議）"
   },
@@ -4312,6 +4357,9 @@
   },
   "gecl.server.create.no-versions": {
     "message": "此伺服器端類型沒有適用於所選遊戲版本的版本。"
+  },
+  "gecl.server.create.reroll-icon": {
+    "message": "換一個"
   },
   "gecl.server.create.vanilla": {
     "message": "原版"
@@ -4460,11 +4508,23 @@
   "gecl.server.settings.copy": {
     "message": "複製"
   },
+  "gecl.server.settings.create-icon": {
+    "message": "產生圖示"
+  },
   "gecl.server.settings.gameplay": {
     "message": "遊戲規則"
   },
   "gecl.server.settings.general": {
     "message": "一般"
+  },
+  "gecl.server.settings.icon": {
+    "message": "伺服器圖示"
+  },
+  "gecl.server.settings.icon-note": {
+    "message": "顯示在 gecl 中，同時作為 server-icon.png 顯示在玩家的多人遊戲清單裡，重新啟動伺服器後生效。"
+  },
+  "gecl.server.settings.icon-saved": {
+    "message": "伺服器圖示已更新"
   },
   "gecl.server.settings.key": {
     "message": "鍵"
@@ -4480,6 +4540,9 @@
   },
   "gecl.server.settings.performance": {
     "message": "效能"
+  },
+  "gecl.server.settings.remove-icon": {
+    "message": "移除"
   },
   "gecl.server.settings.remove-property": {
     "message": "刪除屬性"
@@ -4504,6 +4567,9 @@
   },
   "gecl.server.settings.unsaved": {
     "message": "有尚未儲存的變更"
+  },
+  "gecl.server.settings.upload-icon": {
+    "message": "上傳圖片"
   },
   "gecl.server.settings.value": {
     "message": "值"

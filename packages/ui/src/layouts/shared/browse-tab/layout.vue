@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Labrinth } from '@modrinth/api-client'
-import { RotateCounterClockwiseIcon, SearchIcon } from '@modrinth/assets'
+import { FilterIcon, RotateCounterClockwiseIcon, SearchIcon } from '@modrinth/assets'
 import { computed, ref, toValue } from 'vue'
 
 import Admonition from '#ui/components/base/Admonition.vue'
@@ -221,6 +221,17 @@ function getProjectCardTags(result: Labrinth.Search.v3.ResultSearchProject, disp
 				<span class="font-semibold text-primary">{{ formatMessage(messages.viewPrefix) }}</span>
 			</template>
 		</Combobox>
+
+		<Button
+			v-if="ctx.filtersPanelOpen"
+			type="outlined"
+			:color="ctx.filtersPanelOpen.value ? 'brand' : undefined"
+			:aria-expanded="ctx.filtersPanelOpen.value"
+			@click="ctx.filtersPanelOpen.value = !ctx.filtersPanelOpen.value"
+		>
+			<FilterIcon />
+			{{ formatMessage(commonMessages.filtersLabel) }}
+		</Button>
 
 		<div v-if="ctx.filtersMenuOpen && !ctx.filtersMenuOpen.value" class="lg:hidden">
 			<Button @click="ctx.filtersMenuOpen.value = true">

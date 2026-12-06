@@ -35,6 +35,14 @@ pub(crate) async fn install_curseforge_files(
     let mut names = HashSet::new();
     let mut prepared = Vec::new();
     for file in files {
+        // A parallel install may have committed the same dependency first.
+        let hash = sha1(&file.origin.file)?;
+        if existing
+            .iter()
+            .any(|f| f.enabled && f.sha1.eq_ignore_ascii_case(hash))
+        {
+            continue;
+        }
         let target = format!("mods/{}", file.origin.file.file_name);
         if !names.insert(target.to_lowercase()) {
             bail!("多个依赖使用相同文件名，请核对项目");

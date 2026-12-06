@@ -3833,9 +3833,6 @@
   "gecl.curseforge.project.wiki": {
     "message": "Wiki"
   },
-  "gecl.curseforge.task.already-running": {
-    "message": "A CurseForge install is already running for this instance. Wait for it to finish."
-  },
   "gecl.curseforge.task.cancel": {
     "message": "Cancel"
   },
@@ -4003,6 +4000,9 @@
   },
   "gecl.error.upstream-help": {
     "message": "View upstream help"
+  },
+  "gecl.export.client-pack-name": {
+    "message": "{name} Client"
   },
   "gecl.export.modrinth-modpack": {
     "message": "Modrinth modpack"
@@ -4265,6 +4265,48 @@
   "gecl.server.action.stop": {
     "message": "Stop server"
   },
+  "gecl.server.client-pack.client-only": {
+    "message": "Client only"
+  },
+  "gecl.server.client-pack.empty": {
+    "message": "This server has no mods installed."
+  },
+  "gecl.server.client-pack.from-declared": {
+    "message": "Mod declaration"
+  },
+  "gecl.server.client-pack.from-modrinth": {
+    "message": "Modrinth data"
+  },
+  "gecl.server.client-pack.hide": {
+    "message": "Hide details"
+  },
+  "gecl.server.client-pack.loading": {
+    "message": "Detecting mods…"
+  },
+  "gecl.server.client-pack.note": {
+    "message": "Detected from Modrinth data and each mod's own declaration: server-only mods are left out by default, and mods players need are packed."
+  },
+  "gecl.server.client-pack.optional": {
+    "message": "Optional for players"
+  },
+  "gecl.server.client-pack.pack": {
+    "message": "Pack {name}"
+  },
+  "gecl.server.client-pack.required": {
+    "message": "Players need it"
+  },
+  "gecl.server.client-pack.server-only": {
+    "message": "Server only, not packed"
+  },
+  "gecl.server.client-pack.show": {
+    "message": "Show details"
+  },
+  "gecl.server.client-pack.title": {
+    "message": "Mod environments"
+  },
+  "gecl.server.client-pack.unknown": {
+    "message": "Unknown"
+  },
   "gecl.server.console.not-running": {
     "message": "Start the server to send commands"
   },
@@ -4295,6 +4337,9 @@
   "gecl.server.create.header": {
     "message": "Create server"
   },
+  "gecl.server.create.icon": {
+    "message": "Icon"
+  },
   "gecl.server.create.latest-stable": {
     "message": "Latest stable (recommended)"
   },
@@ -4312,6 +4357,9 @@
   },
   "gecl.server.create.no-versions": {
     "message": "This server type has no version for the selected game version."
+  },
+  "gecl.server.create.reroll-icon": {
+    "message": "Shuffle"
   },
   "gecl.server.create.vanilla": {
     "message": "Vanilla"
@@ -4460,11 +4508,23 @@
   "gecl.server.settings.copy": {
     "message": "Copy"
   },
+  "gecl.server.settings.create-icon": {
+    "message": "Create icon"
+  },
   "gecl.server.settings.gameplay": {
     "message": "Gameplay"
   },
   "gecl.server.settings.general": {
     "message": "General"
+  },
+  "gecl.server.settings.icon": {
+    "message": "Server icon"
+  },
+  "gecl.server.settings.icon-note": {
+    "message": "Shown in gecl and, as server-icon.png, in players' multiplayer server list. Takes effect after the server restarts."
+  },
+  "gecl.server.settings.icon-saved": {
+    "message": "Server icon updated"
   },
   "gecl.server.settings.key": {
     "message": "Key"
@@ -4480,6 +4540,9 @@
   },
   "gecl.server.settings.performance": {
     "message": "Performance"
+  },
+  "gecl.server.settings.remove-icon": {
+    "message": "Remove"
   },
   "gecl.server.settings.remove-property": {
     "message": "Remove property"
@@ -4504,6 +4567,9 @@
   },
   "gecl.server.settings.unsaved": {
     "message": "You have unsaved changes"
+  },
+  "gecl.server.settings.upload-icon": {
+    "message": "Upload image"
   },
   "gecl.server.settings.value": {
     "message": "Value"

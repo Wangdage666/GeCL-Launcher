@@ -227,6 +227,113 @@ fn metadata_order(loader: Option<ModLoader>) -> [ModMetadataKind; 5] {
     }
 }
 
+/// Where a mod says it needs to run, as declared inside its own jar.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DeclaredEnvironment {
+    /// Loads on both sides; players need it to join.
+    Both,
+    /// Only runs on a dedicated server; players do not need it.
+    ServerOnly,
+    /// Only runs on the client.
+    ClientOnly,
+    /// Runs on both sides, but players can join without it.
+    ClientOptional,
+}
+
+/// Reads the environment a mod jar declares for `loader`, falling back to any other loader's
+/// metadata in the same jar. `None` when the jar declares nothing usable.
+pub fn declared_environment(
+    path: &Path,
+    loader: ModLoader,
+) -> Option<DeclaredEnvironment> {
+    let mut archive = ZipArchive::new(File::open(path).ok()?).ok()?;
+    archive_environment(&mut archive, loader)
+}
+
+fn archive_environment<R: Read + Seek>(
+    archive: &mut ZipArchive<R>,
+    loader: ModLoader,
+) -> Option<DeclaredEnvironment> {
+    let order: [fn(&mut ZipArchive<R>) -> Option<DeclaredEnvironment>; 3] =
+        match loader {
+            ModLoader::Quilt => [
+                quilt_environment::<R>,
+                fabric_environment::<R>,
+                toml_environment::<R>,
+            ],
+            ModLoader::Forge | ModLoader::NeoForge => [
+                toml_environment::<R>,
+                fabric_environment::<R>,
+                quilt_environment::<R>,
+            ],
+            _ => [
+                fabric_environment::<R>,
+                quilt_environment::<R>,
+                toml_environment::<R>,
+            ],
+        };
+    order.iter().find_map(|read| read(archive))
+}
+
+fn fabric_environment<R: Read + Seek>(
+    archive: &mut ZipArchive<R>,
+) -> Option<DeclaredEnvironment> {
+    let root = read_json_entry(archive, "fabric.mod.json")?;
+    Some(
+        match root.get("environment").and_then(JsonValue::as_str) {
+            Some("client") => DeclaredEnvironment::ClientOnly,
+            Some("server") => DeclaredEnvironment::ServerOnly,
+            _ => DeclaredEnvironment::Both,
+        },
+    )
+}
+
+fn quilt_environment<R: Read + Seek>(
+    archive: &mut ZipArchive<R>,
+) -> Option<DeclaredEnvironment> {
+    let text = read_text_entry(archive, "quilt.mod.json")?;
+    let root = json5::from_str::<JsonValue>(&text).ok()?;
+    Some(
+        match root
+            .pointer("/minecraft/environment")
+            .and_then(JsonValue::as_str)
+        {
+            Some("client") => DeclaredEnvironment::ClientOnly,
+            Some("dedicated_server") => DeclaredEnvironment::ServerOnly,
+            _ => DeclaredEnvironment::Both,
+        },
+    )
+}
+
+fn toml_environment<R: Read + Seek>(
+    archive: &mut ZipArchive<R>,
+) -> Option<DeclaredEnvironment> {
+    let text = read_text_entry(archive, "META-INF/neoforge.mods.toml")
+        .or_else(|| read_text_entry(archive, "META-INF/mods.toml"))?;
+    let root = toml::from_str::<TomlValue>(&text).ok()?;
+    let mod_table = root.get("mods")?.as_array()?.first()?.as_table()?;
+    let flag = |key: &str| {
+        mod_table
+            .get(key)
+            .or_else(|| root.get(key))
+            .and_then(TomlValue::as_bool)
+            .unwrap_or(false)
+    };
+    if flag("clientSideOnly") {
+        return Some(DeclaredEnvironment::ClientOnly);
+    }
+    Some(
+        match mod_table.get("displayTest").and_then(TomlValue::as_str) {
+            Some("IGNORE_SERVER_VERSION") => DeclaredEnvironment::ServerOnly,
+            Some("IGNORE_ALL_VERSION" | "NONE") => {
+                DeclaredEnvironment::ClientOptional
+            }
+            _ => DeclaredEnvironment::Both,
+        },
+    )
+}
+
 fn parse_fabric_metadata<R: Read + Seek>(
     archive: &mut ZipArchive<R>,
 ) -> Option<(EmbeddedContentMetadata, Option<String>)> {
@@ -717,6 +824,44 @@ mod local_content_type_tests {
                 .unwrap();
         }
         Bytes::from(writer.finish().unwrap().into_inner())
+    }
+
+    fn environment(entries: &[(&str, &str)], loader: ModLoader) -> Option<DeclaredEnvironment> {
+        let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
+        for (name, body) in entries {
+            writer
+                .start_file(*name, SimpleFileOptions::default())
+                .unwrap();
+            writer.write_all(body.as_bytes()).unwrap();
+        }
+        let bytes = writer.finish().unwrap().into_inner();
+        archive_environment(&mut ZipArchive::new(Cursor::new(bytes)).unwrap(), loader)
+    }
+
+    #[test]
+    fn reads_declared_environments_across_loaders() {
+        use DeclaredEnvironment::*;
+        for (entries, loader, expected) in [
+            (vec![("fabric.mod.json", r#"{"id":"a","environment":"server"}"#)], ModLoader::Fabric, Some(ServerOnly)),
+            (vec![("fabric.mod.json", r#"{"id":"a","environment":"client"}"#)], ModLoader::Fabric, Some(ClientOnly)),
+            (vec![("fabric.mod.json", r#"{"id":"a"}"#)], ModLoader::Fabric, Some(Both)),
+            (vec![("quilt.mod.json", r#"{"quilt_loader":{"id":"a"},"minecraft":{"environment":"dedicated_server"}}"#)], ModLoader::Quilt, Some(ServerOnly)),
+            (vec![("META-INF/mods.toml", "[[mods]]\nmodId=\"a\"\ndisplayTest=\"IGNORE_SERVER_VERSION\"")], ModLoader::Forge, Some(ServerOnly)),
+            (vec![("META-INF/mods.toml", "[[mods]]\nmodId=\"a\"\ndisplayTest=\"IGNORE_ALL_VERSION\"")], ModLoader::Forge, Some(ClientOptional)),
+            (vec![("META-INF/neoforge.mods.toml", "clientSideOnly=true\n[[mods]]\nmodId=\"a\"")], ModLoader::NeoForge, Some(ClientOnly)),
+            (vec![("META-INF/mods.toml", "[[mods]]\nmodId=\"a\"")], ModLoader::Forge, Some(Both)),
+            (
+                vec![
+                    ("fabric.mod.json", r#"{"id":"a","environment":"client"}"#),
+                    ("META-INF/mods.toml", "[[mods]]\nmodId=\"a\"\ndisplayTest=\"IGNORE_SERVER_VERSION\""),
+                ],
+                ModLoader::Forge,
+                Some(ServerOnly),
+            ),
+            (vec![("mcmod.info", "[]")], ModLoader::Forge, None),
+        ] {
+            assert_eq!(environment(&entries, loader), expected, "{entries:?}");
+        }
     }
 
     #[test]

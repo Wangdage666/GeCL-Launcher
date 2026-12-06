@@ -3833,9 +3833,6 @@
   "gecl.curseforge.project.wiki": {
     "message": "Wiki"
   },
-  "gecl.curseforge.task.already-running": {
-    "message": "このインスタンスではすでに CurseForge のインストールが実行中です。完了までお待ちください。"
-  },
   "gecl.curseforge.task.cancel": {
     "message": "キャンセル"
   },
@@ -4003,6 +4000,9 @@
   },
   "gecl.error.upstream-help": {
     "message": "上流のヘルプを見る"
+  },
+  "gecl.export.client-pack-name": {
+    "message": "{name} クライアント"
   },
   "gecl.export.modrinth-modpack": {
     "message": "Modrinth モッドパック"
@@ -4265,6 +4265,48 @@
   "gecl.server.action.stop": {
     "message": "サーバーを停止"
   },
+  "gecl.server.client-pack.client-only": {
+    "message": "クライアント専用"
+  },
+  "gecl.server.client-pack.empty": {
+    "message": "このサーバーには MOD がインストールされていません。"
+  },
+  "gecl.server.client-pack.from-declared": {
+    "message": "MOD の宣言"
+  },
+  "gecl.server.client-pack.from-modrinth": {
+    "message": "Modrinth データ"
+  },
+  "gecl.server.client-pack.hide": {
+    "message": "詳細を閉じる"
+  },
+  "gecl.server.client-pack.loading": {
+    "message": "MOD を判定しています…"
+  },
+  "gecl.server.client-pack.note": {
+    "message": "Modrinth のデータと各 MOD の宣言から判定しました。サーバー専用 MOD は既定で含めず、プレイヤーに必要な MOD は同梱します。"
+  },
+  "gecl.server.client-pack.optional": {
+    "message": "プレイヤーは任意"
+  },
+  "gecl.server.client-pack.pack": {
+    "message": "{name} を含める"
+  },
+  "gecl.server.client-pack.required": {
+    "message": "プレイヤーに必要"
+  },
+  "gecl.server.client-pack.server-only": {
+    "message": "サーバー専用（含めない）"
+  },
+  "gecl.server.client-pack.show": {
+    "message": "詳細を表示"
+  },
+  "gecl.server.client-pack.title": {
+    "message": "MOD の動作環境"
+  },
+  "gecl.server.client-pack.unknown": {
+    "message": "判定できません"
+  },
   "gecl.server.console.not-running": {
     "message": "コマンドを送るにはサーバーを起動してください"
   },
@@ -4295,6 +4337,9 @@
   "gecl.server.create.header": {
     "message": "サーバーを作成"
   },
+  "gecl.server.create.icon": {
+    "message": "アイコン"
+  },
   "gecl.server.create.latest-stable": {
     "message": "最新の安定版（推奨）"
   },
@@ -4312,6 +4357,9 @@
   },
   "gecl.server.create.no-versions": {
     "message": "このサーバーの種類には、選択したゲームバージョンに対応するバージョンがありません。"
+  },
+  "gecl.server.create.reroll-icon": {
+    "message": "別のものにする"
   },
   "gecl.server.create.vanilla": {
     "message": "バニラ"
@@ -4460,11 +4508,23 @@
   "gecl.server.settings.copy": {
     "message": "コピー"
   },
+  "gecl.server.settings.create-icon": {
+    "message": "アイコンを作成"
+  },
   "gecl.server.settings.gameplay": {
     "message": "ゲームプレイ"
   },
   "gecl.server.settings.general": {
     "message": "一般"
+  },
+  "gecl.server.settings.icon": {
+    "message": "サーバーアイコン"
+  },
+  "gecl.server.settings.icon-note": {
+    "message": "gecl に表示され、server-icon.png としてプレイヤーのマルチプレイ一覧にも表示されます。サーバーの再起動後に反映されます。"
+  },
+  "gecl.server.settings.icon-saved": {
+    "message": "サーバーアイコンを更新しました"
   },
   "gecl.server.settings.key": {
     "message": "キー"
@@ -4480,6 +4540,9 @@
   },
   "gecl.server.settings.performance": {
     "message": "パフォーマンス"
+  },
+  "gecl.server.settings.remove-icon": {
+    "message": "削除"
   },
   "gecl.server.settings.remove-property": {
     "message": "プロパティを削除"
@@ -4504,6 +4567,9 @@
   },
   "gecl.server.settings.unsaved": {
     "message": "保存していない変更があります"
+  },
+  "gecl.server.settings.upload-icon": {
+    "message": "画像をアップロード"
   },
   "gecl.server.settings.value": {
     "message": "値"

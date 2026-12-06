@@ -165,3 +165,20 @@ export async function setServerProperties(
 export async function getLanAddress(): Promise<string | null> {
 	return await invoke('plugin:gecl|server_lan_address')
 }
+
+/** Mirrors the instance icon into the server's server-icon.png (or removes it). */
+export async function syncServerIcon(instanceId: string): Promise<void> {
+	await invoke('plugin:gecl|server_sync_icon', { instanceId })
+}
+
+/** What a mod jar declares about where it runs; `null` when it declares nothing. */
+export type DeclaredEnvironment = 'both' | 'server_only' | 'client_only' | 'client_optional'
+
+export interface ServerModEnvironment {
+	path: string
+	environment: DeclaredEnvironment | null
+}
+
+export async function getServerModEnvironments(instanceId: string): Promise<ServerModEnvironment[]> {
+	return await invoke('plugin:gecl|server_mod_environments', { instanceId })
+}

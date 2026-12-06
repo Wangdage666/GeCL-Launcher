@@ -1568,5 +1568,15 @@
     "title": "获取局域网地址",
     "description": "返回本机用于局域网联机的 IPv4 地址，无法判断时返回 null。",
     "effect": "read"
+  },
+  "plugin:gecl|server_sync_icon": {
+    "title": "同步服务器图标",
+    "description": "把服务器（游戏版本）的图标裁成正方形并缩放为 64×64，写入服务器目录的 server-icon.png；没有图标时删除该文件。重启服务器后多人游戏列表显示新图标。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_mod_environments": {
+    "title": "读取服务器模组运行环境",
+    "description": "列出服务器 mods 文件夹中的 jar，以及每个模组在 fabric.mod.json、quilt.mod.json 或 mods.toml 中声明的运行环境（both、server_only、client_only、client_optional，未声明时为 null），用于导出客户端整合包时排除仅服务端模组。",
+    "effect": "read"
   }
 }

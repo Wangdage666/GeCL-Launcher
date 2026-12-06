@@ -2,13 +2,15 @@
 //! modpack export keep working) that gecl installs and runs as a dedicated server.
 
 use crate::launcher::get_loader_version_from_profile;
-use crate::state::instances::commands::get_instance_launch_context;
+use crate::state::instances::commands::{
+    DeclaredEnvironment, declared_environment, get_instance_launch_context,
+};
 use crate::state::{
     InstanceIconConfig, InstanceLink, ModLoader, Settings, State,
 };
 use anyhow::{Context, bail};
 use serde::{Deserialize, Serialize};
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::{Arc, LazyLock, Mutex};
@@ -79,6 +81,19 @@ pub struct Property {
     pub value: String,
 }
 
+/// A mod jar in a server's `mods` folder and the environment it declares.
+#[derive(Serialize, Clone, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct ModEnvironment {
+    /// Path relative to the server folder, e.g. `mods/example.jar`.
+    pub path: String,
+    pub environment: Option<DeclaredEnvironment>,
+}
+
+/// Size of the `server-icon.png` Minecraft shows in the multiplayer list.
+const SERVER_ICON_SIZE: u32 = 64;
+const MAX_ICON_SOURCE_BYTES: u64 = 32 * 1024 * 1024;
+
 struct Console {
     lines: VecDeque<LogLine>,
     events: broadcast::Sender<ServerEvent>,
@@ -94,6 +109,60 @@ static CONSOLES: LazyLock<Mutex<HashMap<String, Console>>> =
     LazyLock::new(Default::default);
 static RUNNING: LazyLock<Mutex<HashMap<String, Arc<Running>>>> =
     LazyLock::new(Default::default);
+/// Servers with an install in progress, so a second click cannot race the first.
+static INSTALLING: LazyLock<Mutex<HashSet<String>>> =
+    LazyLock::new(Default::default);
+/// Process ids of loader installers gecl started, stopped when gecl exits.
+static INSTALLER_PIDS: LazyLock<Mutex<HashSet<u32>>> =
+    LazyLock::new(Default::default);
+
+struct InstallGuard(String);
+
+impl Drop for InstallGuard {
+    fn drop(&mut self) {
+        if let Ok(mut installing) = INSTALLING.lock() {
+            installing.remove(&self.0);
+        }
+    }
+}
+
+/// Kills processes whose command line runs something from `folder`. A loader installer
+/// keeps running if gecl was closed mid-install, and it locks its jar for the next try.
+async fn kill_processes_using(folder: &Path) {
+    let needle = folder.to_string_lossy().to_lowercase();
+    let mut system = sysinfo::System::new();
+    system.refresh_processes_specifics(
+        sysinfo::ProcessesToUpdate::All,
+        true,
+        sysinfo::ProcessRefreshKind::nothing()
+            .with_cmd(sysinfo::UpdateKind::Always),
+    );
+    let mut killed = false;
+    for process in system.processes().values() {
+        let command = process
+            .cmd()
+            .iter()
+            .map(|part| part.to_string_lossy().to_lowercase())
+            .collect::<Vec<_>>()
+            .join(" ");
+        if command.contains(&needle) && process.kill() {
+            killed = true;
+        }
+    }
+    if killed {
+        // Give Windows a moment to release the files the process held.
+        tokio::time::sleep(Duration::from_millis(800)).await;
+    }
+}
+
+fn kill_pid(pid: u32) {
+    let mut system = sysinfo::System::new();
+    let pid = sysinfo::Pid::from_u32(pid);
+    system.refresh_processes(sysinfo::ProcessesToUpdate::Some(&[pid]), true);
+    if let Some(process) = system.process(pid) {
+        process.kill();
+    }
+}
 
 fn publish(instance_id: &str, event: ServerEvent) {
     let Ok(mut consoles) = CONSOLES.lock() else {
@@ -266,7 +335,94 @@ pub async fn create(
         .bind(&id)
         .execute(&state.pool)
         .await?;
+    if let Err(error) = sync_icon(&id).await {
+        tracing::warn!(%error, "could not write server-icon.png for new server");
+    }
     Ok(id)
+}
+
+/// Writes the instance icon as the server's 64×64 `server-icon.png`, which players see in
+/// their multiplayer list; removes the file when the instance has no icon.
+pub async fn sync_icon(instance_id: &str) -> anyhow::Result<()> {
+    let state = State::get().await?;
+    let dir = instance_dir(instance_id, &state).await?;
+    let target = dir.join("server-icon.png");
+    let metadata = crate::api::instance::get(instance_id)
+        .await?
+        .context("找不到这个服务器")?;
+    let Some(source) = metadata.instance.icon_path.map(PathBuf::from) else {
+        match tokio::fs::remove_file(&target).await {
+            Err(error) if error.kind() != std::io::ErrorKind::NotFound => {
+                return Err(error.into());
+            }
+            _ => return Ok(()),
+        }
+    };
+    if tokio::fs::metadata(&source).await?.len() > MAX_ICON_SOURCE_BYTES {
+        bail!("图标文件过大，无法用作服务器图标");
+    }
+    tokio::fs::create_dir_all(&dir).await?;
+    tokio::task::spawn_blocking(move || -> anyhow::Result<()> {
+        let image = image::ImageReader::open(&source)?
+            .with_guessed_format()?
+            .decode()
+            .context("无法读取这个图标，请使用 PNG、JPG、WebP 或 GIF 图片")?;
+        let side = image.width().min(image.height());
+        let square = image.crop_imm(
+            (image.width() - side) / 2,
+            (image.height() - side) / 2,
+            side,
+            side,
+        );
+        let icon = square.resize_exact(
+            SERVER_ICON_SIZE,
+            SERVER_ICON_SIZE,
+            image::imageops::FilterType::Lanczos3,
+        );
+        let temporary = target.with_extension("png.tmp");
+        icon.to_rgba8().save_with_format(&temporary, image::ImageFormat::Png)?;
+        std::fs::rename(&temporary, &target)?;
+        Ok(())
+    })
+    .await?
+}
+
+/// Lists the enabled mod jars in a server's `mods` folder with the environment each
+/// declares, so a client modpack export can leave out server-only mods.
+pub async fn mod_environments(
+    instance_id: &str,
+) -> anyhow::Result<Vec<ModEnvironment>> {
+    let state = State::get().await?;
+    let context = get_instance_launch_context(instance_id, &state.pool)
+        .await?
+        .context("找不到这个服务器")?;
+    let loader = context.applied_content_set.loader;
+    let mods = state
+        .directories
+        .instances_dir()
+        .join(&context.instance.path)
+        .join("mods");
+    tokio::task::spawn_blocking(move || {
+        let Ok(entries) = std::fs::read_dir(&mods) else {
+            return Ok(Vec::new());
+        };
+        let mut list = Vec::new();
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().into_owned();
+            if !name.to_lowercase().ends_with(".jar")
+                || !entry.file_type().is_ok_and(|kind| kind.is_file())
+            {
+                continue;
+            }
+            list.push(ModEnvironment {
+                path: format!("mods/{name}"),
+                environment: declared_environment(&entry.path(), loader),
+            });
+        }
+        list.sort_by(|a, b| a.path.to_lowercase().cmp(&b.path.to_lowercase()));
+        Ok(list)
+    })
+    .await?
 }
 
 #[derive(Clone)]
@@ -362,13 +518,22 @@ async fn run_installer(
         .current_dir(dir)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
+        .stderr(Stdio::piped())
+        .kill_on_drop(true);
     #[cfg(windows)]
     command.creation_flags(0x0800_0000);
     let mut child = command.spawn().context("无法启动加载器安装程序")?;
+    let pid = child.id();
+    if let (Some(pid), Ok(mut pids)) = (pid, INSTALLER_PIDS.lock()) {
+        pids.insert(pid);
+    }
     let out = pump(instance_id.to_owned(), child.stdout.take(), false);
     let err = pump(instance_id.to_owned(), child.stderr.take(), true);
-    let status = child.wait().await?;
+    let status = child.wait().await;
+    if let (Some(pid), Ok(mut pids)) = (pid, INSTALLER_PIDS.lock()) {
+        pids.remove(&pid);
+    }
+    let status = status?;
     let _ = tokio::join!(out, err);
     if !status.success() {
         bail!(
@@ -485,6 +650,15 @@ pub async fn install(instance_id: &str) -> anyhow::Result<()> {
 }
 
 async fn install_inner(instance_id: &str) -> anyhow::Result<()> {
+    {
+        let mut installing = INSTALLING
+            .lock()
+            .map_err(|_| anyhow::anyhow!("服务器状态不可用"))?;
+        if !installing.insert(instance_id.to_owned()) {
+            bail!("这个服务器正在安装中，请等待完成");
+        }
+    }
+    let _guard = InstallGuard(instance_id.to_owned());
     if is_running(instance_id) {
         bail!("请先停止服务器再重新安装");
     }
@@ -500,6 +674,10 @@ async fn install_inner(instance_id: &str) -> anyhow::Result<()> {
         .instances_dir()
         .join(&context.instance.path);
     tokio::fs::create_dir_all(&dir).await?;
+    // Leftovers from an install that was cut off (e.g. gecl closed midway).
+    let installer_dir = dir.join(".gecl-installer");
+    kill_processes_using(&installer_dir).await;
+    let _ = tokio::fs::remove_dir_all(&installer_dir).await;
     let set = &context.applied_content_set;
     let game_version = set.game_version.clone();
 
@@ -597,7 +775,8 @@ async fn install_inner(instance_id: &str) -> anyhow::Result<()> {
                 .captures(&metadata)
                 .map(|c| c[1].to_owned())
                 .context("无法获取 Quilt 安装器版本")?;
-            let jar = dir.join(".gecl-installer").join("quilt-installer.jar");
+            let jar = installer_dir
+                .join(format!("quilt-installer-{}.jar", uuid::Uuid::new_v4()));
             download(
 				instance_id,
 				&format!("https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-installer/{installer}/quilt-installer-{installer}.jar"),
@@ -657,7 +836,8 @@ async fn install_inner(instance_id: &str) -> anyhow::Result<()> {
                     version,
                 )
             };
-            let jar = dir.join(".gecl-installer").join("installer.jar");
+            let jar = installer_dir
+                .join(format!("installer-{}.jar", uuid::Uuid::new_v4()));
             download(instance_id, &url, None, &jar, &state).await?;
             stage(instance_id, "installer");
             run_installer(
@@ -897,6 +1077,13 @@ pub async fn kill(instance_id: &str) -> anyhow::Result<()> {
 
 /// Stops every running server; used when gecl exits so no server is left orphaned.
 pub async fn stop_all() {
+    let installers: Vec<u32> = INSTALLER_PIDS
+        .lock()
+        .map(|pids| pids.iter().copied().collect())
+        .unwrap_or_default();
+    for pid in installers {
+        kill_pid(pid);
+    }
     let ids: Vec<String> = RUNNING
         .lock()
         .map(|r| r.keys().cloned().collect())

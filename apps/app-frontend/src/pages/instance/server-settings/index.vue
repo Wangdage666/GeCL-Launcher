@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { CopyIcon, PlusIcon, SaveIcon, TrashIcon } from '@modrinth/assets'
+import { CopyIcon, PaletteIcon, PlusIcon, SaveIcon, TrashIcon, UploadIcon } from '@modrinth/assets'
 import {
+	Avatar,
 	Button,
 	Combobox,
 	defineMessages,
@@ -10,23 +11,40 @@ import {
 	Toggle,
 	useVIntl,
 } from '@modrinth/ui'
+import { useQueryClient } from '@tanstack/vue-query'
+import { open } from '@tauri-apps/plugin-dialog'
 import { computed, onMounted, ref, watch } from 'vue'
 
+import IconEditorModal from '@/components/ui/instance_settings/icon-editor-modal/index.vue'
 import {
 	getLanAddress,
 	getServerProperties,
 	localServers,
 	setServerProperties,
+	syncServerIcon,
 } from '@/features/gecl/server/store'
+import { edit_icon, getInstanceIconUrl } from '@/helpers/instance'
 
 import { injectInstancePage } from '../instance-context'
+import { instanceKeys } from '../query-options'
 
 const { formatMessage } = useVIntl()
 const { handleError, addNotification } = injectNotificationManager()
+const queryClient = useQueryClient()
 const instancePage = injectInstancePage()
 const instanceId = instancePage.instanceId
 
 const messages = defineMessages({
+	icon: { id: 'gecl.server.settings.icon', defaultMessage: '服务器图标' },
+	iconNote: {
+		id: 'gecl.server.settings.icon-note',
+		defaultMessage:
+			'显示在 gecl 中，同时作为 server-icon.png 显示在玩家的多人游戏列表里，重启服务器后生效。',
+	},
+	uploadIcon: { id: 'gecl.server.settings.upload-icon', defaultMessage: '上传图片' },
+	createIcon: { id: 'gecl.server.settings.create-icon', defaultMessage: '生成图标' },
+	removeIcon: { id: 'gecl.server.settings.remove-icon', defaultMessage: '移除' },
+	iconSaved: { id: 'gecl.server.settings.icon-saved', defaultMessage: '服务器图标已更新' },
 	connection: { id: 'gecl.server.settings.connection', defaultMessage: '连接地址' },
 	localAddress: { id: 'gecl.server.settings.local-address', defaultMessage: '本机' },
 	lanAddress: { id: 'gecl.server.settings.lan-address', defaultMessage: '局域网' },
@@ -341,6 +359,50 @@ async function copy(text: string) {
 	addNotification({ type: 'success', title: formatMessage(messages.copied), text })
 }
 
+const iconEditorModal = ref<InstanceType<typeof IconEditorModal> | null>(null)
+const iconBusy = ref(false)
+const iconPath = computed(() => instancePage.instance.value.icon_path ?? null)
+const iconConfig = computed(() => instancePage.instance.value.icon_config ?? null)
+
+/** Applies an icon change, then mirrors it into the server's server-icon.png. */
+async function changeIcon(apply: () => Promise<unknown>) {
+	iconBusy.value = true
+	try {
+		await apply()
+		await syncServerIcon(instanceId.value)
+		await instancePage.refreshInstance()
+		// The navigation bar lists instances from a cached query.
+		void queryClient.invalidateQueries({ queryKey: instanceKeys.list() })
+		addNotification({
+			type: 'success',
+			title: formatMessage(messages.iconSaved),
+			text: server.value?.running ? formatMessage(messages.restartNote) : undefined,
+		})
+	} catch (error) {
+		handleError(error as Error)
+		await instancePage.refreshInstance().catch(() => {})
+	} finally {
+		iconBusy.value = false
+	}
+}
+
+async function uploadIcon() {
+	const path = await open({
+		multiple: false,
+		filters: [{ name: 'Image', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif'] }],
+	})
+	if (typeof path !== 'string') return
+	await changeIcon(() => edit_icon(instanceId.value, path))
+}
+
+function removeIcon() {
+	void changeIcon(() => edit_icon(instanceId.value, null))
+}
+
+function onGeneratedIconSaved() {
+	void changeIcon(async () => {})
+}
+
 const addresses = computed(() => {
 	const list = [{ label: messages.localAddress, address: `localhost:${port.value}` }]
 	if (lanAddress.value)
@@ -351,6 +413,37 @@ const addresses = computed(() => {
 
 <template>
 	<div class="flex flex-col gap-4">
+		<IconEditorModal
+			ref="iconEditorModal"
+			:instance-id="instanceId"
+			:config="iconConfig"
+			@saved="onGeneratedIconSaved"
+		/>
+		<section class="flex flex-wrap items-center gap-4 rounded-2xl bg-surface-2 p-5">
+			<Avatar
+				:src="getInstanceIconUrl(iconPath)"
+				:alt="formatMessage(messages.icon)"
+				size="72px"
+				:tint-by="instanceId"
+				no-shadow
+			/>
+			<div class="flex min-w-0 flex-1 flex-col gap-1">
+				<h2 class="m-0 text-lg font-semibold text-contrast">{{ formatMessage(messages.icon) }}</h2>
+				<p class="m-0 text-sm text-secondary">{{ formatMessage(messages.iconNote) }}</p>
+			</div>
+			<div class="flex flex-wrap gap-2">
+				<Button :disabled="iconBusy" @click="uploadIcon"
+					><UploadIcon />{{ formatMessage(messages.uploadIcon) }}</Button
+				>
+				<Button :disabled="iconBusy" @click="iconEditorModal?.show()"
+					><PaletteIcon />{{ formatMessage(messages.createIcon) }}</Button
+				>
+				<Button v-if="iconPath" type="quiet" :disabled="iconBusy" @click="removeIcon"
+					><TrashIcon />{{ formatMessage(messages.removeIcon) }}</Button
+				>
+			</div>
+		</section>
+
 		<section class="flex flex-col gap-3 rounded-2xl bg-surface-2 p-5">
 			<h2 class="m-0 text-lg font-semibold text-contrast">
 				{{ formatMessage(messages.connection) }}

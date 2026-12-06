@@ -207,21 +207,32 @@ pub(crate) async fn install_resolved_content_plan(
     plan: &ResolveContentPlan,
     state: &State,
 ) -> crate::Result<Vec<String>> {
-    let mut paths = vec![
-        add_resolved_content(
-            instance_id,
-            &plan.primary,
-            DownloadReason::Standalone,
-            state,
-        )
-        .await?,
-    ];
-    for dependency in &plan.dependencies {
-        paths.push(
-            add_resolved_content(
+    // Download the project and its dependencies side by side (bounded by the shared
+    // download limit), then commit them one by one in plan order.
+    let contents = std::iter::once((&plan.primary, DownloadReason::Standalone))
+        .chain(
+            plan.dependencies
+                .iter()
+                .map(|dependency| (dependency, DownloadReason::Dependency)),
+        );
+    let downloads =
+        futures::future::try_join_all(contents.map(|(content, reason)| {
+            download_project_version(
                 instance_id,
-                dependency,
-                DownloadReason::Dependency,
+                &content.version_id,
+                reason,
+                content.dependent_on_version_id.clone(),
+                state,
+            )
+        }))
+        .await?;
+    let mut paths = Vec::with_capacity(downloads.len());
+    for downloaded in downloads {
+        paths.push(
+            add_downloaded_project_version(
+                instance_id,
+                downloaded,
+                ContentSourceKind::Local,
                 state,
             )
             .await?,

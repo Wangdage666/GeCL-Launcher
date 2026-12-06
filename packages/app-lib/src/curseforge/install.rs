@@ -207,8 +207,7 @@ pub async fn install(
             bail!("已安装的 {} 与所选文件不兼容", existing.project.name);
         }
     }
-    let mut prepared = Vec::new();
-    let total = selected.len() as u64;
+    let mut downloads = Vec::new();
     for (project, file) in selected.into_values() {
         checkpoint(&control)?;
         let hash = sha1(&file)?;
@@ -223,53 +222,70 @@ pub async fn install(
         let same = existing.iter().any(|f| {
             !f.missing && f.enabled && f.sha1.eq_ignore_ascii_case(hash)
         });
-        if same {
-            continue;
+        if !same {
+            downloads.push((project, file));
         }
-        let urls = download_urls(&file)?;
-        let refs = urls.iter().map(String::as_str).collect::<Vec<_>>();
-        let done = prepared.len() as u64;
-        let mut report = |downloaded, total_bytes| {
-            progress(InstallProgress {
-                phase: "下载模组".into(),
-                name: file.file_name.clone(),
-                completed: downloaded,
-                total: total_bytes,
-            });
-            Box::pin(async { Ok(()) })
-                as std::pin::Pin<
-                    Box<dyn Future<Output = crate::Result<()>> + Send>,
-                >
+    }
+    // Dependencies download side by side (bounded by the shared download limit); the
+    // commit below still applies them together under the instance content lock.
+    let total_bytes = downloads.iter().map(|(_, file)| file.file_length).sum::<u64>();
+    let received = Mutex::new(HashMap::<usize, u64>::new());
+    let report_total = |name: &str, index: usize, bytes: u64| {
+        let completed = {
+            let mut received = received.lock().unwrap_or_else(|e| e.into_inner());
+            received.insert(index, bytes);
+            received.values().sum::<u64>()
         };
         progress(InstallProgress {
             phase: "下载模组".into(),
-            name: project.name.clone(),
-            completed: done,
-            total,
+            name: name.to_owned(),
+            completed,
+            total: total_bytes,
         });
-        let downloaded = network(
-            &control,
-            crate::util::fetch::fetch_file_mirrors_in(
-                &refs,
-                Some(hash),
-                None,
-                None,
-                &state.fetch_semaphore,
-                &state.pool,
-                Some(&mut report),
-                Some(&state.content_store.staging),
-            ),
-        )
-        .await?;
-        if file.file_length > 0 && downloaded.size != file.file_length {
-            bail!("{} 文件长度不符", file.file_name);
-        }
-        let stored = downloaded.store_file(&state).await?;
-        prepared.push(PreparedMod {
-            origin: SavedFile { project, file },
-            stored,
-        });
-    }
+    };
+    let prepared = futures::future::try_join_all(downloads.into_iter().enumerate().map(
+        |(index, (project, file))| {
+            let state = &state;
+            let control = &control;
+            let report_total = &report_total;
+            async move {
+                let hash = sha1(&file)?;
+                let urls = download_urls(&file)?;
+                let refs = urls.iter().map(String::as_str).collect::<Vec<_>>();
+                let mut report = |downloaded, _| {
+                    report_total(&file.file_name, index, downloaded);
+                    Box::pin(async { Ok(()) })
+                        as std::pin::Pin<
+                            Box<dyn Future<Output = crate::Result<()>> + Send>,
+                        >
+                };
+                report_total(&project.name, index, 0);
+                let downloaded = network(
+                    control,
+                    crate::util::fetch::fetch_file_mirrors_in(
+                        &refs,
+                        Some(hash),
+                        None,
+                        None,
+                        &state.fetch_semaphore,
+                        &state.pool,
+                        Some(&mut report),
+                        Some(&state.content_store.staging),
+                    ),
+                )
+                .await?;
+                if file.file_length > 0 && downloaded.size != file.file_length {
+                    bail!("{} 文件长度不符", file.file_name);
+                }
+                let stored = downloaded.store_file(state).await?;
+                Ok::<_, crate::Error>(PreparedMod {
+                    origin: SavedFile { project, file },
+                    stored,
+                })
+            }
+        },
+    ))
+    .await?;
     checkpoint(&control)?;
     progress(InstallProgress {
         phase: "安装模组".into(),

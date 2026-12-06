@@ -57,6 +57,8 @@ fn main() {
                         "server_properties",
                         "server_set_properties",
                         "server_lan_address",
+                        "server_sync_icon",
+                        "server_mod_environments",
                     ])
                     .default_permission(
                         DefaultPermissionRule::AllowAllCommands,

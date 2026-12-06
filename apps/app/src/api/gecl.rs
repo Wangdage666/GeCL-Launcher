@@ -55,7 +55,9 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             server_clear_console,
             server_properties,
             server_set_properties,
-            server_lan_address
+            server_lan_address,
+            server_sync_icon,
+            server_mod_environments
         ])
         .build()
 }
@@ -476,3 +478,11 @@ async fn server_set_properties(instance_id: String, entries: Vec<local_server::P
 
 #[tauri::command]
 async fn server_lan_address() -> Option<String> { local_server::lan_address() }
+
+#[tauri::command]
+async fn server_sync_icon(instance_id: String) -> Result<()> { Ok(local_server::sync_icon(&instance_id).await?) }
+
+#[tauri::command]
+async fn server_mod_environments(instance_id: String) -> Result<Vec<local_server::ModEnvironment>> {
+    Ok(local_server::mod_environments(&instance_id).await?)
+}

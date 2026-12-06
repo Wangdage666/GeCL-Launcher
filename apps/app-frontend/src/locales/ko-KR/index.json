@@ -3833,9 +3833,6 @@
   "gecl.curseforge.project.wiki": {
     "message": "위키"
   },
-  "gecl.curseforge.task.already-running": {
-    "message": "이 인스턴스에서 이미 CurseForge 설치가 진행 중입니다. 완료될 때까지 기다리세요."
-  },
   "gecl.curseforge.task.cancel": {
     "message": "취소"
   },
@@ -4003,6 +4000,9 @@
   },
   "gecl.error.upstream-help": {
     "message": "업스트림 도움말 보기"
+  },
+  "gecl.export.client-pack-name": {
+    "message": "{name} 클라이언트"
   },
   "gecl.export.modrinth-modpack": {
     "message": "Modrinth 모드팩"
@@ -4265,6 +4265,48 @@
   "gecl.server.action.stop": {
     "message": "서버 중지"
   },
+  "gecl.server.client-pack.client-only": {
+    "message": "클라이언트 전용"
+  },
+  "gecl.server.client-pack.empty": {
+    "message": "이 서버에 설치된 모드가 없습니다."
+  },
+  "gecl.server.client-pack.from-declared": {
+    "message": "모드 선언"
+  },
+  "gecl.server.client-pack.from-modrinth": {
+    "message": "Modrinth 데이터"
+  },
+  "gecl.server.client-pack.hide": {
+    "message": "자세히 닫기"
+  },
+  "gecl.server.client-pack.loading": {
+    "message": "모드를 확인하는 중…"
+  },
+  "gecl.server.client-pack.note": {
+    "message": "Modrinth 데이터와 각 모드의 선언을 기준으로 판별했습니다. 서버 전용 모드는 기본적으로 포함하지 않고, 플레이어에게 필요한 모드는 함께 포함합니다."
+  },
+  "gecl.server.client-pack.optional": {
+    "message": "플레이어 선택"
+  },
+  "gecl.server.client-pack.pack": {
+    "message": "{name} 포함"
+  },
+  "gecl.server.client-pack.required": {
+    "message": "플레이어 필요"
+  },
+  "gecl.server.client-pack.server-only": {
+    "message": "서버 전용, 포함 안 함"
+  },
+  "gecl.server.client-pack.show": {
+    "message": "자세히 보기"
+  },
+  "gecl.server.client-pack.title": {
+    "message": "모드 실행 환경"
+  },
+  "gecl.server.client-pack.unknown": {
+    "message": "확인 불가"
+  },
   "gecl.server.console.not-running": {
     "message": "명령어를 보내려면 서버를 시작하세요"
   },
@@ -4295,6 +4337,9 @@
   "gecl.server.create.header": {
     "message": "서버 만들기"
   },
+  "gecl.server.create.icon": {
+    "message": "아이콘"
+  },
   "gecl.server.create.latest-stable": {
     "message": "최신 안정 버전(권장)"
   },
@@ -4312,6 +4357,9 @@
   },
   "gecl.server.create.no-versions": {
     "message": "이 서버 유형에는 선택한 게임 버전에 맞는 버전이 없습니다."
+  },
+  "gecl.server.create.reroll-icon": {
+    "message": "다른 아이콘"
   },
   "gecl.server.create.vanilla": {
     "message": "바닐라"
@@ -4460,11 +4508,23 @@
   "gecl.server.settings.copy": {
     "message": "복사"
   },
+  "gecl.server.settings.create-icon": {
+    "message": "아이콘 만들기"
+  },
   "gecl.server.settings.gameplay": {
     "message": "게임플레이"
   },
   "gecl.server.settings.general": {
     "message": "일반"
+  },
+  "gecl.server.settings.icon": {
+    "message": "서버 아이콘"
+  },
+  "gecl.server.settings.icon-note": {
+    "message": "gecl에 표시되며 server-icon.png로 플레이어의 멀티플레이 목록에도 표시됩니다. 서버를 다시 시작하면 적용됩니다."
+  },
+  "gecl.server.settings.icon-saved": {
+    "message": "서버 아이콘이 업데이트되었습니다"
   },
   "gecl.server.settings.key": {
     "message": "키"
@@ -4480,6 +4540,9 @@
   },
   "gecl.server.settings.performance": {
     "message": "성능"
+  },
+  "gecl.server.settings.remove-icon": {
+    "message": "제거"
   },
   "gecl.server.settings.remove-property": {
     "message": "속성 삭제"
@@ -4504,6 +4567,9 @@
   },
   "gecl.server.settings.unsaved": {
     "message": "저장하지 않은 변경 사항이 있습니다"
+  },
+  "gecl.server.settings.upload-icon": {
+    "message": "이미지 업로드"
   },
   "gecl.server.settings.value": {
     "message": "값"
