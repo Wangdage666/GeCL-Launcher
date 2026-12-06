@@ -3671,6 +3671,9 @@
   "gecl.browse.chinese-unavailable": {
     "message": "Chinese name lookup is unavailable right now. Try again later or use the English name."
   },
+  "gecl.browse.local-server-environment": {
+    "message": "Local servers only show mods that run on the server"
+  },
   "gecl.browse.one-filter": {
     "message": "Select one game version and one loader at a time."
   },
@@ -4250,6 +4253,291 @@
   "gecl.project.load-failed": {
     "message": "Couldn't load the project"
   },
+  "gecl.server.action.export-client": {
+    "message": "Export client modpack"
+  },
+  "gecl.server.action.install": {
+    "message": "Install server"
+  },
+  "gecl.server.action.start": {
+    "message": "Start server"
+  },
+  "gecl.server.action.stop": {
+    "message": "Stop server"
+  },
+  "gecl.server.console.not-running": {
+    "message": "Start the server to send commands"
+  },
+  "gecl.server.console.started": {
+    "message": "[gecl] Server started"
+  },
+  "gecl.server.console.stopped": {
+    "message": "[gecl] Server stopped (exit code {code})"
+  },
+  "gecl.server.create.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.server.create.create": {
+    "message": "Create"
+  },
+  "gecl.server.create.creating": {
+    "message": "Creating…"
+  },
+  "gecl.server.create.default-name": {
+    "message": "My server"
+  },
+  "gecl.server.create.description": {
+    "message": "Run a Minecraft server on this computer. The server software downloads automatically after it's created, and you can install mods just like in an instance."
+  },
+  "gecl.server.create.game-version": {
+    "message": "Game version"
+  },
+  "gecl.server.create.header": {
+    "message": "Create server"
+  },
+  "gecl.server.create.latest-stable": {
+    "message": "Latest stable (recommended)"
+  },
+  "gecl.server.create.loader": {
+    "message": "Server type"
+  },
+  "gecl.server.create.loader-version": {
+    "message": "Loader version"
+  },
+  "gecl.server.create.loading": {
+    "message": "Loading versions…"
+  },
+  "gecl.server.create.name": {
+    "message": "Name"
+  },
+  "gecl.server.create.no-versions": {
+    "message": "This server type has no version for the selected game version."
+  },
+  "gecl.server.create.vanilla": {
+    "message": "Vanilla"
+  },
+  "gecl.server.eula.accept": {
+    "message": "I agree, start server"
+  },
+  "gecl.server.eula.body": {
+    "message": "Before running a Minecraft server, you need to read and agree to the <link>Minecraft End User License Agreement (EULA)</link>. Once you agree, gecl writes eula.txt to the server folder."
+  },
+  "gecl.server.eula.cancel": {
+    "message": "Cancel"
+  },
+  "gecl.server.eula.header": {
+    "message": "Minecraft End User License Agreement"
+  },
+  "gecl.server.prop.allow-flight": {
+    "message": "Allow flight"
+  },
+  "gecl.server.prop.allow-nether": {
+    "message": "Allow the Nether"
+  },
+  "gecl.server.prop.difficulty": {
+    "message": "Difficulty"
+  },
+  "gecl.server.prop.enable-command-block": {
+    "message": "Enable command blocks"
+  },
+  "gecl.server.prop.enforce-whitelist": {
+    "message": "Enforce whitelist (kick players not on it)"
+  },
+  "gecl.server.prop.force-gamemode": {
+    "message": "Force game mode"
+  },
+  "gecl.server.prop.gamemode": {
+    "message": "Default game mode"
+  },
+  "gecl.server.prop.generate-structures": {
+    "message": "Generate structures"
+  },
+  "gecl.server.prop.hardcore": {
+    "message": "Hardcore"
+  },
+  "gecl.server.prop.level-name": {
+    "message": "World folder name"
+  },
+  "gecl.server.prop.level-seed": {
+    "message": "World seed"
+  },
+  "gecl.server.prop.level-type": {
+    "message": "World type"
+  },
+  "gecl.server.prop.max-players": {
+    "message": "Max players"
+  },
+  "gecl.server.prop.max-tick-time": {
+    "message": "Watchdog timeout (ms, -1 to disable)"
+  },
+  "gecl.server.prop.max-world-size": {
+    "message": "World border radius"
+  },
+  "gecl.server.prop.motd": {
+    "message": "Server description (MOTD)"
+  },
+  "gecl.server.prop.network-compression-threshold": {
+    "message": "Network compression threshold (bytes)"
+  },
+  "gecl.server.prop.online-mode": {
+    "message": "Online mode (account verification)"
+  },
+  "gecl.server.prop.online-mode-hint": {
+    "message": "When off, offline accounts can join too, but anyone can use any player name."
+  },
+  "gecl.server.prop.player-idle-timeout": {
+    "message": "Idle kick time (minutes, 0 to disable)"
+  },
+  "gecl.server.prop.pvp": {
+    "message": "Allow PvP"
+  },
+  "gecl.server.prop.server-port": {
+    "message": "Port"
+  },
+  "gecl.server.prop.simulation-distance": {
+    "message": "Simulation distance (chunks)"
+  },
+  "gecl.server.prop.spawn-protection": {
+    "message": "Spawn protection radius"
+  },
+  "gecl.server.prop.sync-chunk-writes": {
+    "message": "Synchronous chunk writes"
+  },
+  "gecl.server.prop.view-distance": {
+    "message": "View distance (chunks)"
+  },
+  "gecl.server.prop.white-list": {
+    "message": "Enable whitelist"
+  },
+  "gecl.server.settings.add-property": {
+    "message": "Add property"
+  },
+  "gecl.server.settings.all-properties": {
+    "message": "All properties"
+  },
+  "gecl.server.settings.all-properties-note": {
+    "message": "Edit the other keys in server.properties directly."
+  },
+  "gecl.server.settings.connection": {
+    "message": "Connection address"
+  },
+  "gecl.server.settings.connection-note": {
+    "message": "Players on the same local network can join with the LAN address. Playing across networks requires port forwarding or a tunneling service."
+  },
+  "gecl.server.settings.copied": {
+    "message": "Address copied"
+  },
+  "gecl.server.settings.copy": {
+    "message": "Copy"
+  },
+  "gecl.server.settings.gameplay": {
+    "message": "Gameplay"
+  },
+  "gecl.server.settings.general": {
+    "message": "General"
+  },
+  "gecl.server.settings.key": {
+    "message": "Key"
+  },
+  "gecl.server.settings.lan-address": {
+    "message": "LAN"
+  },
+  "gecl.server.settings.local-address": {
+    "message": "This PC"
+  },
+  "gecl.server.settings.open-runtime": {
+    "message": "Adjust Java and memory"
+  },
+  "gecl.server.settings.performance": {
+    "message": "Performance"
+  },
+  "gecl.server.settings.remove-property": {
+    "message": "Remove property"
+  },
+  "gecl.server.settings.restart-note": {
+    "message": "Restart the server for changes to take effect."
+  },
+  "gecl.server.settings.runtime": {
+    "message": "Java and memory"
+  },
+  "gecl.server.settings.runtime-note": {
+    "message": "The server uses this instance's Java, memory, JVM argument and environment variable settings."
+  },
+  "gecl.server.settings.save": {
+    "message": "Save settings"
+  },
+  "gecl.server.settings.saved": {
+    "message": "Server settings saved"
+  },
+  "gecl.server.settings.saving": {
+    "message": "Saving…"
+  },
+  "gecl.server.settings.unsaved": {
+    "message": "You have unsaved changes"
+  },
+  "gecl.server.settings.value": {
+    "message": "Value"
+  },
+  "gecl.server.settings.world": {
+    "message": "World"
+  },
+  "gecl.server.stage.done": {
+    "message": "[gecl] Server installed. You can start it now."
+  },
+  "gecl.server.stage.installer": {
+    "message": "[gecl] Running the loader installer…"
+  },
+  "gecl.server.stage.java": {
+    "message": "[gecl] Preparing Java…"
+  },
+  "gecl.server.stage.loader": {
+    "message": "[gecl] Downloading the loader…"
+  },
+  "gecl.server.stage.server-jar": {
+    "message": "[gecl] Downloading the official server…"
+  },
+  "gecl.server.tab.console": {
+    "message": "Console"
+  },
+  "gecl.server.tab.settings": {
+    "message": "Server settings"
+  },
+  "gecl.server.value.adventure": {
+    "message": "Adventure"
+  },
+  "gecl.server.value.creative": {
+    "message": "Creative"
+  },
+  "gecl.server.value.easy": {
+    "message": "Easy"
+  },
+  "gecl.server.value.hard": {
+    "message": "Hard"
+  },
+  "gecl.server.value.level-amplified": {
+    "message": "Amplified"
+  },
+  "gecl.server.value.level-flat": {
+    "message": "Superflat"
+  },
+  "gecl.server.value.level-large-biomes": {
+    "message": "Large biomes"
+  },
+  "gecl.server.value.level-normal": {
+    "message": "Default"
+  },
+  "gecl.server.value.normal": {
+    "message": "Normal"
+  },
+  "gecl.server.value.peaceful": {
+    "message": "Peaceful"
+  },
+  "gecl.server.value.spectator": {
+    "message": "Spectator"
+  },
+  "gecl.server.value.survival": {
+    "message": "Survival"
+  },
   "gecl.settings.credit.mcmod": {
     "message": "MC百科"
   },
@@ -4363,6 +4651,9 @@
   },
   "gecl.welcome.create": {
     "message": "Create instance"
+  },
+  "gecl.welcome.create-server": {
+    "message": "Create server"
   },
   "gecl.welcome.empty": {
     "message": "No instances yet"

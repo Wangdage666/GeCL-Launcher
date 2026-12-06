@@ -2,6 +2,8 @@
 import AppUpdate from '@/features/gecl/app-update.vue'
 import FirstRunSetup from '@/features/gecl/first-run-setup.vue'
 import FolderImport from '@/features/gecl/folder-import.vue'
+import CreateServerModal from '@/features/gecl/server/create-server-modal.vue'
+import { refreshServers, setLocalServerOpener } from '@/features/gecl/server/store'
 import LaunchProgress from '@/features/gecl/launch-progress.vue'
 import Wallpaper from '@/features/gecl/appearance/wallpaper.vue'
 import { ModrinthApiError } from '@modrinth/api-client'
@@ -176,12 +178,17 @@ const folderImportVisible = ref(false)
 provide('showFolderImport', () => {
 	folderImportVisible.value = true
 })
+const createServerModal = ref(null)
+provide('showCreateServer', () => createServerModal.value?.show())
 debugStartup('App setup entered')
 const appSettings = useAppSettings()
 const appTheme = useTheme()
 const quickInstances = useQuickInstanceLimit()
 const router = useRouter()
 const route = useRoute()
+setLocalServerOpener((instanceId) => {
+	void router.push(`/instance/${encodeURIComponent(instanceId)}/console`)
+})
 const { channel: appEventChannel, events: appEvents } = setupAppEventsProvider()
 useInstanceMetadataRefresh(appEvents)
 const breadcrumbManager = createBreadcrumbManager()
@@ -579,6 +586,7 @@ async function setupApp() {
 	appSettings.friendsPendingCollapsed = friends_pending_collapsed
 	appSettings.devMode = developer_mode
 	stateInitialized.value = true
+	void refreshServers().catch(() => {})
 	debugStartup('App state initialized')
 	await traceStartupStep('Render initialized app', nextTick)
 	await newUpdateModal.value?.notifyForVersion(version, pending_update_toast_for_version)
@@ -1501,6 +1509,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
 		v-if="stateInitialized && folderImportVisible"
 		@close="folderImportVisible = false"
 	/>
+	<CreateServerModal v-if="stateInitialized" ref="createServerModal" />
 	<TooltipDirective />
 	<SplashScreen v-if="!stateFailed" ref="splashScreen" data-tauri-drag-region />
 	<div id="teleports"></div>

@@ -47,6 +47,7 @@ import {
 	projects as curseforgeProjects,
 	searchProjects as searchCurseForge,
 } from '@/features/curseforge/search'
+import { isLocalServer } from '@/features/gecl/server/store'
 import { mcmodProject, getInstalledProjects } from '@/features/curseforge/api'
 import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
@@ -432,6 +433,10 @@ const instanceFilters = computed(() => {
 		if (isServerInstance.value) {
 			filters.push({ type: 'environment', option: 'client' })
 		}
+		// A local server can only load mods that run on the server side.
+		if (isLocalServer(instance.value.id) && projectType.value === 'mod') {
+			filters.push({ type: 'environment', option: 'server' })
+		}
 	}
 
 	if (
@@ -583,6 +588,10 @@ const messages = defineMessages({
 	addToAnInstance: {
 		id: 'app.browse.add-to-an-instance',
 		defaultMessage: 'Add to an instance',
+	},
+	environmentLocalServer: {
+		id: 'gecl.browse.local-server-environment',
+		defaultMessage: '本地服务器只显示可在服务端运行的模组',
 	},
 	environmentProvidedByServer: {
 		id: 'search.filter.locked.server-environment.title',
@@ -1367,7 +1376,11 @@ watch(browseSource, () => {
 const lockedFilterMessages = computed(() => ({
 	gameVersion: formatMessage(messages.gameVersionProvidedByInstance),
 	modLoader: formatMessage(messages.modLoaderProvidedByInstance),
-	environment: formatMessage(messages.environmentProvidedByServer),
+	environment: formatMessage(
+		instance.value && isLocalServer(instance.value.id)
+			? messages.environmentLocalServer
+			: messages.environmentProvidedByServer,
+	),
 	syncButton: formatMessage(messages.syncFilterButton),
 	providedBy: formatMessage(messages.providedByInstance),
 }))

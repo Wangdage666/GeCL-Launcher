@@ -108,6 +108,19 @@ export default new createRouter({
 					component: () => import('@/pages/instance/screenshots/index.vue'),
 				},
 				{
+					path: 'console',
+					name: 'InstanceServerConsole',
+					component: () => import('@/pages/instance/console/index.vue'),
+					meta: {
+						renderMode: 'fixed',
+					},
+				},
+				{
+					path: 'server',
+					name: 'InstanceServerSettings',
+					component: () => import('@/pages/instance/server-settings/index.vue'),
+				},
+				{
 					path: 'logs',
 					name: 'InstanceLogs',
 					component: () => import('@/pages/instance/logs/index.vue'),

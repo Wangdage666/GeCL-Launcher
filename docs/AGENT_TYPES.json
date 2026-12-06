@@ -63,7 +63,7 @@
   "UpdateState": [
     {
       "source": "apps/app/src/api/gecl.rs",
-      "sourceLine": 303,
+      "sourceLine": 317,
       "declaration": "struct UpdateState {\n    latest: Option<app_update::UpdateInfo>,\n    downloaded: Option<(PathBuf, String)>,\n    cancelled: Option<Arc<AtomicBool>>,\n}"
     }
   ],
@@ -1122,6 +1122,11 @@
       "source": "packages/app-lib/src/api/instance/synced_servers/types.rs",
       "sourceLine": 94,
       "declaration": "pub(super) struct LocalServer {\n    pub id: String,\n    pub source: ServerSource,\n    pub excluded_synced_server_id: Option<String>,\n    pub data: NbtCompound,\n    pub position: i64,\n}"
+    },
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 31,
+      "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct LocalServer {\n    pub instance_id: String,\n    pub installed: bool,\n    pub eula_accepted: bool,\n    pub running: bool,\n    pub port: u16,\n}"
     }
   ],
   "ProjectionEntry": [
@@ -2812,10 +2817,52 @@
       "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct LocalGame {\n    pub source: PathBuf,\n    pub version_file: PathBuf,\n    pub name: String,\n    pub game_version: String,\n    pub loader: ModLoader,\n    pub loader_version: Option<String>,\n    pub mods: Vec<String>,\n    pub shaderpacks: Vec<String>,\n    pub resourcepacks: Vec<String>,\n    pub worlds: Vec<String>,\n}"
     }
   ],
+  "LogLine": [
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 41,
+      "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct LogLine {\n    pub text: String,\n    pub error: bool,\n}"
+    }
+  ],
+  "ServerEvent": [
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 48,
+      "declaration": "#[serde(tag = \"type\", rename_all = \"camelCase\")]\npub enum ServerEvent {\n    Line(LogLine),\n    /// A stable install step id, translated by the frontend.\n    Stage {\n        stage: String,\n    },\n    State {\n        running: bool,\n        exit_code: Option<i32>,\n    },\n}"
+    }
+  ],
+  "Property": [
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 61,
+      "declaration": "pub struct Property {\n    pub key: String,\n    pub value: String,\n}"
+    }
+  ],
+  "Console": [
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 66,
+      "declaration": "struct Console {\n    lines: VecDeque<LogLine>,\n    events: broadcast::Sender<ServerEvent>,\n}"
+    }
+  ],
+  "Running": [
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 71,
+      "declaration": "struct Running {\n    stdin: tokio::sync::Mutex<ChildStdin>,\n    child: tokio::sync::Mutex<Option<Child>>,\n}"
+    }
+  ],
+  "LaunchTarget": [
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 223,
+      "declaration": "enum LaunchTarget {\n    Jar(String),\n    ArgsFile(String),\n}"
+    }
+  ],
   "SetupStatus": [
     {
       "source": "packages/app-lib/src/state/gecl/mod.rs",
-      "sourceLine": 20,
+      "sourceLine": 21,
       "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct SetupStatus {\n    pub needs_directory: bool,\n    pub needs_account: bool,\n    pub data_directory: Option<String>,\n}"
     }
   ],

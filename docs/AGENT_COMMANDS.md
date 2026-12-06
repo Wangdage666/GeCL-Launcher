@@ -313,7 +313,7 @@ Start-Process .\gecl.exe -WindowStyle Hidden
 
 ## 全部接口逐条说明
 
-本表按当前源码注册表整理，共 **300 条应用接口**。接口注册与实际可用性分开说明；没有把上游平台功能当作已经开放的 GeCL 本地功能。
+本表按当前源码注册表整理，共 **314 条应用接口**。接口注册与实际可用性分开说明；没有把上游平台功能当作已经开放的 GeCL 本地功能。
 
 每条都列出用途、参数意义、结果、数据影响及调用模板。外层参数是 camelCase；嵌套对象必须遵守自己的字段格式。尖括号内容均为需要替换的占位值，不是能直接照抄执行的真实 ID。无参数接口传 `{}`。
 
@@ -322,7 +322,7 @@ Start-Process .\gecl.exe -WindowStyle Hidden
 - [Modrinth 查询与缓存（18 条）](#api-cache)
 - [游戏文件与系统保存对话框（12 条）](#api-files)
 - [上游好友兼容接口（4 条）](#api-friends)
-- [GeCL 专用功能与 CurseForge（30 条）](#api-gecl)
+- [GeCL 专用功能与 CurseForge（44 条）](#api-gecl)
 - [其他启动器目录识别（3 条）](#api-import)
 - [安装任务与整合包（21 条）](#api-install)
 - [游戏、内容、分组、截图与同步（97 条）](#api-instance)
@@ -2028,6 +2028,20 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 | [`launch_progress`](#cmd-gecl-launch_progress) | 读取游戏启动进度 | 本地查询 |
 | [`pack_artwork`](#cmd-gecl-pack_artwork) | 预览本地整合包名称与图标 | 写入操作 |
 | [`preview_folder`](#cmd-gecl-preview_folder) | 扫描已有游戏版本 | 本地查询 |
+| [`server_accept_eula`](#cmd-gecl-server_accept_eula) | 同意 Minecraft EULA | 写入操作 |
+| [`server_clear_console`](#cmd-gecl-server_clear_console) | 清空服务器控制台缓存 | 写入操作 |
+| [`server_console`](#cmd-gecl-server_console) | 订阅服务器控制台 | 本地查询 |
+| [`server_console_close`](#cmd-gecl-server_console_close) | 取消订阅服务器控制台 | 本地查询 |
+| [`server_create`](#cmd-gecl-server_create) | 创建本地服务器 | 写入操作 |
+| [`server_install`](#cmd-gecl-server_install) | 安装或重装服务器端 | 写入操作 |
+| [`server_kill`](#cmd-gecl-server_kill) | 强制结束本地服务器 | 写入操作 |
+| [`server_lan_address`](#cmd-gecl-server_lan_address) | 获取局域网地址 | 本地查询 |
+| [`server_list`](#cmd-gecl-server_list) | 列出本地服务器 | 本地查询 |
+| [`server_properties`](#cmd-gecl-server_properties) | 读取 server.properties | 本地查询 |
+| [`server_send`](#cmd-gecl-server_send) | 向服务器发送控制台命令 | 写入操作 |
+| [`server_set_properties`](#cmd-gecl-server_set_properties) | 写入 server.properties | 写入操作 |
+| [`server_start`](#cmd-gecl-server_start) | 启动本地服务器 | 写入操作 |
+| [`server_stop`](#cmd-gecl-server_stop) | 停止本地服务器 | 写入操作 |
 | [`setup_status`](#cmd-gecl-setup_status) | 查询首次设置缺项 | 本地查询 |
 | [`update_cancel`](#cmd-gecl-update_cancel) | 取消 GeCL 更新下载 | 写入操作 |
 | [`update_check`](#cmd-gecl-update_check) | 检查 GeCL 新版本 | 查询／缓存 |
@@ -2064,7 +2078,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|appearance_discard_background' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:129`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:143`（相对源码根目录）。
 
 <a id="cmd-gecl-appearance_get"></a>
 
@@ -2084,7 +2098,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|appearance_get' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:99`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:113`（相对源码根目录）。
 
 <a id="cmd-gecl-appearance_import_background"></a>
 
@@ -2114,7 +2128,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|appearance_import_background' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:119`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:133`（相对源码根目录）。
 
 <a id="cmd-gecl-appearance_set"></a>
 
@@ -2154,7 +2168,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|appearance_set' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:108`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:122`（相对源码根目录）。
 
 <a id="cmd-gecl-cache_artwork"></a>
 
@@ -2184,7 +2198,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|cache_artwork' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:58`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:72`（相对源码根目录）。
 
 <a id="cmd-gecl-cancel_import"></a>
 
@@ -2214,7 +2228,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|cancel_import' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:219`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:233`（相对源码根目录）。
 
 <a id="cmd-gecl-cancel_world_backup"></a>
 
@@ -2244,7 +2258,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|cancel_world_backup' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:85`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:99`（相对源码根目录）。
 
 <a id="cmd-gecl-choose_directory"></a>
 
@@ -2274,7 +2288,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|choose_directory' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:151`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:165`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_cancel"></a>
 
@@ -2304,7 +2318,7 @@ bytes 是 0–255 的字节数组。createOnly=true 表示只能新建；false �
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_cancel' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:290`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:304`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_changelog"></a>
 
@@ -2336,7 +2350,7 @@ id 为 CF 项目数字 ID，fileId 为该项目的文件数字 ID；返回更新
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_changelog' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:257`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:271`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_description"></a>
 
@@ -2366,7 +2380,7 @@ id 为 CF 项目数字 ID，fileId 为该项目的文件数字 ID；返回更新
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_description' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:246`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:260`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_file"></a>
 
@@ -2398,7 +2412,7 @@ id 为 CF 项目数字 ID，fileId 为该项目的文件数字 ID；返回更新
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_file' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:250`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:264`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_files"></a>
 
@@ -2436,7 +2450,7 @@ id 为 CF 项目数字 ID，fileId 为该项目的文件数字 ID；返回更新
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_files' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:239`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:253`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_install"></a>
 
@@ -2474,7 +2488,7 @@ id 为 CF 项目数字 ID，fileId 为该项目的文件数字 ID；返回更新
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_install' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:261`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:275`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_installed"></a>
 
@@ -2494,7 +2508,7 @@ id 为 CF 项目数字 ID，fileId 为该项目的文件数字 ID；返回更新
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_installed' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:295`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:309`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_project"></a>
 
@@ -2524,7 +2538,7 @@ id 为 CF 项目数字 ID，fileId 为该项目的文件数字 ID；返回更新
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_project' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:235`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:249`（相对源码根目录）。
 
 <a id="cmd-gecl-curseforge_search"></a>
 
@@ -2560,7 +2574,7 @@ request 支持关键词、MC 版本、加载器、分类和分页；返回项目
 .\gecl-agent.exe invoke 'plugin:gecl|curseforge_search' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:229`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:243`（相对源码根目录）。
 
 <a id="cmd-gecl-dismiss_launch"></a>
 
@@ -2590,7 +2604,7 @@ request 支持关键词、MC 版本、加载器、分类和分页；返回项目
 .\gecl-agent.exe invoke 'plugin:gecl|dismiss_launch' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:139`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:153`（相对源码根目录）。
 
 <a id="cmd-gecl-finish_setup"></a>
 
@@ -2610,7 +2624,7 @@ request 支持关键词、MC 版本、加载器、分类和分页；返回项目
 .\gecl-agent.exe invoke 'plugin:gecl|finish_setup' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:159`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:173`（相对源码根目录）。
 
 <a id="cmd-gecl-import_folder"></a>
 
@@ -2646,7 +2660,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|import_folder' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:171`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:185`（相对源码根目录）。
 
 <a id="cmd-gecl-launch_progress"></a>
 
@@ -2666,7 +2680,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|launch_progress' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:134`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:148`（相对源码根目录）。
 
 <a id="cmd-gecl-pack_artwork"></a>
 
@@ -2696,7 +2710,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|pack_artwork' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:50`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:64`（相对源码根目录）。
 
 <a id="cmd-gecl-preview_folder"></a>
 
@@ -2726,7 +2740,427 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|preview_folder' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:164`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:178`（相对源码根目录）。
+
+<a id="cmd-gecl-server_accept_eula"></a>
+
+#### `plugin:gecl|server_accept_eula` — 同意 Minecraft EULA
+
+在服务器目录写入 eula=true。只能在用户于界面中明确同意 Minecraft 最终用户许可协议后调用。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。 Rust 返回类型：`Result<()>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_accept_eula' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:415`（相对源码根目录）。
+
+<a id="cmd-gecl-server_clear_console"></a>
+
+#### `plugin:gecl|server_clear_console` — 清空服务器控制台缓存
+
+清除 gecl 内保存的控制台输出，不影响服务器日志文件。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。没有额外结果对象。 Rust 返回类型：`()`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_clear_console' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:460`（相对源码根目录）。
+
+<a id="cmd-gecl-server_console"></a>
+
+#### `plugin:gecl|server_console` — 订阅服务器控制台
+
+返回已缓存的最多 5000 行输出，之后通过 onEvent 推送新输出、安装阶段与运行状态，直到 server_console_close。
+
+**影响与可用性：** 本地查询：不提交业务数据变更；部分读取可能维护缓存。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `subscriptionId` | 是 | String | 调用方生成的控制台订阅 ID，用于 server_console_close 取消推送。 |
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+| `onEvent` | 是 | tauri::ipc::Channel<local_server::ServerEvent> | 服务器控制台事件通道，传字面量 "$channel"，推送输出行、安装阶段与运行状态。 |
+
+**返回：** 数组；每项为：序列化的 local_server::LogLine 数据；字段定义可在 AGENT_TYPES.json 按类型名称查找。 Rust 返回类型：`Result<Vec<local_server::LogLine>>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "subscriptionId": "<订阅ID>",
+  "instanceId": "<游戏ID>",
+  "onEvent": "$channel"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_console' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:431`（相对源码根目录）。
+
+<a id="cmd-gecl-server_console_close"></a>
+
+#### `plugin:gecl|server_console_close` — 取消订阅服务器控制台
+
+按 subscriptionId 停止 server_console 的事件推送。
+
+**影响与可用性：** 本地查询：不提交业务数据变更；部分读取可能维护缓存。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `subscriptionId` | 是 | String | 调用方生成的控制台订阅 ID，用于 server_console_close 取消推送。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。没有额外结果对象。 Rust 返回类型：`()`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "subscriptionId": "<订阅ID>"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_console_close' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:455`（相对源码根目录）。
+
+<a id="cmd-gecl-server_create"></a>
+
+#### `plugin:gecl|server_create` — 创建本地服务器
+
+按名称、游戏版本、加载器和可选的加载器版本创建一个服务器游戏版本，只建立记录与目录，不下载文件；返回 instanceId，随后调用 server_install。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `name` | 是 | String | 新建对象或条目的显示名称，不能代替内部 ID。 |
+| `gameVersion` | 是 | String | Minecraft 版本号，例如 1.20.1。 |
+| `loader` | 是 | theseus::data::ModLoader；可选值 vanilla, forge, fabric, quilt, neoforge | 加载器名称，例如 fabric、forge、quilt 或 neoforge；不是加载器版本号。 |
+| `loaderVersion` | 否 | Option<String> | 加载器版本号，例如 0.16.10 或 47.3.0；省略时使用该游戏版本的稳定版。 此顶层参数允许省略或传 null；其业务差异以本条用途为准。 |
+| `iconPath` | 否 | Option<String> | 本机图片绝对路径；可空语义见对应接口，导出未指定时按游戏现有图标处理。 此顶层参数允许省略或传 null；其业务差异以本条用途为准。 |
+| `iconConfig` | 否 | Option<theseus::data::InstanceIconConfig> | 生成图标配置 InstanceIconConfig；省略表示不使用生成图标。 此顶层参数允许省略或传 null；其业务差异以本条用途为准。 |
+
+**返回：** 字符串。路径类操作返回本机路径，查询类操作返回对应正文或标识；具体用途见本条。 Rust 返回类型：`Result<String>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "name": "测试名称",
+  "gameVersion": "1.20.1",
+  "loader": "vanilla",
+  "loaderVersion": null,
+  "iconPath": null,
+  "iconConfig": null
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_create' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:400`（相对源码根目录）。
+
+<a id="cmd-gecl-server_install"></a>
+
+#### `plugin:gecl|server_install` — 安装或重装服务器端
+
+准备 Java 并下载官方服务端或运行 Fabric/Quilt/Forge/NeoForge 安装器，记录启动方式后把游戏版本标记为已安装。服务器运行中会拒绝。安装输出写入服务器控制台。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。 Rust 返回类型：`Result<()>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_install' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:412`（相对源码根目录）。
+
+<a id="cmd-gecl-server_kill"></a>
+
+#### `plugin:gecl|server_kill` — 强制结束本地服务器
+
+立即结束服务器进程，未保存的世界数据可能丢失。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。 Rust 返回类型：`Result<()>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_kill' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:424`（相对源码根目录）。
+
+<a id="cmd-gecl-server_lan_address"></a>
+
+#### `plugin:gecl|server_lan_address` — 获取局域网地址
+
+返回本机用于局域网联机的 IPv4 地址，无法判断时返回 null。
+
+**影响与可用性：** 本地查询：不提交业务数据变更；部分读取可能维护缓存。
+
+**参数：** 无，传 `{}`。
+
+**返回：** 字符串。路径类操作返回本机路径，查询类操作返回对应正文或标识；具体用途见本条。 找不到或没有对应结果时为 null。 Rust 返回类型：`Option<String>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_lan_address' '{}'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:471`（相对源码根目录）。
+
+<a id="cmd-gecl-server_list"></a>
+
+#### `plugin:gecl|server_list` — 列出本地服务器
+
+返回所有本地服务器游戏版本的 instanceId、是否已安装、是否已同意 EULA、是否正在运行和 server.properties 中的端口。
+
+**影响与可用性：** 本地查询：不提交业务数据变更；部分读取可能维护缓存。
+
+**参数：** 无，传 `{}`。
+
+**返回：** 数组；每项为：序列化的 local_server::LocalServer 数据；字段定义可在 AGENT_TYPES.json 按类型名称查找。 Rust 返回类型：`Result<Vec<local_server::LocalServer>>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_list' '{}'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:397`（相对源码根目录）。
+
+<a id="cmd-gecl-server_properties"></a>
+
+#### `plugin:gecl|server_properties` — 读取 server.properties
+
+解析服务器目录中的 server.properties，返回键值对（已解码 \u 转义）；文件不存在时返回空列表。
+
+**影响与可用性：** 本地查询：不提交业务数据变更；部分读取可能维护缓存。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+
+**返回：** 数组；每项为：序列化的 local_server::Property 数据；字段定义可在 AGENT_TYPES.json 按类型名称查找。 Rust 返回类型：`Result<Vec<local_server::Property>>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_properties' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:463`（相对源码根目录）。
+
+<a id="cmd-gecl-server_send"></a>
+
+#### `plugin:gecl|server_send` — 向服务器发送控制台命令
+
+把一行命令写入运行中服务器的标准输入，并在控制台回显。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+| `command` | 是 | String | 要写入服务器标准输入的一行控制台命令，不带开头的斜杠也可以，例如 say hello。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。 Rust 返回类型：`Result<()>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>",
+  "command": "list"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_send' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:427`（相对源码根目录）。
+
+<a id="cmd-gecl-server_set_properties"></a>
+
+#### `plugin:gecl|server_set_properties` — 写入 server.properties
+
+用给定键值对更新 server.properties，保留注释与原有顺序，非 ASCII 字符写成 \u 转义；重启服务器后生效。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+| `entries` | 是 | Vec<local_server::Property> | server.properties 键值对数组，每项为 {key, value}；未列出的已有键会被删除，注释保留。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。 Rust 返回类型：`Result<()>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>",
+  "entries": [
+    "<按 local_server::Property 声明填写的完整值>"
+  ]
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_set_properties' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:466`（相对源码根目录）。
+
+<a id="cmd-gecl-server_start"></a>
+
+#### `plugin:gecl|server_start` — 启动本地服务器
+
+以游戏版本的 Java、内存、JVM 参数与环境变量启动服务端（nogui），标准输入输出接入 gecl 控制台。需已安装且已同意 EULA。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。 Rust 返回类型：`Result<()>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_start' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:418`（相对源码根目录）。
+
+<a id="cmd-gecl-server_stop"></a>
+
+#### `plugin:gecl|server_stop` — 停止本地服务器
+
+向服务器发送 stop 让其保存并退出；60 秒内未退出则强制结束进程。
+
+**影响与可用性：** 写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。
+
+| 参数 | 必填 | 类型／取值 | 具体含义 |
+|---|---|---|---|
+| `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
+
+**返回：** 成功时 result 为 null；失败时返回统一 error。 Rust 返回类型：`Result<()>`。
+
+调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
+
+把下列 JSON 保存为 UTF-8 的 `args.json`（替换占位值后调用）：
+
+```json
+{
+  "instanceId": "<游戏ID>"
+}
+```
+
+```powershell
+.\gecl-agent.exe invoke 'plugin:gecl|server_stop' '@args.json'
+```
+
+源码位置：`apps/app/src/api/gecl.rs:421`（相对源码根目录）。
 
 <a id="cmd-gecl-setup_status"></a>
 
@@ -2746,7 +3180,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|setup_status' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:144`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:158`（相对源码根目录）。
 
 <a id="cmd-gecl-update_cancel"></a>
 
@@ -2766,7 +3200,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|update_cancel' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:342`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:356`（相对源码根目录）。
 
 <a id="cmd-gecl-update_check"></a>
 
@@ -2786,7 +3220,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|update_check' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:316`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:330`（相对源码根目录）。
 
 <a id="cmd-gecl-update_download"></a>
 
@@ -2816,7 +3250,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|update_download' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:325`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:339`（相对源码根目录）。
 
 <a id="cmd-gecl-update_install"></a>
 
@@ -2836,7 +3270,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|update_install' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:349`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:363`（相对源码根目录）。
 
 <a id="cmd-gecl-world_backup"></a>
 
@@ -2876,7 +3310,7 @@ restore=false 将世界写成 archive ZIP；true 从 ZIP 恢复并覆盖现存�
 .\gecl-agent.exe invoke 'plugin:gecl|world_backup' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:71`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:85`（相对源码根目录）。
 
 <a id="cmd-gecl-world_backup_directory"></a>
 
@@ -2896,7 +3330,7 @@ restore=false 将世界写成 archive ZIP；true 从 ZIP 恢复并覆盖现存�
 .\gecl-agent.exe invoke 'plugin:gecl|world_backup_directory' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:68`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:82`（相对源码根目录）。
 
 <a id="api-import"></a>
 

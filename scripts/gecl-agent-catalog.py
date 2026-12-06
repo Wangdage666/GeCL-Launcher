@@ -156,6 +156,13 @@ def schema_for(kind):
 
 
 PARAMS = dict(line.split('|', 1) for line in '''
+command|要写入服务器标准输入的一行控制台命令，不带开头的斜杠也可以，例如 say hello。
+entries|server.properties 键值对数组，每项为 {key, value}；未列出的已有键会被删除，注释保留。
+gameVersion|Minecraft 版本号，例如 1.20.1。
+iconConfig|生成图标配置 InstanceIconConfig；省略表示不使用生成图标。
+loaderVersion|加载器版本号，例如 0.16.10 或 47.3.0；省略时使用该游戏版本的稳定版。
+onEvent|服务器控制台事件通道，传字面量 "$channel"，推送输出行、安装阶段与运行状态。
+subscriptionId|调用方生成的控制台订阅 ID，用于 server_console_close 取消推送。
 addToRecents|是否把生成图标的配置加入最近使用列表。
 address|Minecraft 服务器地址，可包含端口，例如 play.example.com:25565。
 archive|备份 ZIP 的本机绝对路径；备份时为输出文件，恢复时为已有输入文件。
@@ -517,6 +524,7 @@ VALUES = {
     'projectId': '<Modrinth项目ID>', 'versionId': '<Modrinth版本ID>',
     'jobId': '<任务UUID>', 'user': '<账户UUID>', 'uuid': '<进程记录UUID>',
     'id': '<对象ID>', 'userId': '<平台用户ID>', 'profileId': '<Minecraft档案UUID>',
+    'subscriptionId': '<订阅ID>', 'command': 'list', 'gameVersion': '1.20.1',
     'name': '测试名称', 'newName': '新名称', 'query': 'AppleSkin', 'loader': 'fabric',
     'version': 17, 'javaVersion': 17, 'majorVersion': 17, 'limit': 10, 'index': 0,
     'cursor': 0, 'size': 128, 'level': 'info', 'message': 'Agent 测试日志',

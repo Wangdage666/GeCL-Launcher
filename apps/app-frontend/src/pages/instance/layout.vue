@@ -18,6 +18,7 @@
 				@unlinked="refreshInstance"
 			/>
 			<UpdateToPlayModal ref="updateToPlayModal" :instance="instance" />
+			<EulaModal ref="eulaModal" />
 			<SharedInstanceUpdateModal
 				ref="sharedInstanceUpdateModal"
 				@accepted="hideAcceptedSharedInstanceUpdate"
@@ -33,6 +34,7 @@
 				:instance="instance"
 				:icon-src="icon"
 				:is-server-instance="isServerInstance"
+				:local-server="!!localServer"
 				:show-instance-play-time="showInstancePlayTime"
 				:time-played="timePlayed"
 				:playing="playing"
@@ -95,6 +97,7 @@ import {
 	ImageIcon,
 	PlayIcon,
 	PlusIcon,
+	ServerIcon,
 	StopCircleIcon,
 	TerminalSquareIcon,
 	UserPlusIcon,
@@ -128,6 +131,16 @@ import { useAppEvent } from '@/composables/use-app-event'
 import { useAppSettings } from '@/composables/use-app-settings.ts'
 import { handleSevereError } from '@/composables/use-error.js'
 import { useInstanceConsole } from '@/composables/useInstanceConsole'
+import EulaModal from '@/features/gecl/server/eula-modal.vue'
+import {
+	acceptServerEula,
+	installingServers,
+	installServer,
+	localServers,
+	refreshServers,
+	startServer,
+	stopServer,
+} from '@/features/gecl/server/store'
 import InstanceSettingsModal from '@/features/instances/settings-modal/index.vue'
 import { trackEvent } from '@/helpers/analytics'
 import { toError } from '@/helpers/errors'
@@ -192,6 +205,8 @@ const messages = defineMessages({
 	screenshotsTab: { id: 'app.instance.tab.screenshots', defaultMessage: 'Screenshots' },
 	worldsTab: { id: 'app.instance.tab.worlds', defaultMessage: 'Worlds' },
 	logsTab: { id: 'app.instance.tab.logs', defaultMessage: 'Logs' },
+	serverConsoleTab: { id: 'gecl.server.tab.console', defaultMessage: '控制台' },
+	serverSettingsTab: { id: 'gecl.server.tab.settings', defaultMessage: '服务器设置' },
 	shareTab: { id: 'app.instance.tab.share', defaultMessage: 'Share' },
 	shortcutCreated: {
 		id: 'app.instance.shortcut.created',
@@ -303,7 +318,12 @@ const processesQuery = useQuery(
 		enabled: !!instanceId.value,
 	})),
 )
-const playing = computed(() => (processesQuery.data.value?.length ?? 0) > 0)
+const localServer = computed(() => localServers.value[instanceId.value])
+const eulaModal = ref<InstanceType<typeof EulaModal>>()
+watch(instanceId, () => void refreshServers().catch(() => {}), { immediate: true })
+const playing = computed(() =>
+	localServer.value ? localServer.value.running : (processesQuery.data.value?.length ?? 0) > 0,
+)
 
 async function ensureCriticalContent(targetInstanceId: string) {
 	await queryClient.ensureQueryData(
@@ -463,7 +483,36 @@ async function refreshInstance() {
 }
 
 async function refreshPlayState() {
-	await processesQuery.refetch()
+	if (localServer.value) await refreshServers()
+	else await processesQuery.refetch()
+}
+
+/** Local servers start from the same play button, after the EULA has been accepted once. */
+async function startLocalServer() {
+	const server = localServer.value
+	if (!server || loading.value) return
+	if (!server.installed) return installLocalServer()
+	if (!server.eulaAccepted) {
+		if (!(await eulaModal.value?.ask())) return
+		await acceptServerEula(server.instanceId)
+	}
+	loading.value = true
+	try {
+		await startServer(server.instanceId)
+		if (route.name !== 'InstanceServerConsole') await router.push(`${basePath.value}/console`)
+	} catch (error) {
+		handleError(toError(error))
+	} finally {
+		loading.value = false
+	}
+}
+
+async function installLocalServer() {
+	const server = localServer.value
+	if (!server || installingServers.value[server.instanceId]) return
+	if (route.name !== 'InstanceServerConsole') await router.push(`${basePath.value}/console`)
+	await installServer(server.instanceId).catch((error) => handleError(toError(error)))
+	await refreshInstance()
 }
 
 watch(
@@ -501,6 +550,27 @@ const currentUserCanUseSharedInstances = sharedInstanceState.currentUserCanUseSh
 const showShareTab = computed(() => false)
 
 const tabs = computed(() => {
+	if (localServer.value) {
+		return [
+			{ label: formatMessage(messages.contentTab), href: `${basePath.value}`, icon: BoxesIcon },
+			{
+				label: formatMessage(messages.serverConsoleTab),
+				href: `${basePath.value}/console`,
+				icon: TerminalSquareIcon,
+			},
+			{
+				label: formatMessage(messages.serverSettingsTab),
+				href: `${basePath.value}/server`,
+				icon: ServerIcon,
+			},
+			{
+				label: formatMessage(messages.filesTab),
+				href: `${basePath.value}/files`,
+				icon: FolderOpenIcon,
+			},
+		]
+	}
+
 	const instanceTabs = [
 		{
 			label: formatMessage(messages.contentTab),
@@ -625,6 +695,7 @@ function handleSharedInstanceUpdateComplete(successful: boolean) {
 }
 
 const startInstance = async (context: string) => {
+	if (localServer.value) return startLocalServer()
 	if (!instance.value || instance.value.quarantined) return
 	if (checkingSharedInstanceLaunch.value || loading.value || playing.value) return
 
@@ -677,6 +748,12 @@ const startInstance = async (context: string) => {
 const stopInstance = async (context: string) => {
 	const currentInstance = instance.value
 	if (!currentInstance) return
+	if (localServer.value) {
+		stopping.value = true
+		await stopServer(currentInstance.id).catch((error) => handleError(toError(error)))
+		stopping.value = false
+		return
+	}
 	stopping.value = true
 	await kill(currentInstance.id).catch((error) => handleError(toError(error)))
 	stopping.value = false
@@ -722,6 +799,7 @@ async function browseServers() {
 }
 
 const repairInstance = async () => {
+	if (localServer.value) return installLocalServer()
 	const currentInstance = instance.value
 	if (!currentInstance || currentInstance.quarantined) return
 	if (

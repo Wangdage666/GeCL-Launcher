@@ -1490,6 +1490,33 @@
   "gecl.ui.confirm-prompt": {
     "defaultMessage": "確認のため、下に <b>{text}</b> と入力してください："
   },
+  "gecl.ui.console.empty-instance": {
+    "defaultMessage": "右上からゲームを起動すると、ここにリアルタイムのログが表示されます。"
+  },
+  "gecl.ui.console.empty-server": {
+    "defaultMessage": "右上の「サーバーを起動」を押すと、ここにサーバーの出力が表示されます。"
+  },
+  "gecl.ui.console.level-debug": {
+    "defaultMessage": "デバッグ"
+  },
+  "gecl.ui.console.level-error": {
+    "defaultMessage": "エラー"
+  },
+  "gecl.ui.console.level-info": {
+    "defaultMessage": "情報"
+  },
+  "gecl.ui.console.level-trace": {
+    "defaultMessage": "トレース"
+  },
+  "gecl.ui.console.level-warn": {
+    "defaultMessage": "警告"
+  },
+  "gecl.ui.console.send-command": {
+    "defaultMessage": "コマンドを入力"
+  },
+  "gecl.ui.console.server-not-running": {
+    "defaultMessage": "サーバーは起動していません"
+  },
   "gecl.ui.copy-info": {
     "defaultMessage": "情報をコピー"
   },

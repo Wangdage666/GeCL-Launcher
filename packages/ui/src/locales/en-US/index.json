@@ -1490,6 +1490,33 @@
   "gecl.ui.confirm-prompt": {
     "defaultMessage": "To confirm, type <b>{text}</b> below:"
   },
+  "gecl.ui.console.empty-instance": {
+    "defaultMessage": "Launch the game from the top right to see live logs here."
+  },
+  "gecl.ui.console.empty-server": {
+    "defaultMessage": "Click \"Start server\" in the top right and the server output will show up here."
+  },
+  "gecl.ui.console.level-debug": {
+    "defaultMessage": "Debug"
+  },
+  "gecl.ui.console.level-error": {
+    "defaultMessage": "Error"
+  },
+  "gecl.ui.console.level-info": {
+    "defaultMessage": "Info"
+  },
+  "gecl.ui.console.level-trace": {
+    "defaultMessage": "Trace"
+  },
+  "gecl.ui.console.level-warn": {
+    "defaultMessage": "Warn"
+  },
+  "gecl.ui.console.send-command": {
+    "defaultMessage": "Send a command"
+  },
+  "gecl.ui.console.server-not-running": {
+    "defaultMessage": "The server isn't running"
+  },
   "gecl.ui.copy-info": {
     "defaultMessage": "Copy info"
   },

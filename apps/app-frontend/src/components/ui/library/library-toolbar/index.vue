@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PlusIcon, SearchIcon, SquarePlusIcon } from '@modrinth/assets'
+import { PlusIcon, SearchIcon, ServerIcon, SquarePlusIcon } from '@modrinth/assets'
 import { Button, defineMessages, Input, useVIntl } from '@modrinth/ui'
 import { computed, inject } from 'vue'
 
@@ -10,10 +10,12 @@ import { useLibrary } from '@/components/ui/library/use-library'
 
 const { search, selectedLibraryInstances, openNewGroupModal } = useLibrary()
 const showFolderImport = inject<() => void>('showFolderImport')
+const showCreateServer = inject<() => void>('showCreateServer')
 const showCreationModal = inject<() => void>('showCreationModal')
 const { formatMessage } = useVIntl()
 const messages = defineMessages({
 	importFolder: { id: 'gecl.welcome.import-folder', defaultMessage: '导入已有游戏' },
+	createServer: { id: 'gecl.welcome.create-server', defaultMessage: '创建服务器' },
 	search: { id: 'app.library.search.placeholder', defaultMessage: 'Search' },
 	newGroup: { id: 'app.library.group.new', defaultMessage: 'New group' },
 	newInstance: { id: 'app.library.instance.new', defaultMessage: 'New instance' },
@@ -40,6 +42,9 @@ function openNewGroup() {
 				wrapper-class="min-w-[16rem] flex-1"
 			/>
 			<Button @click="showFolderImport?.()">{{ formatMessage(messages.importFolder) }}</Button>
+			<Button @click="showCreateServer?.()"
+				><ServerIcon />{{ formatMessage(messages.createServer) }}</Button
+			>
 			<Button @click="openNewGroup">
 				<SquarePlusIcon />
 				{{ formatMessage(messages.newGroup) }}

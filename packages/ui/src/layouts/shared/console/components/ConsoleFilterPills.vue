@@ -19,14 +19,14 @@ type FilterValue = LogLevel | 'all'
 const { formatMessage } = useVIntl()
 
 const ALWAYS_VISIBLE: Array<{ id: LogLevel; label: string }> = [
-	{ id: 'error', label: 'Error' },
-	{ id: 'warn', label: 'Warn' },
-	{ id: 'info', label: 'Info' },
+	{ id: 'error', label: formatMessage(geclUiMessages.levelError) },
+	{ id: 'warn', label: formatMessage(geclUiMessages.levelWarn) },
+	{ id: 'info', label: formatMessage(geclUiMessages.levelInfo) },
 ]
 
 const CONDITIONAL_OPTIONS: Array<{ id: ConditionalLevel; label: string }> = [
-	{ id: 'debug', label: 'Debug' },
-	{ id: 'trace', label: 'Trace' },
+	{ id: 'debug', label: formatMessage(geclUiMessages.levelDebug) },
+	{ id: 'trace', label: formatMessage(geclUiMessages.levelTrace) },
 ]
 
 const props = defineProps<{

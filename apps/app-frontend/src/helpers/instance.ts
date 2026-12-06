@@ -7,6 +7,8 @@ import type { Labrinth } from '@modrinth/api-client'
 import type { ContentItem, ContentOwner } from '@modrinth/ui'
 import { convertFileSrc, invoke } from '@tauri-apps/api/core'
 
+import { openLocalServer } from '@/features/gecl/server/store'
+
 import type { InstallJobSnapshot, SharedInstanceUpdateDiff } from './install'
 import type {
 	CacheBehaviour,
@@ -607,6 +609,8 @@ export async function run(
 	instanceId: string,
 	serverAddress: string | null = null,
 ): Promise<unknown> {
+	// Local servers have no game client; their page has the start button and console.
+	if (openLocalServer(instanceId)) return null
 	return await invoke('plugin:instance|instance_run', { instanceId, serverAddress })
 }
 

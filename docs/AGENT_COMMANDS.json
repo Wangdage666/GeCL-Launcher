@@ -1942,7 +1942,7 @@
     "command": "plugin:gecl|appearance_discard_background",
     "rustSignature": "fn appearance_discard_background(id: String) -> Result<()>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 129,
+    "sourceLine": 143,
     "title": "清理未使用的背景副本",
     "description": "删除应用缓存的背景图片副本；后台会保留仍被当前外观设置引用的图片，不删除原照片。",
     "effect": "delete",
@@ -1973,7 +1973,7 @@
     "command": "plugin:gecl|appearance_get",
     "rustSignature": "fn appearance_get<R: tauri::Runtime>( app: tauri::AppHandle<R>, ) -> Result<theseus::gecl::appearance::Appearance>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 99,
+    "sourceLine": 113,
     "title": "读取主题色与背景设置",
     "description": "返回 preferences，以及已保存背景副本的 id/path；不打开设置窗口。",
     "effect": "read",
@@ -1994,7 +1994,7 @@
     "command": "plugin:gecl|appearance_import_background",
     "rustSignature": "fn appearance_import_background<R: tauri::Runtime>( app: tauri::AppHandle<R>, source: PathBuf, ) -> Result<theseus::gecl::appearance::Background>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 119,
+    "sourceLine": 133,
     "title": "导入背景照片",
     "description": "读取 source 图片，规范化并保存应用副本，返回 id/path；原图不变，之后用 appearance_set 启用。",
     "effect": "write",
@@ -2025,7 +2025,7 @@
     "command": "plugin:gecl|appearance_set",
     "rustSignature": "fn appearance_set<R: tauri::Runtime>( app: tauri::AppHandle<R>, preferences: theseus::gecl::appearance::Preferences, window: Option<theseus::gecl::appearance::WindowAppearance>, ) -> Result<theseus::gecl::appearance::Appearance>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 108,
+    "sourceLine": 122,
     "title": "保存外观配置",
     "description": "保存主题色、背景开关和效果参数；可同时传 window 保存明暗模式、阴影和系统标题栏选项。",
     "effect": "write",
@@ -2078,7 +2078,7 @@
     "command": "plugin:gecl|cache_artwork",
     "rustSignature": "fn cache_artwork<R: tauri::Runtime>(app: tauri::AppHandle<R>, source: PathBuf) -> Result<PathBuf>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 58,
+    "sourceLine": 72,
     "title": "缓存一张自定义图标",
     "description": "将 source 图片校验并规范化为应用 PNG 缓存，返回缓存路径；不会自动替换某个游戏图标。",
     "effect": "write",
@@ -2109,7 +2109,7 @@
     "command": "plugin:gecl|cancel_import",
     "rustSignature": "fn cancel_import(job_id: String) -> Result<()>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 219,
+    "sourceLine": 233,
     "title": "取消本地游戏文件夹导入",
     "description": "按 import_folder 的 jobId 发出取消信号；要使用与导入时相同的编号。",
     "effect": "write",
@@ -2140,7 +2140,7 @@
     "command": "plugin:gecl|cancel_world_backup",
     "rustSignature": "fn cancel_world_backup(job_id: String)",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 85,
+    "sourceLine": 99,
     "title": "取消存档备份或恢复任务",
     "description": "按 world_backup 的 jobId 取消准备/复制过程；最终目录提交阶段不做半途取消。",
     "effect": "write",
@@ -2171,7 +2171,7 @@
     "command": "plugin:gecl|choose_directory",
     "rustSignature": "fn choose_directory<R: tauri::Runtime>( app: tauri::AppHandle<R>, path: PathBuf, ) -> Result<()>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 151,
+    "sourceLine": 165,
     "title": "设置首次游戏数据目录",
     "description": "设置或迁移应用的游戏数据目录，可能涉及文件操作；这不是仅改变下载对话框的默认文件夹。",
     "effect": "write",
@@ -2202,7 +2202,7 @@
     "command": "plugin:gecl|curseforge_cancel",
     "rustSignature": "fn curseforge_cancel(job_id: uuid::Uuid)",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 290,
+    "sourceLine": 304,
     "title": "取消 CurseForge 安装任务",
     "description": "按 curseforge_install 的 UUID jobId 请求取消；不会取消 Modrinth 的安装任务。",
     "effect": "write",
@@ -2234,7 +2234,7 @@
     "command": "plugin:gecl|curseforge_changelog",
     "rustSignature": "fn curseforge_changelog(id: u64, file_id: u64) -> Result<String>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 257,
+    "sourceLine": 271,
     "title": "读取 CF 文件更新日志",
     "description": "id 为 CF 项目数字 ID，fileId 为该项目的文件数字 ID；返回更新日志文本。",
     "effect": "network_read",
@@ -2274,7 +2274,7 @@
     "command": "plugin:gecl|curseforge_description",
     "rustSignature": "fn curseforge_description(id: u64) -> Result<String>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 246,
+    "sourceLine": 260,
     "title": "读取 CF 项目介绍",
     "description": "按 CF 项目数字 ID 获取原作者完整 HTML 介绍；首选现有官方或镜像接口，失败或为空时通过 CFWidget 的公开项目数据补取，并校验项目 ID 与游戏类型。不下载模组。",
     "effect": "network_read",
@@ -2306,7 +2306,7 @@
     "command": "plugin:gecl|curseforge_file",
     "rustSignature": "fn curseforge_file( id: u64, file_id: u64, ) -> Result<theseus::curseforge::File>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 250,
+    "sourceLine": 264,
     "title": "读取一个 CF 文件版本",
     "description": "返回指定项目与文件的版本资料、下载信息及依赖信息，不开始安装。",
     "effect": "network_read",
@@ -2346,7 +2346,7 @@
     "command": "plugin:gecl|curseforge_files",
     "rustSignature": "fn curseforge_files( id: u64, request: theseus::curseforge::Search, ) -> Result<theseus::curseforge::Page<theseus::curseforge::File>>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 239,
+    "sourceLine": 253,
     "title": "列出 CF 项目兼容文件",
     "description": "按 request 中的 Minecraft 版本、加载器、分页条件查询该项目可用文件。",
     "effect": "network_read",
@@ -2391,7 +2391,7 @@
     "command": "plugin:gecl|curseforge_install",
     "rustSignature": "fn curseforge_install( job_id: uuid::Uuid, instance_id: String, project_id: u64, file_id: Option<u64>, on_progress: tauri::ipc::Channel<theseus::curseforge::InstallProgress>, ) -> Result<Vec<String>>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 261,
+    "sourceLine": 275,
     "title": "安装 CF 模组及必需依赖",
     "description": "向 instanceId 指定游戏安装 projectId；省略 fileId 时按目标游戏兼容条件选择文件。支持 jobId 取消和进度通道。",
     "effect": "write",
@@ -2459,7 +2459,7 @@
     "command": "plugin:gecl|curseforge_installed",
     "rustSignature": "fn curseforge_installed() -> Result<std::collections::HashMap<String, Vec<u64>>>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 295,
+    "sourceLine": 309,
     "title": "查询已安装 CF 项目索引",
     "description": "返回游戏 ID 到 CF 项目数字 ID 列表的映射，供判断某版本是否装过某项目。",
     "effect": "read",
@@ -2480,7 +2480,7 @@
     "command": "plugin:gecl|curseforge_project",
     "rustSignature": "fn curseforge_project(id: u64) -> Result<theseus::curseforge::Project>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 235,
+    "sourceLine": 249,
     "title": "读取 CF 项目资料",
     "description": "获取项目名称、作者、图标、下载量与链接；不会下载模组文件。",
     "effect": "network_read",
@@ -2512,7 +2512,7 @@
     "command": "plugin:gecl|curseforge_search",
     "rustSignature": "fn curseforge_search( request: theseus::curseforge::Search, ) -> Result<theseus::curseforge::Page<theseus::curseforge::Project>>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 229,
+    "sourceLine": 243,
     "title": "搜索 CF 模组",
     "description": "request 支持关键词、MC 版本、加载器、分类和分页；返回项目列表及分页信息，数字 ID 与 Modrinth ID 不通用。",
     "effect": "network_read",
@@ -2549,7 +2549,7 @@
     "command": "plugin:gecl|dismiss_launch",
     "rustSignature": "fn dismiss_launch(id: uuid::Uuid)",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 139,
+    "sourceLine": 153,
     "title": "关闭一条已结束的启动提示",
     "description": "只隐藏对应启动进度记录，不会终止 Minecraft 进程。",
     "effect": "write",
@@ -2581,7 +2581,7 @@
     "command": "plugin:gecl|finish_setup",
     "rustSignature": "fn finish_setup() -> Result<()>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 159,
+    "sourceLine": 173,
     "title": "完成首次设置标记",
     "description": "确认首次目录/账户设置流程已完成；不自动添加 Player，也不负责安装 Minecraft。",
     "effect": "write",
@@ -2602,7 +2602,7 @@
     "command": "plugin:gecl|import_folder",
     "rustSignature": "fn import_folder( job_id: String, source: PathBuf, version_file: PathBuf, on_progress: tauri::ipc::Channel<(u64, u64)>, ) -> Result<String>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 171,
+    "sourceLine": 185,
     "title": "导入已有游戏文件夹",
     "description": "source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述路径；复制、识别并创建本机游戏，返回新游戏 ID。",
     "effect": "write",
@@ -2654,7 +2654,7 @@
     "command": "plugin:gecl|launch_progress",
     "rustSignature": "fn launch_progress() -> Vec<theseus::launch_progress::LaunchProgress>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 134,
+    "sourceLine": 148,
     "title": "读取游戏启动进度",
     "description": "返回各游戏的启动阶段、进度和错误状态；它不是文件下载进度表。",
     "effect": "read",
@@ -2675,7 +2675,7 @@
     "command": "plugin:gecl|pack_artwork",
     "rustSignature": "fn pack_artwork<R: tauri::Runtime>(app: tauri::AppHandle<R>, source: PathBuf) -> Result<theseus::gecl::pack_artwork::PackArtwork>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 50,
+    "sourceLine": 64,
     "title": "预览本地整合包名称与图标",
     "description": "只检查 source 的 .mrpack 清单与图标并缓存图片；不会安装包内 Minecraft 或 Mod。",
     "effect": "write",
@@ -2706,7 +2706,7 @@
     "command": "plugin:gecl|preview_folder",
     "rustSignature": "fn preview_folder( path: PathBuf, ) -> Result<Vec<theseus::gecl::LocalGame>>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 164,
+    "sourceLine": 178,
     "title": "扫描已有游戏版本",
     "description": "识别 path 中可导入的版本，返回候选和 version_file；只做检测，不创建新游戏。",
     "effect": "read",
@@ -2734,10 +2734,519 @@
     "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
   },
   {
+    "command": "plugin:gecl|server_accept_eula",
+    "rustSignature": "fn server_accept_eula(instance_id: String) -> Result<()>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 415,
+    "title": "同意 Minecraft EULA",
+    "description": "在服务器目录写入 eula=true。只能在用户于界面中明确同意 Minecraft 最终用户许可协议后调用。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "instanceId"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<()>",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_clear_console",
+    "rustSignature": "fn server_clear_console(instance_id: String)",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 460,
+    "title": "清空服务器控制台缓存",
+    "description": "清除 gecl 内保存的控制台输出，不影响服务器日志文件。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "instanceId"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "()",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。没有额外结果对象。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_console",
+    "rustSignature": "fn server_console( subscription_id: String, instance_id: String, on_event: tauri::ipc::Channel<local_server::ServerEvent>, ) -> Result<Vec<local_server::LogLine>>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 431,
+    "title": "订阅服务器控制台",
+    "description": "返回已缓存的最多 5000 行输出，之后通过 onEvent 推送新输出、安装阶段与运行状态，直到 server_console_close。",
+    "effect": "read",
+    "effectDescription": "本地查询：不提交业务数据变更；部分读取可能维护缓存。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "subscriptionId": {
+          "type": "string",
+          "description": "调用方生成的控制台订阅 ID，用于 server_console_close 取消推送。",
+          "x-rust-type": "String"
+        },
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        },
+        "onEvent": {
+          "const": "$channel",
+          "description": "服务器控制台事件通道，传字面量 \"$channel\"，推送输出行、安装阶段与运行状态。",
+          "x-rust-type": "tauri::ipc::Channel<local_server::ServerEvent>"
+        }
+      },
+      "required": [
+        "subscriptionId",
+        "instanceId",
+        "onEvent"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<Vec<local_server::LogLine>>",
+    "resultDescription": "数组；每项为：序列化的 local_server::LogLine 数据；字段定义可在 AGENT_TYPES.json 按类型名称查找。",
+    "argumentTemplate": {
+      "subscriptionId": "<订阅ID>",
+      "instanceId": "<游戏ID>",
+      "onEvent": "$channel"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_console_close",
+    "rustSignature": "fn server_console_close(subscription_id: String)",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 455,
+    "title": "取消订阅服务器控制台",
+    "description": "按 subscriptionId 停止 server_console 的事件推送。",
+    "effect": "read",
+    "effectDescription": "本地查询：不提交业务数据变更；部分读取可能维护缓存。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "subscriptionId": {
+          "type": "string",
+          "description": "调用方生成的控制台订阅 ID，用于 server_console_close 取消推送。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "subscriptionId"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "()",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。没有额外结果对象。",
+    "argumentTemplate": {
+      "subscriptionId": "<订阅ID>"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_create",
+    "rustSignature": "fn server_create( name: String, game_version: String, loader: theseus::data::ModLoader, loader_version: Option<String>, icon_path: Option<String>, icon_config: Option<theseus::data::InstanceIconConfig>, ) -> Result<String>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 400,
+    "title": "创建本地服务器",
+    "description": "按名称、游戏版本、加载器和可选的加载器版本创建一个服务器游戏版本，只建立记录与目录，不下载文件；返回 instanceId，随后调用 server_install。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "新建对象或条目的显示名称，不能代替内部 ID。",
+          "x-rust-type": "String"
+        },
+        "gameVersion": {
+          "type": "string",
+          "description": "Minecraft 版本号，例如 1.20.1。",
+          "x-rust-type": "String"
+        },
+        "loader": {
+          "type": "string",
+          "enum": [
+            "vanilla",
+            "forge",
+            "fabric",
+            "quilt",
+            "neoforge"
+          ],
+          "description": "加载器名称，例如 fabric、forge、quilt 或 neoforge；不是加载器版本号。",
+          "x-rust-type": "theseus::data::ModLoader"
+        },
+        "loaderVersion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "加载器版本号，例如 0.16.10 或 47.3.0；省略时使用该游戏版本的稳定版。 此顶层参数允许省略或传 null；其业务差异以本条用途为准。",
+          "x-rust-type": "Option<String>"
+        },
+        "iconPath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "本机图片绝对路径；可空语义见对应接口，导出未指定时按游戏现有图标处理。 此顶层参数允许省略或传 null；其业务差异以本条用途为准。",
+          "x-rust-type": "Option<String>"
+        },
+        "iconConfig": {
+          "anyOf": [
+            {
+              "x-rust-type": "theseus::data::InstanceIconConfig",
+              "x-schema-complete": false
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "生成图标配置 InstanceIconConfig；省略表示不使用生成图标。 此顶层参数允许省略或传 null；其业务差异以本条用途为准。",
+          "x-rust-type": "Option<theseus::data::InstanceIconConfig>"
+        }
+      },
+      "required": [
+        "name",
+        "gameVersion",
+        "loader"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<String>",
+    "resultDescription": "字符串。路径类操作返回本机路径，查询类操作返回对应正文或标识；具体用途见本条。",
+    "argumentTemplate": {
+      "name": "测试名称",
+      "gameVersion": "1.20.1",
+      "loader": "vanilla",
+      "loaderVersion": null,
+      "iconPath": null,
+      "iconConfig": null
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_install",
+    "rustSignature": "fn server_install(instance_id: String) -> Result<()>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 412,
+    "title": "安装或重装服务器端",
+    "description": "准备 Java 并下载官方服务端或运行 Fabric/Quilt/Forge/NeoForge 安装器，记录启动方式后把游戏版本标记为已安装。服务器运行中会拒绝。安装输出写入服务器控制台。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "instanceId"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<()>",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_kill",
+    "rustSignature": "fn server_kill(instance_id: String) -> Result<()>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 424,
+    "title": "强制结束本地服务器",
+    "description": "立即结束服务器进程，未保存的世界数据可能丢失。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "instanceId"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<()>",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_lan_address",
+    "rustSignature": "fn server_lan_address() -> Option<String>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 471,
+    "title": "获取局域网地址",
+    "description": "返回本机用于局域网联机的 IPv4 地址，无法判断时返回 null。",
+    "effect": "read",
+    "effectDescription": "本地查询：不提交业务数据变更；部分读取可能维护缓存。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "returnType": "Option<String>",
+    "resultDescription": "字符串。路径类操作返回本机路径，查询类操作返回对应正文或标识；具体用途见本条。 找不到或没有对应结果时为 null。",
+    "argumentTemplate": {},
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_list",
+    "rustSignature": "fn server_list() -> Result<Vec<local_server::LocalServer>>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 397,
+    "title": "列出本地服务器",
+    "description": "返回所有本地服务器游戏版本的 instanceId、是否已安装、是否已同意 EULA、是否正在运行和 server.properties 中的端口。",
+    "effect": "read",
+    "effectDescription": "本地查询：不提交业务数据变更；部分读取可能维护缓存。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "returnType": "Result<Vec<local_server::LocalServer>>",
+    "resultDescription": "数组；每项为：序列化的 local_server::LocalServer 数据；字段定义可在 AGENT_TYPES.json 按类型名称查找。",
+    "argumentTemplate": {},
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_properties",
+    "rustSignature": "fn server_properties(instance_id: String) -> Result<Vec<local_server::Property>>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 463,
+    "title": "读取 server.properties",
+    "description": "解析服务器目录中的 server.properties，返回键值对（已解码 \\u 转义）；文件不存在时返回空列表。",
+    "effect": "read",
+    "effectDescription": "本地查询：不提交业务数据变更；部分读取可能维护缓存。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "instanceId"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<Vec<local_server::Property>>",
+    "resultDescription": "数组；每项为：序列化的 local_server::Property 数据；字段定义可在 AGENT_TYPES.json 按类型名称查找。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_send",
+    "rustSignature": "fn server_send(instance_id: String, command: String) -> Result<()>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 427,
+    "title": "向服务器发送控制台命令",
+    "description": "把一行命令写入运行中服务器的标准输入，并在控制台回显。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        },
+        "command": {
+          "type": "string",
+          "description": "要写入服务器标准输入的一行控制台命令，不带开头的斜杠也可以，例如 say hello。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "instanceId",
+        "command"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<()>",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>",
+      "command": "list"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_set_properties",
+    "rustSignature": "fn server_set_properties(instance_id: String, entries: Vec<local_server::Property>) -> Result<()>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 466,
+    "title": "写入 server.properties",
+    "description": "用给定键值对更新 server.properties，保留注释与原有顺序，非 ASCII 字符写成 \\u 转义；重启服务器后生效。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "x-rust-type": "local_server::Property",
+            "x-schema-complete": false
+          },
+          "description": "server.properties 键值对数组，每项为 {key, value}；未列出的已有键会被删除，注释保留。",
+          "x-rust-type": "Vec<local_server::Property>"
+        }
+      },
+      "required": [
+        "instanceId",
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<()>",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>",
+      "entries": [
+        "<按 local_server::Property 声明填写的完整值>"
+      ]
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_start",
+    "rustSignature": "fn server_start(instance_id: String) -> Result<()>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 418,
+    "title": "启动本地服务器",
+    "description": "以游戏版本的 Java、内存、JVM 参数与环境变量启动服务端（nogui），标准输入输出接入 gecl 控制台。需已安装且已同意 EULA。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "instanceId"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<()>",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
+    "command": "plugin:gecl|server_stop",
+    "rustSignature": "fn server_stop(instance_id: String) -> Result<()>",
+    "source": "apps/app/src/api/gecl.rs",
+    "sourceLine": 421,
+    "title": "停止本地服务器",
+    "description": "向服务器发送 stop 让其保存并退出；60 秒内未退出则强制结束进程。",
+    "effect": "write",
+    "effectDescription": "写入操作：会修改本地状态、文件，或按此接口用途发起安装／运行操作。",
+    "inputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "instanceId": {
+          "type": "string",
+          "description": "启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。",
+          "x-rust-type": "String"
+        }
+      },
+      "required": [
+        "instanceId"
+      ],
+      "additionalProperties": false
+    },
+    "returnType": "Result<()>",
+    "resultDescription": "成功时 result 为 null；失败时返回统一 error。",
+    "argumentTemplate": {
+      "instanceId": "<游戏ID>"
+    },
+    "templateNote": "调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。"
+  },
+  {
     "command": "plugin:gecl|setup_status",
     "rustSignature": "fn setup_status<R: tauri::Runtime>( app: tauri::AppHandle<R>, ) -> Result<theseus::gecl::SetupStatus>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 144,
+    "sourceLine": 158,
     "title": "查询首次设置缺项",
     "description": "返回 needsDirectory、needsAccount、dataDirectory，供判断是否需要选择目录和添加账户。",
     "effect": "read",
@@ -2758,7 +3267,7 @@
     "command": "plugin:gecl|update_cancel",
     "rustSignature": "fn update_cancel() -> Result<()>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 342,
+    "sourceLine": 356,
     "title": "取消 GeCL 更新下载",
     "description": "请求停止正在进行的 update_download；已经完成校验的安装包不受影响。",
     "effect": "write",
@@ -2779,7 +3288,7 @@
     "command": "plugin:gecl|update_check",
     "rustSignature": "fn update_check<R: tauri::Runtime>(app: tauri::AppHandle<R>) -> Result<Option<app_update::UpdateInfo>>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 316,
+    "sourceLine": 330,
     "title": "检查 GeCL 新版本",
     "description": "查询 GitHub 上 Wangdage666/GeCL-Launcher 的最新正式发布，比较版本号；有更新版本时返回版本、说明、安装包名称、大小与 SHA-256，没有则返回 null。仅读取，不下载。",
     "effect": "network_read",
@@ -2800,7 +3309,7 @@
     "command": "plugin:gecl|update_download",
     "rustSignature": "fn update_download(on_progress: tauri::ipc::Channel<app_update::Progress>) -> Result<()>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 325,
+    "sourceLine": 339,
     "title": "下载 GeCL 更新安装包",
     "description": "下载最近一次 update_check 返回的安装包到系统临时目录 gecl-update，按发布信息核对大小与 SHA-256，失败时删除临时文件；onProgress 通道报告字节进度。不接受外部传入的地址。",
     "effect": "network_write",
@@ -2831,7 +3340,7 @@
     "command": "plugin:gecl|update_install",
     "rustSignature": "fn update_install<R: tauri::Runtime>(app: tauri::AppHandle<R>) -> Result<()>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 349,
+    "sourceLine": 363,
     "title": "安装 GeCL 更新并重启",
     "description": "再次校验已下载安装包的 SHA-256 后，以被动模式（/P /UPDATE /R）启动安装程序并退出 GeCL，安装完成后自动重新打开。需要 Windows 管理员授权；会结束当前界面和命令接口会话。",
     "effect": "write",
@@ -2852,7 +3361,7 @@
     "command": "plugin:gecl|world_backup",
     "rustSignature": "fn world_backup(job_id: String, instance_id: String, world: String, archive: PathBuf, restore: bool, on_progress: tauri::ipc::Channel<theseus::gecl::world_backups::Progress>) -> Result<theseus::gecl::world_backups::BackupResult>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 71,
+    "sourceLine": 85,
     "title": "备份或恢复一个世界",
     "description": "restore=false 将世界写成 archive ZIP；true 从 ZIP 恢复并覆盖现存目标世界，先保留旧世界副本。世界需未被游戏占用。",
     "effect": "write",
@@ -2918,7 +3427,7 @@
     "command": "plugin:gecl|world_backup_directory",
     "rustSignature": "fn world_backup_directory() -> Result<Option<String>>",
     "source": "apps/app/src/api/gecl.rs",
-    "sourceLine": 68,
+    "sourceLine": 82,
     "title": "读取上次备份位置",
     "description": "返回记住的世界备份文件夹；尚未选择过时为 null。",
     "effect": "read",

@@ -41,7 +41,21 @@ pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
             update_check,
             update_download,
             update_cancel,
-            update_install
+            update_install,
+            server_list,
+            server_create,
+            server_install,
+            server_accept_eula,
+            server_start,
+            server_stop,
+            server_kill,
+            server_send,
+            server_console,
+            server_console_close,
+            server_clear_console,
+            server_properties,
+            server_set_properties,
+            server_lan_address
         ])
         .build()
 }
@@ -374,3 +388,84 @@ fn launch_installer(path: &std::path::Path) -> Result<()> {
 fn launch_installer(_path: &std::path::Path) -> Result<()> {
     Err(anyhow::anyhow!("当前系统不支持自动安装").into())
 }
+
+use theseus::gecl::local_server;
+
+static SERVER_CONSOLES: LazyLock<Mutex<HashMap<String, Arc<AtomicBool>>>> = LazyLock::new(|| Mutex::new(HashMap::new()));
+
+#[tauri::command]
+async fn server_list() -> Result<Vec<local_server::LocalServer>> { Ok(local_server::list().await?) }
+
+#[tauri::command]
+async fn server_create(
+    name: String,
+    game_version: String,
+    loader: theseus::data::ModLoader,
+    loader_version: Option<String>,
+    icon_path: Option<String>,
+    icon_config: Option<theseus::data::InstanceIconConfig>,
+) -> Result<String> {
+    Ok(local_server::create(name, game_version, loader, loader_version, icon_path, icon_config).await?)
+}
+
+#[tauri::command]
+async fn server_install(instance_id: String) -> Result<()> { Ok(local_server::install(&instance_id).await?) }
+
+#[tauri::command]
+async fn server_accept_eula(instance_id: String) -> Result<()> { Ok(local_server::accept_eula(&instance_id).await?) }
+
+#[tauri::command]
+async fn server_start(instance_id: String) -> Result<()> { Ok(local_server::start(&instance_id).await?) }
+
+#[tauri::command]
+async fn server_stop(instance_id: String) -> Result<()> { Ok(local_server::stop(&instance_id).await?) }
+
+#[tauri::command]
+async fn server_kill(instance_id: String) -> Result<()> { Ok(local_server::kill(&instance_id).await?) }
+
+#[tauri::command]
+async fn server_send(instance_id: String, command: String) -> Result<()> { Ok(local_server::send(&instance_id, &command).await?) }
+
+/// Returns the buffered console and streams new events until `server_console_close`.
+#[tauri::command]
+async fn server_console(
+    subscription_id: String,
+    instance_id: String,
+    on_event: tauri::ipc::Channel<local_server::ServerEvent>,
+) -> Result<Vec<local_server::LogLine>> {
+    let (backlog, mut events) = local_server::subscribe(&instance_id);
+    let closed = Arc::new(AtomicBool::new(false));
+    if let Ok(mut consoles) = SERVER_CONSOLES.lock() { consoles.insert(subscription_id.clone(), closed.clone()); }
+    tauri::async_runtime::spawn(async move {
+        loop {
+            let event = tokio::time::timeout(std::time::Duration::from_secs(1), events.recv()).await;
+            if closed.load(Ordering::Relaxed) { break; }
+            match event {
+                Ok(Ok(event)) => { if on_event.send(event).is_err() { break; } }
+                Ok(Err(tokio::sync::broadcast::error::RecvError::Lagged(_))) | Err(_) => {}
+                Ok(Err(tokio::sync::broadcast::error::RecvError::Closed)) => break,
+            }
+        }
+        if let Ok(mut consoles) = SERVER_CONSOLES.lock() { consoles.remove(&subscription_id); }
+    });
+    Ok(backlog)
+}
+
+#[tauri::command]
+async fn server_console_close(subscription_id: String) {
+    if let Ok(consoles) = SERVER_CONSOLES.lock() && let Some(closed) = consoles.get(&subscription_id) { closed.store(true, Ordering::Relaxed); }
+}
+
+#[tauri::command]
+async fn server_clear_console(instance_id: String) { local_server::clear_console(&instance_id); }
+
+#[tauri::command]
+async fn server_properties(instance_id: String) -> Result<Vec<local_server::Property>> { Ok(local_server::properties(&instance_id).await?) }
+
+#[tauri::command]
+async fn server_set_properties(instance_id: String, entries: Vec<local_server::Property>) -> Result<()> {
+    Ok(local_server::set_properties(&instance_id, entries).await?)
+}
+
+#[tauri::command]
+async fn server_lan_address() -> Option<String> { local_server::lan_address() }

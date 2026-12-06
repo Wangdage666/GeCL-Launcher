@@ -1498,5 +1498,75 @@
     "title": "启动并进入单人世界",
     "description": "启动目标游戏并传入指定单人世界，按版本支持情况进入世界。",
     "effect": "write"
+  },
+  "plugin:gecl|server_list": {
+    "title": "列出本地服务器",
+    "description": "返回所有本地服务器游戏版本的 instanceId、是否已安装、是否已同意 EULA、是否正在运行和 server.properties 中的端口。",
+    "effect": "read"
+  },
+  "plugin:gecl|server_create": {
+    "title": "创建本地服务器",
+    "description": "按名称、游戏版本、加载器和可选的加载器版本创建一个服务器游戏版本，只建立记录与目录，不下载文件；返回 instanceId，随后调用 server_install。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_install": {
+    "title": "安装或重装服务器端",
+    "description": "准备 Java 并下载官方服务端或运行 Fabric/Quilt/Forge/NeoForge 安装器，记录启动方式后把游戏版本标记为已安装。服务器运行中会拒绝。安装输出写入服务器控制台。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_accept_eula": {
+    "title": "同意 Minecraft EULA",
+    "description": "在服务器目录写入 eula=true。只能在用户于界面中明确同意 Minecraft 最终用户许可协议后调用。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_start": {
+    "title": "启动本地服务器",
+    "description": "以游戏版本的 Java、内存、JVM 参数与环境变量启动服务端（nogui），标准输入输出接入 gecl 控制台。需已安装且已同意 EULA。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_stop": {
+    "title": "停止本地服务器",
+    "description": "向服务器发送 stop 让其保存并退出；60 秒内未退出则强制结束进程。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_kill": {
+    "title": "强制结束本地服务器",
+    "description": "立即结束服务器进程，未保存的世界数据可能丢失。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_send": {
+    "title": "向服务器发送控制台命令",
+    "description": "把一行命令写入运行中服务器的标准输入，并在控制台回显。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_console": {
+    "title": "订阅服务器控制台",
+    "description": "返回已缓存的最多 5000 行输出，之后通过 onEvent 推送新输出、安装阶段与运行状态，直到 server_console_close。",
+    "effect": "read"
+  },
+  "plugin:gecl|server_console_close": {
+    "title": "取消订阅服务器控制台",
+    "description": "按 subscriptionId 停止 server_console 的事件推送。",
+    "effect": "read"
+  },
+  "plugin:gecl|server_clear_console": {
+    "title": "清空服务器控制台缓存",
+    "description": "清除 gecl 内保存的控制台输出，不影响服务器日志文件。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_properties": {
+    "title": "读取 server.properties",
+    "description": "解析服务器目录中的 server.properties，返回键值对（已解码 \\u 转义）；文件不存在时返回空列表。",
+    "effect": "read"
+  },
+  "plugin:gecl|server_set_properties": {
+    "title": "写入 server.properties",
+    "description": "用给定键值对更新 server.properties，保留注释与原有顺序，非 ASCII 字符写成 \\u 转义；重启服务器后生效。",
+    "effect": "write"
+  },
+  "plugin:gecl|server_lan_address": {
+    "title": "获取局域网地址",
+    "description": "返回本机用于局域网联机的 IPv4 地址，无法判断时返回 null。",
+    "effect": "read"
   }
 }

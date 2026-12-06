@@ -3671,6 +3671,9 @@
   "gecl.browse.chinese-unavailable": {
     "message": "中国語名の検索は現在利用できません。しばらくしてから再試行するか、英語名を使ってください。"
   },
+  "gecl.browse.local-server-environment": {
+    "message": "ローカルサーバーにはサーバー側で動作する Mod だけを表示します"
+  },
   "gecl.browse.one-filter": {
     "message": "ゲームバージョンとローダーは 1 つずつ選択してください。"
   },
@@ -4250,6 +4253,291 @@
   "gecl.project.load-failed": {
     "message": "プロジェクトを読み込めません"
   },
+  "gecl.server.action.export-client": {
+    "message": "クライアント用モッドパックをエクスポート"
+  },
+  "gecl.server.action.install": {
+    "message": "サーバーをインストール"
+  },
+  "gecl.server.action.start": {
+    "message": "サーバーを起動"
+  },
+  "gecl.server.action.stop": {
+    "message": "サーバーを停止"
+  },
+  "gecl.server.console.not-running": {
+    "message": "コマンドを送るにはサーバーを起動してください"
+  },
+  "gecl.server.console.started": {
+    "message": "[gecl] サーバーを起動しました"
+  },
+  "gecl.server.console.stopped": {
+    "message": "[gecl] サーバーが停止しました（終了コード {code}）"
+  },
+  "gecl.server.create.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.server.create.create": {
+    "message": "作成"
+  },
+  "gecl.server.create.creating": {
+    "message": "作成中…"
+  },
+  "gecl.server.create.default-name": {
+    "message": "マイサーバー"
+  },
+  "gecl.server.create.description": {
+    "message": "このパソコンで Minecraft サーバーを動かします。作成するとサーバー本体が自動でダウンロードされ、インスタンスと同じように Mod を追加できます。"
+  },
+  "gecl.server.create.game-version": {
+    "message": "ゲームバージョン"
+  },
+  "gecl.server.create.header": {
+    "message": "サーバーを作成"
+  },
+  "gecl.server.create.latest-stable": {
+    "message": "最新の安定版（推奨）"
+  },
+  "gecl.server.create.loader": {
+    "message": "サーバーの種類"
+  },
+  "gecl.server.create.loader-version": {
+    "message": "ローダーのバージョン"
+  },
+  "gecl.server.create.loading": {
+    "message": "バージョン一覧を読み込み中…"
+  },
+  "gecl.server.create.name": {
+    "message": "名前"
+  },
+  "gecl.server.create.no-versions": {
+    "message": "このサーバーの種類には、選択したゲームバージョンに対応するバージョンがありません。"
+  },
+  "gecl.server.create.vanilla": {
+    "message": "バニラ"
+  },
+  "gecl.server.eula.accept": {
+    "message": "同意して起動"
+  },
+  "gecl.server.eula.body": {
+    "message": "Minecraft サーバーを動かす前に、<link>Minecraft エンドユーザー使用許諾契約（EULA）</link>を読んで同意する必要があります。同意すると gecl がサーバーフォルダーに eula.txt を書き込みます。"
+  },
+  "gecl.server.eula.cancel": {
+    "message": "キャンセル"
+  },
+  "gecl.server.eula.header": {
+    "message": "Minecraft エンドユーザー使用許諾契約"
+  },
+  "gecl.server.prop.allow-flight": {
+    "message": "飛行を許可"
+  },
+  "gecl.server.prop.allow-nether": {
+    "message": "ネザーを許可"
+  },
+  "gecl.server.prop.difficulty": {
+    "message": "難易度"
+  },
+  "gecl.server.prop.enable-command-block": {
+    "message": "コマンドブロックを有効化"
+  },
+  "gecl.server.prop.enforce-whitelist": {
+    "message": "ホワイトリストを強制（リストにないプレイヤーをキック）"
+  },
+  "gecl.server.prop.force-gamemode": {
+    "message": "ゲームモードを強制"
+  },
+  "gecl.server.prop.gamemode": {
+    "message": "デフォルトのゲームモード"
+  },
+  "gecl.server.prop.generate-structures": {
+    "message": "構造物の生成"
+  },
+  "gecl.server.prop.hardcore": {
+    "message": "ハードコア"
+  },
+  "gecl.server.prop.level-name": {
+    "message": "ワールドのフォルダー名"
+  },
+  "gecl.server.prop.level-seed": {
+    "message": "シード値"
+  },
+  "gecl.server.prop.level-type": {
+    "message": "ワールドタイプ"
+  },
+  "gecl.server.prop.max-players": {
+    "message": "最大プレイヤー数"
+  },
+  "gecl.server.prop.max-tick-time": {
+    "message": "フリーズ検知時間（ミリ秒、-1 で無効）"
+  },
+  "gecl.server.prop.max-world-size": {
+    "message": "ワールドの境界の半径"
+  },
+  "gecl.server.prop.motd": {
+    "message": "サーバーの説明（MOTD）"
+  },
+  "gecl.server.prop.network-compression-threshold": {
+    "message": "ネットワーク圧縮のしきい値（バイト）"
+  },
+  "gecl.server.prop.online-mode": {
+    "message": "正規アカウント認証"
+  },
+  "gecl.server.prop.online-mode-hint": {
+    "message": "オフにするとオフラインアカウントも参加できますが、誰でも他人のプレイヤー名を名乗れます。"
+  },
+  "gecl.server.prop.player-idle-timeout": {
+    "message": "放置キックまでの時間（分、0 で無効）"
+  },
+  "gecl.server.prop.pvp": {
+    "message": "PvP を許可"
+  },
+  "gecl.server.prop.server-port": {
+    "message": "ポート"
+  },
+  "gecl.server.prop.simulation-distance": {
+    "message": "シミュレーション距離（チャンク）"
+  },
+  "gecl.server.prop.spawn-protection": {
+    "message": "スポーン保護の半径"
+  },
+  "gecl.server.prop.sync-chunk-writes": {
+    "message": "チャンクを同期書き込み"
+  },
+  "gecl.server.prop.view-distance": {
+    "message": "描画距離（チャンク）"
+  },
+  "gecl.server.prop.white-list": {
+    "message": "ホワイトリストを有効化"
+  },
+  "gecl.server.settings.add-property": {
+    "message": "プロパティを追加"
+  },
+  "gecl.server.settings.all-properties": {
+    "message": "すべてのプロパティ"
+  },
+  "gecl.server.settings.all-properties-note": {
+    "message": "server.properties のその他のキーを直接編集します。"
+  },
+  "gecl.server.settings.connection": {
+    "message": "接続アドレス"
+  },
+  "gecl.server.settings.connection-note": {
+    "message": "同じ LAN にいるプレイヤーは LAN アドレスで参加できます。別のネットワークから遊ぶには、ポート開放やトンネリングサービスが必要です。"
+  },
+  "gecl.server.settings.copied": {
+    "message": "アドレスをコピーしました"
+  },
+  "gecl.server.settings.copy": {
+    "message": "コピー"
+  },
+  "gecl.server.settings.gameplay": {
+    "message": "ゲームプレイ"
+  },
+  "gecl.server.settings.general": {
+    "message": "一般"
+  },
+  "gecl.server.settings.key": {
+    "message": "キー"
+  },
+  "gecl.server.settings.lan-address": {
+    "message": "LAN"
+  },
+  "gecl.server.settings.local-address": {
+    "message": "このPC"
+  },
+  "gecl.server.settings.open-runtime": {
+    "message": "Java とメモリを調整"
+  },
+  "gecl.server.settings.performance": {
+    "message": "パフォーマンス"
+  },
+  "gecl.server.settings.remove-property": {
+    "message": "プロパティを削除"
+  },
+  "gecl.server.settings.restart-note": {
+    "message": "サーバーを再起動すると反映されます。"
+  },
+  "gecl.server.settings.runtime": {
+    "message": "Java とメモリ"
+  },
+  "gecl.server.settings.runtime-note": {
+    "message": "サーバーはこのインスタンスの Java、メモリ、JVM 引数、環境変数の設定を使います。"
+  },
+  "gecl.server.settings.save": {
+    "message": "設定を保存"
+  },
+  "gecl.server.settings.saved": {
+    "message": "サーバー設定を保存しました"
+  },
+  "gecl.server.settings.saving": {
+    "message": "保存中…"
+  },
+  "gecl.server.settings.unsaved": {
+    "message": "保存していない変更があります"
+  },
+  "gecl.server.settings.value": {
+    "message": "値"
+  },
+  "gecl.server.settings.world": {
+    "message": "ワールド"
+  },
+  "gecl.server.stage.done": {
+    "message": "[gecl] サーバーのインストールが完了しました。起動できます"
+  },
+  "gecl.server.stage.installer": {
+    "message": "[gecl] ローダーのインストーラーを実行中…"
+  },
+  "gecl.server.stage.java": {
+    "message": "[gecl] Java を準備中…"
+  },
+  "gecl.server.stage.loader": {
+    "message": "[gecl] ローダーをダウンロード中…"
+  },
+  "gecl.server.stage.server-jar": {
+    "message": "[gecl] 公式サーバーをダウンロード中…"
+  },
+  "gecl.server.tab.console": {
+    "message": "コンソール"
+  },
+  "gecl.server.tab.settings": {
+    "message": "サーバー設定"
+  },
+  "gecl.server.value.adventure": {
+    "message": "アドベンチャー"
+  },
+  "gecl.server.value.creative": {
+    "message": "クリエイティブ"
+  },
+  "gecl.server.value.easy": {
+    "message": "イージー"
+  },
+  "gecl.server.value.hard": {
+    "message": "ハード"
+  },
+  "gecl.server.value.level-amplified": {
+    "message": "アンプリファイド"
+  },
+  "gecl.server.value.level-flat": {
+    "message": "スーパーフラット"
+  },
+  "gecl.server.value.level-large-biomes": {
+    "message": "大きなバイオーム"
+  },
+  "gecl.server.value.level-normal": {
+    "message": "デフォルト"
+  },
+  "gecl.server.value.normal": {
+    "message": "ノーマル"
+  },
+  "gecl.server.value.peaceful": {
+    "message": "ピース"
+  },
+  "gecl.server.value.spectator": {
+    "message": "スペクテイター"
+  },
+  "gecl.server.value.survival": {
+    "message": "サバイバル"
+  },
   "gecl.settings.credit.mcmod": {
     "message": "MC百科"
   },
@@ -4363,6 +4651,9 @@
   },
   "gecl.welcome.create": {
     "message": "インスタンスを作成"
+  },
+  "gecl.welcome.create-server": {
+    "message": "サーバーを作成"
   },
   "gecl.welcome.empty": {
     "message": "インスタンスはまだありません"

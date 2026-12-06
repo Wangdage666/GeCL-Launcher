@@ -3671,6 +3671,9 @@
   "gecl.browse.chinese-unavailable": {
     "message": "중국어 이름 조회를 지금 사용할 수 없습니다. 나중에 다시 시도하거나 영어 이름을 사용하세요."
   },
+  "gecl.browse.local-server-environment": {
+    "message": "로컬 서버에는 서버에서 실행되는 모드만 표시됩니다"
+  },
   "gecl.browse.one-filter": {
     "message": "게임 버전과 로더는 하나씩만 선택하세요."
   },
@@ -4250,6 +4253,291 @@
   "gecl.project.load-failed": {
     "message": "프로젝트를 불러올 수 없음"
   },
+  "gecl.server.action.export-client": {
+    "message": "클라이언트 모드팩 내보내기"
+  },
+  "gecl.server.action.install": {
+    "message": "서버 설치"
+  },
+  "gecl.server.action.start": {
+    "message": "서버 시작"
+  },
+  "gecl.server.action.stop": {
+    "message": "서버 중지"
+  },
+  "gecl.server.console.not-running": {
+    "message": "명령어를 보내려면 서버를 시작하세요"
+  },
+  "gecl.server.console.started": {
+    "message": "[gecl] 서버가 시작되었습니다"
+  },
+  "gecl.server.console.stopped": {
+    "message": "[gecl] 서버가 중지되었습니다(종료 코드 {code})"
+  },
+  "gecl.server.create.cancel": {
+    "message": "취소"
+  },
+  "gecl.server.create.create": {
+    "message": "만들기"
+  },
+  "gecl.server.create.creating": {
+    "message": "만드는 중…"
+  },
+  "gecl.server.create.default-name": {
+    "message": "내 서버"
+  },
+  "gecl.server.create.description": {
+    "message": "이 컴퓨터에서 Minecraft 서버를 실행합니다. 만들면 서버 파일이 자동으로 다운로드되며, 인스턴스처럼 모드를 설치할 수 있습니다."
+  },
+  "gecl.server.create.game-version": {
+    "message": "게임 버전"
+  },
+  "gecl.server.create.header": {
+    "message": "서버 만들기"
+  },
+  "gecl.server.create.latest-stable": {
+    "message": "최신 안정 버전(권장)"
+  },
+  "gecl.server.create.loader": {
+    "message": "서버 유형"
+  },
+  "gecl.server.create.loader-version": {
+    "message": "로더 버전"
+  },
+  "gecl.server.create.loading": {
+    "message": "버전 목록을 불러오는 중…"
+  },
+  "gecl.server.create.name": {
+    "message": "이름"
+  },
+  "gecl.server.create.no-versions": {
+    "message": "이 서버 유형에는 선택한 게임 버전에 맞는 버전이 없습니다."
+  },
+  "gecl.server.create.vanilla": {
+    "message": "바닐라"
+  },
+  "gecl.server.eula.accept": {
+    "message": "동의하고 시작"
+  },
+  "gecl.server.eula.body": {
+    "message": "Minecraft 서버를 실행하려면 <link>Minecraft 최종 사용자 사용권 계약(EULA)</link>을 읽고 동의해야 합니다. 동의하면 gecl이 서버 폴더에 eula.txt를 기록합니다."
+  },
+  "gecl.server.eula.cancel": {
+    "message": "취소"
+  },
+  "gecl.server.eula.header": {
+    "message": "Minecraft 최종 사용자 사용권 계약"
+  },
+  "gecl.server.prop.allow-flight": {
+    "message": "비행 허용"
+  },
+  "gecl.server.prop.allow-nether": {
+    "message": "네더 허용"
+  },
+  "gecl.server.prop.difficulty": {
+    "message": "난이도"
+  },
+  "gecl.server.prop.enable-command-block": {
+    "message": "명령 블록 활성화"
+  },
+  "gecl.server.prop.enforce-whitelist": {
+    "message": "화이트리스트 강제(목록에 없는 플레이어 추방)"
+  },
+  "gecl.server.prop.force-gamemode": {
+    "message": "게임 모드 강제"
+  },
+  "gecl.server.prop.gamemode": {
+    "message": "기본 게임 모드"
+  },
+  "gecl.server.prop.generate-structures": {
+    "message": "구조물 생성"
+  },
+  "gecl.server.prop.hardcore": {
+    "message": "하드코어"
+  },
+  "gecl.server.prop.level-name": {
+    "message": "월드 폴더 이름"
+  },
+  "gecl.server.prop.level-seed": {
+    "message": "월드 시드"
+  },
+  "gecl.server.prop.level-type": {
+    "message": "월드 유형"
+  },
+  "gecl.server.prop.max-players": {
+    "message": "최대 플레이어 수"
+  },
+  "gecl.server.prop.max-tick-time": {
+    "message": "응답 없음 감지 시간(밀리초, -1은 끄기)"
+  },
+  "gecl.server.prop.max-world-size": {
+    "message": "월드 경계 반경"
+  },
+  "gecl.server.prop.motd": {
+    "message": "서버 설명(MOTD)"
+  },
+  "gecl.server.prop.network-compression-threshold": {
+    "message": "네트워크 압축 임계값(바이트)"
+  },
+  "gecl.server.prop.online-mode": {
+    "message": "정품 인증"
+  },
+  "gecl.server.prop.online-mode-hint": {
+    "message": "끄면 오프라인 계정도 접속할 수 있지만, 누구나 다른 플레이어 이름을 사칭할 수 있습니다."
+  },
+  "gecl.server.prop.player-idle-timeout": {
+    "message": "잠수 추방 시간(분, 0은 끄기)"
+  },
+  "gecl.server.prop.pvp": {
+    "message": "PvP 허용"
+  },
+  "gecl.server.prop.server-port": {
+    "message": "포트"
+  },
+  "gecl.server.prop.simulation-distance": {
+    "message": "시뮬레이션 거리(청크)"
+  },
+  "gecl.server.prop.spawn-protection": {
+    "message": "스폰 보호 반경"
+  },
+  "gecl.server.prop.sync-chunk-writes": {
+    "message": "청크 동기 쓰기"
+  },
+  "gecl.server.prop.view-distance": {
+    "message": "시야 거리(청크)"
+  },
+  "gecl.server.prop.white-list": {
+    "message": "화이트리스트 활성화"
+  },
+  "gecl.server.settings.add-property": {
+    "message": "속성 추가"
+  },
+  "gecl.server.settings.all-properties": {
+    "message": "모든 속성"
+  },
+  "gecl.server.settings.all-properties-note": {
+    "message": "server.properties의 다른 키를 직접 편집합니다."
+  },
+  "gecl.server.settings.connection": {
+    "message": "접속 주소"
+  },
+  "gecl.server.settings.connection-note": {
+    "message": "같은 로컬 네트워크의 플레이어는 LAN 주소로 접속할 수 있습니다. 다른 네트워크에서 접속하려면 포트 포워딩이나 터널링 서비스가 필요합니다."
+  },
+  "gecl.server.settings.copied": {
+    "message": "주소를 복사했습니다"
+  },
+  "gecl.server.settings.copy": {
+    "message": "복사"
+  },
+  "gecl.server.settings.gameplay": {
+    "message": "게임플레이"
+  },
+  "gecl.server.settings.general": {
+    "message": "일반"
+  },
+  "gecl.server.settings.key": {
+    "message": "키"
+  },
+  "gecl.server.settings.lan-address": {
+    "message": "LAN"
+  },
+  "gecl.server.settings.local-address": {
+    "message": "이 PC"
+  },
+  "gecl.server.settings.open-runtime": {
+    "message": "Java 및 메모리 조정"
+  },
+  "gecl.server.settings.performance": {
+    "message": "성능"
+  },
+  "gecl.server.settings.remove-property": {
+    "message": "속성 삭제"
+  },
+  "gecl.server.settings.restart-note": {
+    "message": "서버를 다시 시작하면 적용됩니다."
+  },
+  "gecl.server.settings.runtime": {
+    "message": "Java 및 메모리"
+  },
+  "gecl.server.settings.runtime-note": {
+    "message": "서버는 이 인스턴스의 Java, 메모리, JVM 인수, 환경 변수 설정을 사용합니다."
+  },
+  "gecl.server.settings.save": {
+    "message": "설정 저장"
+  },
+  "gecl.server.settings.saved": {
+    "message": "서버 설정을 저장했습니다"
+  },
+  "gecl.server.settings.saving": {
+    "message": "저장 중…"
+  },
+  "gecl.server.settings.unsaved": {
+    "message": "저장하지 않은 변경 사항이 있습니다"
+  },
+  "gecl.server.settings.value": {
+    "message": "값"
+  },
+  "gecl.server.settings.world": {
+    "message": "월드"
+  },
+  "gecl.server.stage.done": {
+    "message": "[gecl] 서버 설치가 끝났습니다. 이제 시작할 수 있습니다"
+  },
+  "gecl.server.stage.installer": {
+    "message": "[gecl] 로더 설치 프로그램 실행 중…"
+  },
+  "gecl.server.stage.java": {
+    "message": "[gecl] Java 준비 중…"
+  },
+  "gecl.server.stage.loader": {
+    "message": "[gecl] 로더 다운로드 중…"
+  },
+  "gecl.server.stage.server-jar": {
+    "message": "[gecl] 공식 서버 다운로드 중…"
+  },
+  "gecl.server.tab.console": {
+    "message": "콘솔"
+  },
+  "gecl.server.tab.settings": {
+    "message": "서버 설정"
+  },
+  "gecl.server.value.adventure": {
+    "message": "모험"
+  },
+  "gecl.server.value.creative": {
+    "message": "크리에이티브"
+  },
+  "gecl.server.value.easy": {
+    "message": "쉬움"
+  },
+  "gecl.server.value.hard": {
+    "message": "어려움"
+  },
+  "gecl.server.value.level-amplified": {
+    "message": "증폭"
+  },
+  "gecl.server.value.level-flat": {
+    "message": "슈퍼플랫"
+  },
+  "gecl.server.value.level-large-biomes": {
+    "message": "큰 생물 군계"
+  },
+  "gecl.server.value.level-normal": {
+    "message": "기본"
+  },
+  "gecl.server.value.normal": {
+    "message": "보통"
+  },
+  "gecl.server.value.peaceful": {
+    "message": "평화로움"
+  },
+  "gecl.server.value.spectator": {
+    "message": "관전자"
+  },
+  "gecl.server.value.survival": {
+    "message": "서바이벌"
+  },
   "gecl.settings.credit.mcmod": {
     "message": "MC百科"
   },
@@ -4363,6 +4651,9 @@
   },
   "gecl.welcome.create": {
     "message": "인스턴스 만들기"
+  },
+  "gecl.welcome.create-server": {
+    "message": "서버 만들기"
   },
   "gecl.welcome.empty": {
     "message": "아직 인스턴스가 없습니다"

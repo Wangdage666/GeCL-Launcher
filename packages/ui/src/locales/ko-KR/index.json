@@ -1490,6 +1490,33 @@
   "gecl.ui.confirm-prompt": {
     "defaultMessage": "계속하려면 아래에 <b>{text}</b>을(를) 입력하세요:"
   },
+  "gecl.ui.console.empty-instance": {
+    "defaultMessage": "오른쪽 위에서 게임을 실행하면 여기에 실시간 로그가 표시됩니다."
+  },
+  "gecl.ui.console.empty-server": {
+    "defaultMessage": "오른쪽 위의 \"서버 시작\"을 누르면 여기에 서버 출력이 표시됩니다."
+  },
+  "gecl.ui.console.level-debug": {
+    "defaultMessage": "디버그"
+  },
+  "gecl.ui.console.level-error": {
+    "defaultMessage": "오류"
+  },
+  "gecl.ui.console.level-info": {
+    "defaultMessage": "정보"
+  },
+  "gecl.ui.console.level-trace": {
+    "defaultMessage": "추적"
+  },
+  "gecl.ui.console.level-warn": {
+    "defaultMessage": "경고"
+  },
+  "gecl.ui.console.send-command": {
+    "defaultMessage": "명령어 입력"
+  },
+  "gecl.ui.console.server-not-running": {
+    "defaultMessage": "서버가 실행 중이 아닙니다"
+  },
   "gecl.ui.copy-info": {
     "defaultMessage": "정보 복사"
   },

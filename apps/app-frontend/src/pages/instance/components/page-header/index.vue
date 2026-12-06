@@ -85,7 +85,9 @@
 				>
 					<StopCircleIcon />
 					{{
-						stopping ? formatMessage(messages.stopping) : formatMessage(commonMessages.stopButton)
+						stopping
+							? formatMessage(messages.stopping)
+							: formatMessage(localServer ? serverMessages.stop : commonMessages.stopButton)
 					}}
 				</Button>
 				<Button
@@ -119,7 +121,7 @@
 					@click="emit('repair')"
 				>
 					<DownloadIcon />
-					{{ formatMessage(messages.repair) }}
+					{{ formatMessage(localServer ? serverMessages.install : messages.repair) }}
 				</Button>
 				<SplitButton
 					v-else-if="!loading && isServerInstance"
@@ -142,7 +144,7 @@
 					@click="emit('play')"
 				>
 					<PlayIcon />
-					{{ formatMessage(commonMessages.playButton) }}
+					{{ formatMessage(localServer ? serverMessages.start : commonMessages.playButton) }}
 				</Button>
 				<Button v-else type="colored" color="brand" size="xl" native-type="button" disabled>{{
 					formatMessage(messages.starting)
@@ -207,6 +209,7 @@ import {
 } from '@modrinth/ui'
 import { computed } from 'vue'
 
+import { installingServers } from '@/features/gecl/server/store'
 import type { GameInstance } from '@/helpers/types'
 
 import InstanceHeaderServerMetadata from './instance-page-header-server-metadata.vue'
@@ -284,6 +287,7 @@ const props = withDefaults(
 		instance: GameInstance
 		iconSrc?: string | null
 		isServerInstance?: boolean
+		localServer?: boolean
 		showInstancePlayTime?: boolean
 		timePlayed?: number
 		playing?: boolean
@@ -298,6 +302,7 @@ const props = withDefaults(
 	{
 		iconSrc: null,
 		isServerInstance: false,
+		localServer: false,
 		showInstancePlayTime: false,
 		timePlayed: 0,
 		playing: false,
@@ -327,7 +332,18 @@ const installingStages = ['installing', 'pack_installing', 'minecraft_installing
 
 const { formatMessage } = useVIntl()
 
-const isInstalling = computed(() => installingStages.includes(props.instance.install_stage))
+const serverMessages = defineMessages({
+	start: { id: 'gecl.server.action.start', defaultMessage: '启动服务器' },
+	stop: { id: 'gecl.server.action.stop', defaultMessage: '停止服务器' },
+	install: { id: 'gecl.server.action.install', defaultMessage: '安装服务器端' },
+	exportClient: { id: 'gecl.server.action.export-client', defaultMessage: '导出客户端整合包' },
+})
+
+const isInstalling = computed(() =>
+	props.localServer
+		? !!installingServers.value[props.instance.id]
+		: installingStages.includes(props.instance.install_stage),
+)
 
 const loaderDisplayName = computed(() => formatLoaderLabel(props.instance.loader) as ServerLoader)
 const loaderLabel = computed(() =>
@@ -377,20 +393,22 @@ const moreActions = computed<ButtonMenuOption[]>(() => {
 	]
 
 	if (!props.instance.quarantined) {
-		actions.push(
-			{
-				id: 'export-mrpack',
-				label: formatMessage(messages.exportModpack),
-				icon: PackageIcon,
-				action: () => emit('export'),
-			},
-			{
+		actions.push({
+			id: 'export-mrpack',
+			label: formatMessage(
+				props.localServer ? serverMessages.exportClient : messages.exportModpack,
+			),
+			icon: PackageIcon,
+			action: () => emit('export'),
+		})
+		// A shortcut would launch the game client, which a local server does not have.
+		if (!props.localServer)
+			actions.push({
 				id: 'create-shortcut',
 				label: formatMessage(messages.createShortcut),
 				icon: ExternalIcon,
 				action: () => emit('createShortcut'),
-			},
-		)
+			})
 	}
 
 	if (props.instance.shared_instance?.role === 'member') {

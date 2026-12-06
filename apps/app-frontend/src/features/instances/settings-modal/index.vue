@@ -32,6 +32,8 @@ import type { GameInstance } from '@/helpers/types'
 import GeneralSettings from './general-settings.vue'
 import HooksSettings from './hooks-settings.vue'
 import InstallationSettings from './installation-settings.vue'
+import { isLocalServer } from '@/features/gecl/server/store'
+
 import { provideInstanceSettings } from './instance-settings-context.ts'
 import JavaSettings from './java-settings.vue'
 import SharingSettings from './sharing-settings.vue'
@@ -103,6 +105,9 @@ const tabCategories = defineMessages({
 	},
 })
 
+// Local servers only use the Java/memory settings; installing, window, hooks and syncing are client concerns.
+const localServer = computed(() => isLocalServer(props.instance.id))
+
 const tabs = computed<TabbedModalTab[]>(() => [
 	{
 		name: defineMessage({
@@ -121,6 +126,7 @@ const tabs = computed<TabbedModalTab[]>(() => [
 		icon: WrenchIcon,
 		category: tabCategories.instance,
 		content: InstallationSettings,
+		shown: !localServer.value,
 	},
 	{
 		name: defineMessage({
@@ -149,6 +155,7 @@ const tabs = computed<TabbedModalTab[]>(() => [
 		icon: WindowIcon,
 		category: tabCategories.game,
 		content: WindowSettings,
+		shown: !localServer.value,
 	},
 	{
 		name: defineMessage({
@@ -158,6 +165,7 @@ const tabs = computed<TabbedModalTab[]>(() => [
 		icon: CodeIcon,
 		category: tabCategories.game,
 		content: HooksSettings,
+		shown: !localServer.value,
 	},
 	{
 		name: defineMessage({
@@ -167,6 +175,7 @@ const tabs = computed<TabbedModalTab[]>(() => [
 		icon: Settings2Icon,
 		category: tabCategories.game,
 		content: SyncedOptionsSettings,
+		shown: !localServer.value,
 	},
 ])
 

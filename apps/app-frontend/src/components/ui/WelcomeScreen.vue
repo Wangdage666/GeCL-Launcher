@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BoxImportIcon, PlusIcon, UploadIcon } from '@modrinth/assets'
+import { BoxImportIcon, PlusIcon, ServerIcon, UploadIcon } from '@modrinth/assets'
 import { Button, defineMessages, useVIntl } from '@modrinth/ui'
 import { inject, onMounted, onUnmounted, ref } from 'vue'
 const { formatMessage } = useVIntl()
@@ -9,6 +9,7 @@ const messages = defineMessages({
 	create: { id: 'gecl.welcome.create', defaultMessage: '创建游戏版本' },
 	importModpack: { id: 'gecl.welcome.import-modpack', defaultMessage: '导入整合包' },
 	importFolder: { id: 'gecl.welcome.import-folder', defaultMessage: '导入已有游戏' },
+	createServer: { id: 'gecl.welcome.create-server', defaultMessage: '创建服务器' },
 	importLauncher: { id: 'gecl.welcome.import-launcher', defaultMessage: '从其他启动器导入' },
 	offline: {
 		id: 'gecl.welcome.offline',
@@ -17,6 +18,7 @@ const messages = defineMessages({
 })
 const showCreationModal = inject<(mode?: 'custom') => void>('showCreationModal')
 const showFolderImport = inject<() => void>('showFolderImport')
+const showCreateServer = inject<() => void>('showCreateServer')
 const showImportModal = inject<() => void>('showImportModal')
 const showModpackImportModal = inject<() => void>('showModpackImportModal')
 const offline = ref(!navigator.onLine)
@@ -74,6 +76,9 @@ onUnmounted(() => {
 				>
 				<Button size="lg" @click="showFolderImport?.()"
 					><BoxImportIcon />{{ formatMessage(messages.importFolder) }}</Button
+				>
+				<Button size="lg" :disabled="offline" @click="showCreateServer?.()"
+					><ServerIcon />{{ formatMessage(messages.createServer) }}</Button
 				>
 			</div>
 			<Button type="transparent" @click="showImportModal?.()">{{

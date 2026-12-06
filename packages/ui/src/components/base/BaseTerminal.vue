@@ -31,7 +31,9 @@
 				v-model="commandInput"
 				v-tooltip="disableInput ? disableInputTooltip : undefined"
 				:icon="TerminalSquareIcon"
-				:placeholder="disableInput ? disabledInputPlaceholder : 'Send a command'"
+				:placeholder="
+					disableInput ? disabledInputPlaceholder : formatMessage(geclUiMessages.sendCommand)
+				"
 				:disabled="disableInput"
 				wrapper-class="w-full"
 				size="medium"
@@ -87,20 +89,11 @@ const FROG = [
 	'\x1B[32m   ~~  ~~  ~~\x1B[37m',
 ]
 
-const EMPTY_STATE_BUBBLES: Record<string, string[]> = {
-	server: [
-		'   __________________________________________________',
-		' /  Welcome to your \x1B[32mModrinth Server\x1B[37m!                  \\',
-		'|   Press the green start button to start your server! |',
-		' \\____________________________________________________/',
-	],
-	instance: [
-		'   _____________________________________________________________',
-		' /  Start your instance in the top right to start               \\',
-		'|   receiving live logs!                                        |',
-		' \\_____________________________________________________________/',
-	],
-}
+// Localized hint instead of the upstream boxed speech bubble, whose fixed width breaks with CJK text.
+const EMPTY_STATE_MESSAGES = {
+	server: geclUiMessages.emptyServer,
+	instance: geclUiMessages.emptyInstance,
+} as const
 
 const emit = defineEmits<{
 	command: [command: string]
@@ -138,11 +131,12 @@ const {
 })
 
 function writeEmptyState() {
-	if (!terminal.value || !props.emptyStateType) return
+	// xterm queues writes, so a second reset+write in a row would show the art twice.
+	if (!terminal.value || !props.emptyStateType || showingEmptyState.value) return
 	terminal.value.reset()
-	const bubble = EMPTY_STATE_BUBBLES[props.emptyStateType]
-	if (bubble) {
-		for (const line of [...bubble, ...FROG]) {
+	const message = EMPTY_STATE_MESSAGES[props.emptyStateType as keyof typeof EMPTY_STATE_MESSAGES]
+	if (message) {
+		for (const line of ['', `  ${formatMessage(message)}`, '', ...FROG]) {
 			terminal.value.writeln(line)
 		}
 	}

@@ -26,6 +26,14 @@ pub async fn run(
     instance_id: &str,
     quick_play_type: QuickPlayType,
 ) -> crate::Result<ProcessMetadata> {
+    if crate::state::gecl::local_server::is_server(instance_id)
+        .await
+        .unwrap_or(false)
+    {
+        bail!(ErrorKind::InputError(
+            "这是本地服务器，请在服务器页面启动".to_string(),
+        ));
+    }
     let mut launch = crate::launcher::progress::LaunchAttempt::begin(instance_id)?;
     let state = State::get().await?;
     if crate::state::instances::adapters::sqlite::instance_rows::is_instance_quarantined(

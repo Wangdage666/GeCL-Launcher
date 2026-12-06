@@ -263,8 +263,8 @@ const resolvedInputDisabledTooltip = computed(() =>
 	resolvedDisableInput.value ? unwrapMaybeRef(ctx.disableCommandInputTooltip) : undefined,
 )
 
-const resolvedInputDisabledPlaceholder = computed(() =>
-	resolvedInputDisabledTooltip.value ? 'Command input disabled' : 'Server is not running',
+const resolvedInputDisabledPlaceholder = computed(
+	() => resolvedInputDisabledTooltip.value ?? formatMessage(geclUiMessages.serverNotRunning),
 )
 
 const resolvedShareDisabled = computed(() => {

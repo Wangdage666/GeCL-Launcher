@@ -365,6 +365,13 @@ fn main() {
                     );
                 }
 
+                // Local servers would otherwise keep running without a console.
+                if matches!(&event, tauri::RunEvent::Exit) {
+                    tauri::async_runtime::block_on(
+                        theseus::gecl::local_server::stop_all(),
+                    );
+                }
+
                 #[cfg(feature = "updater")]
                 if matches!(&event, tauri::RunEvent::Exit) {
                     let update_data = app.state::<PendingUpdateData>().inner();

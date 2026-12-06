@@ -1490,6 +1490,33 @@
   "gecl.ui.confirm-prompt": {
     "defaultMessage": "若要確認繼續，請在下方輸入 <b>{text}</b>："
   },
+  "gecl.ui.console.empty-instance": {
+    "defaultMessage": "在右上角啟動遊戲後，這裡會顯示即時日誌。"
+  },
+  "gecl.ui.console.empty-server": {
+    "defaultMessage": "點擊右上角的「啟動伺服器」，這裡會顯示伺服器輸出。"
+  },
+  "gecl.ui.console.level-debug": {
+    "defaultMessage": "除錯"
+  },
+  "gecl.ui.console.level-error": {
+    "defaultMessage": "錯誤"
+  },
+  "gecl.ui.console.level-info": {
+    "defaultMessage": "資訊"
+  },
+  "gecl.ui.console.level-trace": {
+    "defaultMessage": "追蹤"
+  },
+  "gecl.ui.console.level-warn": {
+    "defaultMessage": "警告"
+  },
+  "gecl.ui.console.send-command": {
+    "defaultMessage": "輸入指令"
+  },
+  "gecl.ui.console.server-not-running": {
+    "defaultMessage": "伺服器未執行"
+  },
   "gecl.ui.copy-info": {
     "defaultMessage": "複製資訊"
   },

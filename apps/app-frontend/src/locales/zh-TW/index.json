@@ -3671,6 +3671,9 @@
   "gecl.browse.chinese-unavailable": {
     "message": "中文名稱查詢暫時無法使用，可稍後重試或使用英文名稱。"
   },
+  "gecl.browse.local-server-environment": {
+    "message": "本機伺服器只顯示可在伺服器端執行的模組"
+  },
   "gecl.browse.one-filter": {
     "message": "請一次選擇一個遊戲版本與一種載入器。"
   },
@@ -4250,6 +4253,291 @@
   "gecl.project.load-failed": {
     "message": "專案載入失敗"
   },
+  "gecl.server.action.export-client": {
+    "message": "匯出用戶端模組包"
+  },
+  "gecl.server.action.install": {
+    "message": "安裝伺服器端"
+  },
+  "gecl.server.action.start": {
+    "message": "啟動伺服器"
+  },
+  "gecl.server.action.stop": {
+    "message": "停止伺服器"
+  },
+  "gecl.server.console.not-running": {
+    "message": "啟動伺服器後才能輸入指令"
+  },
+  "gecl.server.console.started": {
+    "message": "[gecl] 伺服器已啟動"
+  },
+  "gecl.server.console.stopped": {
+    "message": "[gecl] 伺服器已停止（結束代碼 {code}）"
+  },
+  "gecl.server.create.cancel": {
+    "message": "取消"
+  },
+  "gecl.server.create.create": {
+    "message": "建立"
+  },
+  "gecl.server.create.creating": {
+    "message": "正在建立…"
+  },
+  "gecl.server.create.default-name": {
+    "message": "我的伺服器"
+  },
+  "gecl.server.create.description": {
+    "message": "在本機執行一個 Minecraft 伺服器。建立後會自動下載伺服器端，之後可以像遊戲版本一樣安裝模組。"
+  },
+  "gecl.server.create.game-version": {
+    "message": "遊戲版本"
+  },
+  "gecl.server.create.header": {
+    "message": "建立伺服器"
+  },
+  "gecl.server.create.latest-stable": {
+    "message": "最新穩定版（建議）"
+  },
+  "gecl.server.create.loader": {
+    "message": "伺服器端類型"
+  },
+  "gecl.server.create.loader-version": {
+    "message": "載入器版本"
+  },
+  "gecl.server.create.loading": {
+    "message": "正在讀取版本清單…"
+  },
+  "gecl.server.create.name": {
+    "message": "名稱"
+  },
+  "gecl.server.create.no-versions": {
+    "message": "此伺服器端類型沒有適用於所選遊戲版本的版本。"
+  },
+  "gecl.server.create.vanilla": {
+    "message": "原版"
+  },
+  "gecl.server.eula.accept": {
+    "message": "我同意並啟動"
+  },
+  "gecl.server.eula.body": {
+    "message": "執行 Minecraft 伺服器前，你需要閱讀並同意<link>Minecraft 終端使用者授權合約（EULA）</link>。同意後 gecl 會在伺服器目錄寫入 eula.txt。"
+  },
+  "gecl.server.eula.cancel": {
+    "message": "取消"
+  },
+  "gecl.server.eula.header": {
+    "message": "Minecraft 終端使用者授權合約"
+  },
+  "gecl.server.prop.allow-flight": {
+    "message": "允許飛行"
+  },
+  "gecl.server.prop.allow-nether": {
+    "message": "允許進入地獄"
+  },
+  "gecl.server.prop.difficulty": {
+    "message": "難度"
+  },
+  "gecl.server.prop.enable-command-block": {
+    "message": "啟用指令方塊"
+  },
+  "gecl.server.prop.enforce-whitelist": {
+    "message": "強制白名單（踢出不在名單中的玩家）"
+  },
+  "gecl.server.prop.force-gamemode": {
+    "message": "強制遊戲模式"
+  },
+  "gecl.server.prop.gamemode": {
+    "message": "預設遊戲模式"
+  },
+  "gecl.server.prop.generate-structures": {
+    "message": "生成結構"
+  },
+  "gecl.server.prop.hardcore": {
+    "message": "極限模式"
+  },
+  "gecl.server.prop.level-name": {
+    "message": "世界資料夾名稱"
+  },
+  "gecl.server.prop.level-seed": {
+    "message": "世界種子碼"
+  },
+  "gecl.server.prop.level-type": {
+    "message": "世界類型"
+  },
+  "gecl.server.prop.max-players": {
+    "message": "最大玩家數"
+  },
+  "gecl.server.prop.max-tick-time": {
+    "message": "卡頓保護時間（毫秒，-1 為關閉）"
+  },
+  "gecl.server.prop.max-world-size": {
+    "message": "世界邊界半徑"
+  },
+  "gecl.server.prop.motd": {
+    "message": "伺服器描述（MOTD）"
+  },
+  "gecl.server.prop.network-compression-threshold": {
+    "message": "網路壓縮閾值（位元組）"
+  },
+  "gecl.server.prop.online-mode": {
+    "message": "正版驗證"
+  },
+  "gecl.server.prop.online-mode-hint": {
+    "message": "關閉後離線帳號也能加入，但任何人都可以冒用玩家名稱。"
+  },
+  "gecl.server.prop.player-idle-timeout": {
+    "message": "閒置踢出時間（分鐘，0 為不踢出）"
+  },
+  "gecl.server.prop.pvp": {
+    "message": "允許 PVP"
+  },
+  "gecl.server.prop.server-port": {
+    "message": "連接埠"
+  },
+  "gecl.server.prop.simulation-distance": {
+    "message": "模擬距離（區塊）"
+  },
+  "gecl.server.prop.spawn-protection": {
+    "message": "重生點保護半徑"
+  },
+  "gecl.server.prop.sync-chunk-writes": {
+    "message": "同步寫入區塊"
+  },
+  "gecl.server.prop.view-distance": {
+    "message": "視野距離（區塊）"
+  },
+  "gecl.server.prop.white-list": {
+    "message": "啟用白名單"
+  },
+  "gecl.server.settings.add-property": {
+    "message": "新增屬性"
+  },
+  "gecl.server.settings.all-properties": {
+    "message": "全部屬性"
+  },
+  "gecl.server.settings.all-properties-note": {
+    "message": "直接編輯 server.properties 中的其他鍵值。"
+  },
+  "gecl.server.settings.connection": {
+    "message": "連線位址"
+  },
+  "gecl.server.settings.connection-note": {
+    "message": "同一區域網路的玩家可用區域網路位址加入；跨網路連線需要連接埠轉送或內網穿透。"
+  },
+  "gecl.server.settings.copied": {
+    "message": "已複製位址"
+  },
+  "gecl.server.settings.copy": {
+    "message": "複製"
+  },
+  "gecl.server.settings.gameplay": {
+    "message": "遊戲規則"
+  },
+  "gecl.server.settings.general": {
+    "message": "一般"
+  },
+  "gecl.server.settings.key": {
+    "message": "鍵"
+  },
+  "gecl.server.settings.lan-address": {
+    "message": "區域網路"
+  },
+  "gecl.server.settings.local-address": {
+    "message": "本機"
+  },
+  "gecl.server.settings.open-runtime": {
+    "message": "調整 Java 與記憶體"
+  },
+  "gecl.server.settings.performance": {
+    "message": "效能"
+  },
+  "gecl.server.settings.remove-property": {
+    "message": "刪除屬性"
+  },
+  "gecl.server.settings.restart-note": {
+    "message": "重新啟動伺服器後生效。"
+  },
+  "gecl.server.settings.runtime": {
+    "message": "Java 與記憶體"
+  },
+  "gecl.server.settings.runtime-note": {
+    "message": "伺服器使用此遊戲版本的 Java、記憶體、JVM 參數與環境變數設定。"
+  },
+  "gecl.server.settings.save": {
+    "message": "儲存設定"
+  },
+  "gecl.server.settings.saved": {
+    "message": "伺服器設定已儲存"
+  },
+  "gecl.server.settings.saving": {
+    "message": "正在儲存…"
+  },
+  "gecl.server.settings.unsaved": {
+    "message": "有尚未儲存的變更"
+  },
+  "gecl.server.settings.value": {
+    "message": "值"
+  },
+  "gecl.server.settings.world": {
+    "message": "世界"
+  },
+  "gecl.server.stage.done": {
+    "message": "[gecl] 伺服器端安裝完成，可以啟動伺服器了"
+  },
+  "gecl.server.stage.installer": {
+    "message": "[gecl] 正在執行載入器安裝程式…"
+  },
+  "gecl.server.stage.java": {
+    "message": "[gecl] 正在準備 Java…"
+  },
+  "gecl.server.stage.loader": {
+    "message": "[gecl] 正在下載載入器…"
+  },
+  "gecl.server.stage.server-jar": {
+    "message": "[gecl] 正在下載官方伺服器端…"
+  },
+  "gecl.server.tab.console": {
+    "message": "主控台"
+  },
+  "gecl.server.tab.settings": {
+    "message": "伺服器設定"
+  },
+  "gecl.server.value.adventure": {
+    "message": "冒險"
+  },
+  "gecl.server.value.creative": {
+    "message": "創造"
+  },
+  "gecl.server.value.easy": {
+    "message": "簡單"
+  },
+  "gecl.server.value.hard": {
+    "message": "困難"
+  },
+  "gecl.server.value.level-amplified": {
+    "message": "巨大化"
+  },
+  "gecl.server.value.level-flat": {
+    "message": "超平坦"
+  },
+  "gecl.server.value.level-large-biomes": {
+    "message": "巨型生態域"
+  },
+  "gecl.server.value.level-normal": {
+    "message": "預設"
+  },
+  "gecl.server.value.normal": {
+    "message": "普通"
+  },
+  "gecl.server.value.peaceful": {
+    "message": "和平"
+  },
+  "gecl.server.value.spectator": {
+    "message": "旁觀"
+  },
+  "gecl.server.value.survival": {
+    "message": "生存"
+  },
   "gecl.settings.credit.mcmod": {
     "message": "MC百科"
   },
@@ -4363,6 +4651,9 @@
   },
   "gecl.welcome.create": {
     "message": "建立遊戲版本"
+  },
+  "gecl.welcome.create-server": {
+    "message": "建立伺服器"
   },
   "gecl.welcome.empty": {
     "message": "還沒有遊戲版本"
