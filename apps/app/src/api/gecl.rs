@@ -426,14 +426,14 @@ async fn server_kill(instance_id: String) -> Result<()> { Ok(local_server::kill(
 #[tauri::command]
 async fn server_send(instance_id: String, command: String) -> Result<()> { Ok(local_server::send(&instance_id, &command).await?) }
 
-/// Returns the buffered console and streams new events until `server_console_close`.
+/// Returns the buffered console and any running install, then streams events until `server_console_close`.
 #[tauri::command]
 async fn server_console(
     subscription_id: String,
     instance_id: String,
     on_event: tauri::ipc::Channel<local_server::ServerEvent>,
-) -> Result<Vec<local_server::LogLine>> {
-    let (backlog, mut events) = local_server::subscribe(&instance_id);
+) -> Result<ServerConsoleSnapshot> {
+    let (lines, install, mut events) = local_server::subscribe(&instance_id);
     let closed = Arc::new(AtomicBool::new(false));
     if let Ok(mut consoles) = SERVER_CONSOLES.lock() { consoles.insert(subscription_id.clone(), closed.clone()); }
     tauri::async_runtime::spawn(async move {
@@ -448,7 +448,14 @@ async fn server_console(
         }
         if let Ok(mut consoles) = SERVER_CONSOLES.lock() { consoles.remove(&subscription_id); }
     });
-    Ok(backlog)
+    Ok(ServerConsoleSnapshot { lines, install })
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct ServerConsoleSnapshot {
+    lines: Vec<local_server::LogLine>,
+    install: Option<local_server::InstallState>,
 }
 
 #[tauri::command]

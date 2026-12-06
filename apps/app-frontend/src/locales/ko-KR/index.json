@@ -4328,6 +4328,36 @@
   "gecl.server.eula.header": {
     "message": "Minecraft 최종 사용자 사용권 계약"
   },
+  "gecl.server.progress.downloaded": {
+    "message": "{done} / {total} MB · {percent}%"
+  },
+  "gecl.server.progress.downloaded-unknown": {
+    "message": "{done} MB 다운로드됨"
+  },
+  "gecl.server.progress.elapsed": {
+    "message": "경과 시간 {time}"
+  },
+  "gecl.server.progress.hint-installer": {
+    "message": "설치 프로그램이 많은 라이브러리 파일을 내려받으므로 처음 설치에는 몇 분 걸릴 수 있습니다. 실시간 출력은 아래 콘솔에서 볼 수 있습니다."
+  },
+  "gecl.server.progress.hint-java": {
+    "message": "이 Java 버전은 처음 사용할 때 다운로드해야 하므로 몇 분 걸릴 수 있습니다."
+  },
+  "gecl.server.progress.installer": {
+    "message": "로더 설치 프로그램 실행 중"
+  },
+  "gecl.server.progress.java": {
+    "message": "Java 준비 중"
+  },
+  "gecl.server.progress.loader": {
+    "message": "로더 다운로드 중"
+  },
+  "gecl.server.progress.preparing": {
+    "message": "설치 준비 중"
+  },
+  "gecl.server.progress.server-jar": {
+    "message": "공식 서버 다운로드 중"
+  },
   "gecl.server.prop.allow-flight": {
     "message": "비행 허용"
   },

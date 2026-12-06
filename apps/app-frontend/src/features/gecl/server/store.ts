@@ -20,6 +20,15 @@ export type ServerEvent =
 	| ({ type: 'line' } & ServerLogLine)
 	| { type: 'stage'; stage: string }
 	| { type: 'state'; running: boolean; exit_code: number | null }
+	| { type: 'progress'; done: number; total: number }
+
+/** An install in progress; `total` is 0 while the current step has no known size. */
+export interface ServerInstallState {
+	stage: string
+	done: number
+	total: number
+	started: number
+}
 
 export interface ServerProperty {
 	key: string
@@ -119,20 +128,20 @@ export async function sendServerCommand(instanceId: string, command: string): Pr
 export async function openServerConsole(
 	instanceId: string,
 	onEvent: (event: ServerEvent) => void,
-): Promise<{ backlog: ServerLogLine[]; close: () => void }> {
+): Promise<{ backlog: ServerLogLine[]; install: ServerInstallState | null; close: () => void }> {
 	const subscriptionId = crypto.randomUUID()
 	const channel = new Channel<ServerEvent>()
 	channel.onmessage = (event) => {
 		if (event.type === 'state') void refreshServers()
 		onEvent(event)
 	}
-	const backlog = await invoke<ServerLogLine[]>('plugin:gecl|server_console', {
-		subscriptionId,
-		instanceId,
-		onEvent: channel,
-	})
+	const snapshot = await invoke<{ lines: ServerLogLine[]; install: ServerInstallState | null }>(
+		'plugin:gecl|server_console',
+		{ subscriptionId, instanceId, onEvent: channel },
+	)
 	return {
-		backlog,
+		backlog: snapshot.lines,
+		install: snapshot.install,
 		close: () => void invoke('plugin:gecl|server_console_close', { subscriptionId }),
 	}
 }

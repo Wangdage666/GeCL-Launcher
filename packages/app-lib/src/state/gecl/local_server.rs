@@ -55,6 +55,22 @@ pub enum ServerEvent {
         running: bool,
         exit_code: Option<i32>,
     },
+    /// Bytes of the current install download; `total` is 0 when unknown.
+    Progress {
+        done: u64,
+        total: u64,
+    },
+}
+
+/// What an in-progress install is doing, so a console opened midway can show it.
+#[derive(Serialize, Clone, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct InstallState {
+    pub stage: String,
+    pub done: u64,
+    pub total: u64,
+    /// Unix milliseconds when the install began.
+    pub started: i64,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -66,6 +82,7 @@ pub struct Property {
 struct Console {
     lines: VecDeque<LogLine>,
     events: broadcast::Sender<ServerEvent>,
+    install: Option<InstallState>,
 }
 
 struct Running {
@@ -88,12 +105,39 @@ fn publish(instance_id: &str, event: ServerEvent) {
             .or_insert_with(|| Console {
                 lines: VecDeque::new(),
                 events: broadcast::channel(1024).0,
+                install: None,
             });
-    if let ServerEvent::Line(line) = &event {
-        if console.lines.len() >= LOG_LIMIT {
-            console.lines.pop_front();
+    match &event {
+        ServerEvent::Line(line) => {
+            if console.lines.len() >= LOG_LIMIT {
+                console.lines.pop_front();
+            }
+            console.lines.push_back(line.clone());
         }
-        console.lines.push_back(line.clone());
+        ServerEvent::Stage { stage }
+            if stage == "done" || stage == "failed" =>
+        {
+            console.install = None;
+        }
+        ServerEvent::Stage { stage } => {
+            let started = console.install.as_ref().map_or_else(
+                || chrono::Utc::now().timestamp_millis(),
+                |i| i.started,
+            );
+            console.install = Some(InstallState {
+                stage: stage.clone(),
+                done: 0,
+                total: 0,
+                started,
+            });
+        }
+        ServerEvent::Progress { done, total } => {
+            if let Some(install) = console.install.as_mut() {
+                install.done = *done;
+                install.total = *total;
+            }
+        }
+        ServerEvent::State { .. } => {}
     }
     let _ = console.events.send(event);
 }
@@ -111,7 +155,11 @@ fn line(instance_id: &str, text: impl Into<String>, error: bool) {
 /// Buffered output plus a receiver for everything that follows.
 pub fn subscribe(
     instance_id: &str,
-) -> (Vec<LogLine>, broadcast::Receiver<ServerEvent>) {
+) -> (
+    Vec<LogLine>,
+    Option<InstallState>,
+    broadcast::Receiver<ServerEvent>,
+) {
     let mut consoles = CONSOLES.lock().unwrap_or_else(|e| e.into_inner());
     let console =
         consoles
@@ -119,9 +167,11 @@ pub fn subscribe(
             .or_insert_with(|| Console {
                 lines: VecDeque::new(),
                 events: broadcast::channel(1024).0,
+                install: None,
             });
     (
         console.lines.iter().cloned().collect(),
+        console.install.clone(),
         console.events.subscribe(),
     )
 }
@@ -235,6 +285,7 @@ fn stage(instance_id: &str, stage: &str) {
 }
 
 async fn download(
+    instance_id: &str,
     url: &str,
     sha1: Option<&str>,
     target: &Path,
@@ -248,20 +299,39 @@ async fn download(
     {
         return Ok(());
     }
-    let bytes = crate::util::fetch::fetch(
+    let parent = target.parent().context("下载目标没有上级目录")?;
+    tokio::fs::create_dir_all(parent).await?;
+    let id = instance_id.to_owned();
+    let mut last = std::time::Instant::now() - Duration::from_secs(1);
+    let mut progress = move |done: u64,
+                             total: u64|
+          -> std::pin::Pin<
+        Box<dyn std::future::Future<Output = crate::Result<()>> + Send>,
+    > {
+        // Throttled so a fast download does not flood the console channel.
+        if (total > 0 && done >= total)
+            || last.elapsed() >= Duration::from_millis(200)
+        {
+            last = std::time::Instant::now();
+            publish(&id, ServerEvent::Progress { done, total });
+        }
+        Box::pin(async { Ok(()) })
+    };
+    publish(instance_id, ServerEvent::Progress { done: 0, total: 0 });
+    let file = crate::util::fetch::fetch_file(
         url,
         sha1,
         None,
         None,
         &state.fetch_semaphore,
         &state.pool,
+        Some(&mut progress),
+        parent,
     )
     .await?;
-    if let Some(parent) = target.parent() {
-        tokio::fs::create_dir_all(parent).await?;
-    }
     let partial = target.with_extension("part");
-    tokio::fs::write(&partial, &bytes).await?;
+    tokio::fs::copy(file.path(), &partial).await?;
+    drop(file);
     tokio::fs::rename(&partial, target).await?;
     Ok(())
 }
@@ -406,6 +476,15 @@ async fn detect_forge_target(
 }
 
 pub async fn install(instance_id: &str) -> anyhow::Result<()> {
+    let result = install_inner(instance_id).await;
+    if let Err(error) = &result {
+        line(instance_id, format!("[gecl] {error:#}"), true);
+        stage(instance_id, "failed");
+    }
+    result
+}
+
+async fn install_inner(instance_id: &str) -> anyhow::Result<()> {
     if is_running(instance_id) {
         bail!("请先停止服务器再重新安装");
     }
@@ -474,6 +553,7 @@ pub async fn install(instance_id: &str) -> anyhow::Result<()> {
                 .get(&daedalus::minecraft::DownloadType::Server)
                 .context("这个 Minecraft 版本没有官方服务端")?;
             download(
+                instance_id,
                 &server.url,
                 Some(&server.sha1),
                 &dir.join("server.jar"),
@@ -498,6 +578,7 @@ pub async fn install(instance_id: &str) -> anyhow::Result<()> {
                 let loader =
                     loader_version.as_deref().context("缺少 Fabric 版本")?;
                 download(
+					instance_id,
 					&format!("https://meta.fabricmc.net/v2/versions/loader/{game_version}/{loader}/{installer}/server/jar"),
 					None,
 					&dir.join("fabric-server-launch.jar"),
@@ -518,6 +599,7 @@ pub async fn install(instance_id: &str) -> anyhow::Result<()> {
                 .context("无法获取 Quilt 安装器版本")?;
             let jar = dir.join(".gecl-installer").join("quilt-installer.jar");
             download(
+				instance_id,
 				&format!("https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-installer/{installer}/quilt-installer-{installer}.jar"),
 				None,
 				&jar,
@@ -576,7 +658,7 @@ pub async fn install(instance_id: &str) -> anyhow::Result<()> {
                 )
             };
             let jar = dir.join(".gecl-installer").join("installer.jar");
-            download(&url, None, &jar, &state).await?;
+            download(instance_id, &url, None, &jar, &state).await?;
             stage(instance_id, "installer");
             run_installer(
                 instance_id,

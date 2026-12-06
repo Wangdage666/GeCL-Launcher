@@ -2800,7 +2800,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|server_clear_console' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:460`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:467`（相对源码根目录）。
 
 <a id="cmd-gecl-server_console"></a>
 
@@ -2816,7 +2816,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 | `instanceId` | 是 | String | 启动器内部游戏 ID，从 instance_list、导入结果或任务快照取得，不能用显示名称代替。 |
 | `onEvent` | 是 | tauri::ipc::Channel<local_server::ServerEvent> | 服务器控制台事件通道，传字面量 "$channel"，推送输出行、安装阶段与运行状态。 |
 
-**返回：** 数组；每项为：序列化的 local_server::LogLine 数据；字段定义可在 AGENT_TYPES.json 按类型名称查找。 Rust 返回类型：`Result<Vec<local_server::LogLine>>`。
+**返回：** 序列化的 ServerConsoleSnapshot 数据；字段定义可在 AGENT_TYPES.json 按类型名称查找。 Rust 返回类型：`Result<ServerConsoleSnapshot>`。
 
 调用模板；把所有尖括号占位值替换为真实值。复杂对象应按来源查询结果或类型声明填写，模板不是已验证可执行的测试数据。
 
@@ -2864,7 +2864,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|server_console_close' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:455`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:462`（相对源码根目录）。
 
 <a id="cmd-gecl-server_create"></a>
 
@@ -2984,7 +2984,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|server_lan_address' '{}'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:471`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:478`（相对源码根目录）。
 
 <a id="cmd-gecl-server_list"></a>
 
@@ -3034,7 +3034,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|server_properties' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:463`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:470`（相对源码根目录）。
 
 <a id="cmd-gecl-server_send"></a>
 
@@ -3100,7 +3100,7 @@ source 是原游戏来源，versionFile 是 preview_folder 返回的版本描述
 .\gecl-agent.exe invoke 'plugin:gecl|server_set_properties' '@args.json'
 ```
 
-源码位置：`apps/app/src/api/gecl.rs:466`（相对源码根目录）。
+源码位置：`apps/app/src/api/gecl.rs:473`（相对源码根目录）。
 
 <a id="cmd-gecl-server_start"></a>
 

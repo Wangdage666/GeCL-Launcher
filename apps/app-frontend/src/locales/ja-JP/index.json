@@ -4328,6 +4328,36 @@
   "gecl.server.eula.header": {
     "message": "Minecraft エンドユーザー使用許諾契約"
   },
+  "gecl.server.progress.downloaded": {
+    "message": "{done} / {total} MB · {percent}%"
+  },
+  "gecl.server.progress.downloaded-unknown": {
+    "message": "{done} MB ダウンロード済み"
+  },
+  "gecl.server.progress.elapsed": {
+    "message": "経過時間 {time}"
+  },
+  "gecl.server.progress.hint-installer": {
+    "message": "インストーラーは多くのライブラリをダウンロードするため、初回は数分かかる場合があります。リアルタイムの出力は下のコンソールに表示されます。"
+  },
+  "gecl.server.progress.hint-java": {
+    "message": "この Java のバージョンは初回使用時にダウンロードが必要で、数分かかる場合があります。"
+  },
+  "gecl.server.progress.installer": {
+    "message": "ローダーのインストーラーを実行中"
+  },
+  "gecl.server.progress.java": {
+    "message": "Java を準備中"
+  },
+  "gecl.server.progress.loader": {
+    "message": "ローダーをダウンロード中"
+  },
+  "gecl.server.progress.preparing": {
+    "message": "インストールの準備中"
+  },
+  "gecl.server.progress.server-jar": {
+    "message": "公式サーバーをダウンロード中"
+  },
   "gecl.server.prop.allow-flight": {
     "message": "飛行を許可"
   },

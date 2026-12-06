@@ -4328,6 +4328,36 @@
   "gecl.server.eula.header": {
     "message": "Minecraft 終端使用者授權合約"
   },
+  "gecl.server.progress.downloaded": {
+    "message": "{done} / {total} MB · {percent}%"
+  },
+  "gecl.server.progress.downloaded-unknown": {
+    "message": "已下載 {done} MB"
+  },
+  "gecl.server.progress.elapsed": {
+    "message": "已用時 {time}"
+  },
+  "gecl.server.progress.hint-installer": {
+    "message": "安裝程式會下載大量函式庫檔案，首次安裝可能要幾分鐘，即時輸出見下方主控台。"
+  },
+  "gecl.server.progress.hint-java": {
+    "message": "首次使用這個 Java 版本時需要先下載，可能要幾分鐘。"
+  },
+  "gecl.server.progress.installer": {
+    "message": "正在執行載入器安裝程式"
+  },
+  "gecl.server.progress.java": {
+    "message": "正在準備 Java"
+  },
+  "gecl.server.progress.loader": {
+    "message": "正在下載載入器"
+  },
+  "gecl.server.progress.preparing": {
+    "message": "正在準備安裝"
+  },
+  "gecl.server.progress.server-jar": {
+    "message": "正在下載官方伺服器端"
+  },
   "gecl.server.prop.allow-flight": {
     "message": "允許飛行"
   },

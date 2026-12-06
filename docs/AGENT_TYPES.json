@@ -67,6 +67,13 @@
       "declaration": "struct UpdateState {\n    latest: Option<app_update::UpdateInfo>,\n    downloaded: Option<(PathBuf, String)>,\n    cancelled: Option<Arc<AtomicBool>>,\n}"
     }
   ],
+  "ServerConsoleSnapshot": [
+    {
+      "source": "apps/app/src/api/gecl.rs",
+      "sourceLine": 456,
+      "declaration": "#[serde(rename_all = \"camelCase\")]\nstruct ServerConsoleSnapshot {\n    lines: Vec<local_server::LogLine>,\n    install: Option<local_server::InstallState>,\n}"
+    }
+  ],
   "InstallCreateInstanceRequest": [
     {
       "source": "apps/app/src/api/install.rs",
@@ -2828,34 +2835,41 @@
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
       "sourceLine": 48,
-      "declaration": "#[serde(tag = \"type\", rename_all = \"camelCase\")]\npub enum ServerEvent {\n    Line(LogLine),\n    /// A stable install step id, translated by the frontend.\n    Stage {\n        stage: String,\n    },\n    State {\n        running: bool,\n        exit_code: Option<i32>,\n    },\n}"
+      "declaration": "#[serde(tag = \"type\", rename_all = \"camelCase\")]\npub enum ServerEvent {\n    Line(LogLine),\n    /// A stable install step id, translated by the frontend.\n    Stage {\n        stage: String,\n    },\n    State {\n        running: bool,\n        exit_code: Option<i32>,\n    },\n    /// Bytes of the current install download; `total` is 0 when unknown.\n    Progress {\n        done: u64,\n        total: u64,\n    },\n}"
+    }
+  ],
+  "InstallState": [
+    {
+      "source": "packages/app-lib/src/state/gecl/local_server.rs",
+      "sourceLine": 68,
+      "declaration": "#[serde(rename_all = \"camelCase\")]\npub struct InstallState {\n    pub stage: String,\n    pub done: u64,\n    pub total: u64,\n    /// Unix milliseconds when the install began.\n    pub started: i64,\n}"
     }
   ],
   "Property": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 61,
+      "sourceLine": 77,
       "declaration": "pub struct Property {\n    pub key: String,\n    pub value: String,\n}"
     }
   ],
   "Console": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 66,
-      "declaration": "struct Console {\n    lines: VecDeque<LogLine>,\n    events: broadcast::Sender<ServerEvent>,\n}"
+      "sourceLine": 82,
+      "declaration": "struct Console {\n    lines: VecDeque<LogLine>,\n    events: broadcast::Sender<ServerEvent>,\n    install: Option<InstallState>,\n}"
     }
   ],
   "Running": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 71,
+      "sourceLine": 88,
       "declaration": "struct Running {\n    stdin: tokio::sync::Mutex<ChildStdin>,\n    child: tokio::sync::Mutex<Option<Child>>,\n}"
     }
   ],
   "LaunchTarget": [
     {
       "source": "packages/app-lib/src/state/gecl/local_server.rs",
-      "sourceLine": 223,
+      "sourceLine": 273,
       "declaration": "enum LaunchTarget {\n    Jar(String),\n    ArgsFile(String),\n}"
     }
   ],
